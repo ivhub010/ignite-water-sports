@@ -714,6 +714,7 @@ body {
   gap: 20px;
   padding: 45px 25px;
   margin: 45px 0;
+  border-radius: 10px;
   box-sizing: border-box;
 }
 
