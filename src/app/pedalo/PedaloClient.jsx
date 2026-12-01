@@ -55,6 +55,7 @@ const sessionDetails = [
     value: 'Families and friends, all ages',
   },
   { icon: 'users', label: 'Group Size', value: 'Up to 4 guests per pedalo' },
+  { icon: 'shield', label: 'Safety', value: 'Life vests for everyone. Children under 10 ride with an adult' },
   { icon: 'pin', label: 'Location', value: 'RIVA Beach Club, Palm Jumeirah' },
   { icon: 'trend', label: 'Difficulty', value: 'Easy' },
 ];
@@ -385,7 +386,7 @@ export function PedaloClient() {
 
             <div className="video-media">
               <div className="video-wrapper">
-                <img src="https://ignitewatersports.com/wp-content/uploads/2026/01/Pedalo-Dubai.jpg"/>
+                <img src="/watersports/Pedalo-on-the-palm-jumeirah.jpeg"/>
               </div>
             </div>
           </div>
@@ -482,7 +483,7 @@ export function PedaloClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="https://ignitewatersports.com/wp-content/uploads/2024/02/IWS-New-Website-Image-2-1.png"
-                      alt="Explore the Palm by paddle"
+                      alt="Kayak rental at RIVA Beach Club, Palm Jumeirah"
                       style={{
                         width: "100%",
                         height: "100%",
@@ -514,7 +515,7 @@ export function PedaloClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="https://ignitewatersports.com/wp-content/uploads/elementor/thumbs/SUP1-e1719384554118-qq7t4qbwrnvy1q5czbe5oml148jwh0elkzjiocgv0w.png"
-                      alt="Explore the Palm by paddle"
+                      alt="Stand up paddle board rental at RIVA Beach Club, Palm Jumeirah"
                       style={{
                         width: "100%",
                         height: "100%",
@@ -546,7 +547,7 @@ export function PedaloClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="/watersports/water-park.jpg"
-                      alt="Learn to fly on water"
+                      alt="Kids on the inflatable water park at RIVA Beach Club, Palm Jumeirah"
                       style={{
                         width: "100%",
                         height: "100%",
@@ -594,8 +595,8 @@ export function PedaloClient() {
           .sup{
             display: flex !important;
             min-height: 420px !important;
-            background-image: url("/watersports/Pedalo-Dubai.jpg") !important;
-            background-position: center;
+            background-image: url("/watersports/Pedalo-on-the-palm-jumeirah.jpeg") !important;
+            background-position: 50% 60%;
             background-size: cover;
 
             .e-con-inner{

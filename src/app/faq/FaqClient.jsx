@@ -20,7 +20,7 @@ const faqGroups = [
   {
     title: 'Rentals and equipment', icon: 'waves',
     faqs: [
-      { question: 'Do you have eFoils, and how long can I rent one?', answer: <>Yes. You can rent an eFoil for 20, 40 or 60 minutes. New riders get a lesson with their rental. UAE residents get an extra 10 minutes on the 20 and 40 minute sessions, excluding special promotions.</> },
+      { question: 'Do you have eFoils, and how long can I rent one?', answer: <>Yes. You can rent an eFoil for 20, 40 or 60 minutes. The 40 minute session, the 4 pack and the kids eFoil each include a lesson. The 20 minute session is for experienced riders. UAE residents get an extra 10 minutes on the 20 and 40 minute sessions, excluding special promotions.</> },
       { question: 'Do you give a safety briefing or lessons before I start?', answer: <>Yes. Before you start, our team gives you a safety briefing, paddling technique and an orientation of the location. We also offer free introductory tutorials for standup paddle boarding and kayaking. eFoil rentals come with a lesson.</> },
       { question: 'Can I bring my own equipment?', answer: <>No. The use of personal equipment is not allowed.</> },
       { question: 'Do you have jet skis or boats?', answer: <>No. Jet skis and motorised boats are not permitted in this area, so you paddle in calm, quiet water.</> },

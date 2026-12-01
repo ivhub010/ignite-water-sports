@@ -334,7 +334,7 @@ export function KidsbdayClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="https://ignitewatersports.com/wp-content/uploads/2024/02/IWS-New-Website-Banner-1-1.png"
-                      alt="Explore the Palm by paddle"
+                      alt="Kids birthday party on the water at RIVA Beach Club, Palm Jumeirah"
                       style={{
                         width: "100%",
                         height: "100%",
@@ -366,7 +366,7 @@ export function KidsbdayClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="https://ignitewatersports.com/wp-content/uploads/2025/10/R5CC1400-scaled.jpg"
-                      alt="Explore the Palm by paddle"
+                      alt="Kayak rental at RIVA Beach Club, Palm Jumeirah"
                       style={{
                         width: "100%",
                         height: "100%",
@@ -398,7 +398,7 @@ export function KidsbdayClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="/watersports/water-park.jpg"
-                      alt="Learn to fly on water"
+                      alt="Kids on the inflatable water park at RIVA Beach Club, Palm Jumeirah"
                       style={{
                         width: "100%",
                         height: "100%",

@@ -1033,7 +1033,7 @@ export default function Home() {
                     <img
                       src="https://ignitewatersports.com/wp-content/uploads/2025/10/R5CC1400-scaled.jpg"
                       alt="eFoil"
-                      style={{ width: "100%", height: "120%", objectFit: "cover" }}
+                      style={{ width: "100%", height: "125%", objectFit: "cover" }}
                     />
                   </div>
                   <h3 style={{ fontSize: "22px", fontWeight: "700", marginBottom: "6px", color: "#111827" }}>
@@ -1086,9 +1086,9 @@ export default function Home() {
                   </h3>
                   <div style={{ width: "100%", height: "220px", borderRadius: "10px", overflow: "hidden", marginBottom: "20px" }}>
                     <img
-                      src="https://ignitewatersports.com/wp-content/uploads/2025/10/iceplunge.jpeg"
+                      src="/watersports/Ice-plunges-dubai-palm-jumeirah.jpg"
                       alt="Reset and feel incredible"
-                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 15%" }}
                     />
                   </div>
                   <h3 style={{ fontSize: "22px", fontWeight: "700", marginBottom: "6px", color: "#111827" }}>
@@ -1370,14 +1370,6 @@ export default function Home() {
               ))}
             </div>
 
-            <div className="ignite-weekly-footer">
-              <a
-                href="/weekly-offers"
-                className="ignite-weekly-button"
-              >
-                See all weekly offers
-              </a>
-            </div>
           </div>
         </section>
 
@@ -1391,31 +1383,36 @@ export default function Home() {
         >
           <div className="e-con-inner">
             <section className="how-it-works">
-              <div className="how-it-works-header">
-                <span className="section-label">How it works</span>
-                <h2 style={{fontSize:"35px"}}>3 easy steps to book your fun on the Palm</h2>
-              </div>
+                <div className="how-it-works-header">
+                  <div className="how-it-works-heading">
+                    <span className="section-label">How it works</span>
 
-              <div className="steps-wrapper">
-                {howitworks.map((step) => (
-                  <div className="step-card" key={step.number}>
-                    <span className="step-number">{step.number}</span>
-
-                    <div className="step-icon">{step.icon}</div>
-
-                    <h3>{step.title}</h3>
-
-                    <p>{step.text}</p>
+                    <h2>3 easy steps to book your fun on the Palm</h2>
                   </div>
-                ))}
-              </div>
 
-              <div className="how-it-works-button-wrap">
-                <a href="https://book.ignitewatersports.com/" className="how-it-works-button">
-                  Book your experience
-                </a>
-              </div>
-            </section>
+                  <div className="how-it-works-button-wrap">
+                    <a
+                      href="https://book.ignitewatersports.com/"
+                      className="how-it-works-button"
+                    >
+                      Book your experience
+                    </a>
+                  </div>
+                </div>
+
+                <div className="steps-wrapper">
+                  {howitworks.map((step) => (
+                    <div className="step-card" key={step.number}>
+                      <span className="step-number">{step.number}</span>
+
+                      <div className="step-content">
+                        <h3>{step.title}</h3>
+                        <p>{step.text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
           </div>
         </div>
 
@@ -1529,7 +1526,7 @@ export default function Home() {
           style={{marginBottom:"2px"}}
         >
           <div
-            className="elementor-element elementor-element-58be921 e-con-full e-flex elementor-invisible e-con e-child"
+            className="elementor-element elementor-element-58be921 e-con-full e-flex elementor-invisible e-con e-child contactform"
             style={{background:'#222e34'}}
             data-id="58be921"
             data-element_type="container"

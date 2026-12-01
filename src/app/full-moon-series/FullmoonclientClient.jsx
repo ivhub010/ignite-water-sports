@@ -699,7 +699,7 @@ export function FullmoonclientClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="https://ignitewatersports.com/wp-content/uploads/2026/03/SOMA-banner-image-1-scaled.jpeg"
-                      alt="Explore the Palm by paddle"
+                      alt=""
                       style={{
                         width: "100%",
                         height: "100%",
@@ -731,7 +731,7 @@ export function FullmoonclientClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="/watersports/soundheal-scaled.jpeg"
-                      alt="Explore the Palm by paddle"
+                      alt="SUP sound healing at RIVA Beach Club, Palm Jumeirah."
                       style={{
                         width: "100%",
                         height: "100%",
@@ -763,7 +763,7 @@ export function FullmoonclientClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="https://ignitewatersports.com/wp-content/uploads/2025/10/teambonding.jpeg"
-                      alt="Learn to fly on water"
+                      alt="Beach yoga at RIVA Beach Club, Palm Jumeirah."
                       style={{
                         width: "100%",
                         height: "100%",
@@ -1284,8 +1284,8 @@ export function FullmoonclientClient() {
           .video-wrapper {
             position: relative;
             width: 100%;
-            max-width: 520px;
-            aspect-ratio: 16 / 9;
+            max-width: 300px;
+            aspect-ratio: 17 / 30;
             border-radius: 18px;
             overflow: hidden;
             background: #1e2d34;

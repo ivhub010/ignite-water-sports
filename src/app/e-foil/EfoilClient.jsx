@@ -75,8 +75,9 @@ const sessionDetails = [
 
 const included = [
   'eFoil rental for your session',
-  'Safety equipment included',
-  'Lifeguard-trained staff on hand throughout',
+  'Lession with the 40 minute session, the 4 pack and the Kids eFoil',
+  'Safety equipment',
+  'Lifeguard-trained staff throughout',
 ];
 
 
@@ -609,7 +610,7 @@ export function EfoilClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="https://ignitewatersports.com/wp-content/uploads/2024/02/IWS-New-Website-Image-2-1.png"
-                      alt="Explore the Palm by paddle"
+                      alt="Kayak rental at RIVA Beach Club, Palm Jumeirah"
                       style={{
                         width: "100%",
                         height: "100%",
@@ -641,7 +642,7 @@ export function EfoilClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="https://ignitewatersports.com/wp-content/uploads/elementor/thumbs/SUP1-e1719384554118-qq7t4qbwrnvy1q5czbe5oml148jwh0elkzjiocgv0w.png"
-                      alt="Explore the Palm by paddle"
+                      alt="Stand up paddle board rental at RIVA Beach Club, Palm Jumeirah"
                       style={{
                         width: "100%",
                         height: "100%",
@@ -673,7 +674,7 @@ export function EfoilClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="/watersports/Pedalo-Dubai.jpg"
-                      alt="Explore the Palm by paddle"
+                      alt="Family pedalo at RIVA Beach Club, Palm Jumeirah."
                       style={{
                         width: "100%",
                         height: "100%",
@@ -1194,8 +1195,8 @@ export function EfoilClient() {
           .video-wrapper {
             position: relative;
             width: 100%;
-            max-width: 520px;
-            aspect-ratio: 16 / 9;
+            max-width: 300px;
+            aspect-ratio: 17 / 30;
             border-radius: 18px;
             overflow: hidden;
             background: #1e2d34;

@@ -60,7 +60,7 @@ const sessionDetails = [
   {
     icon: 'users',
     label: 'Suitable for',
-    value: 'Ages 6 to 16, minimum height 110cm',
+    value: 'you must be aged 6 to 16, at least 110 cm tall, and able to swim',
   },
   {
     icon: 'lifebuoy',
@@ -513,7 +513,7 @@ export function WaterparkClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="https://ignitewatersports.com/wp-content/uploads/elementor/thumbs/kidsbirthday-qkgqgpxwrmb8oznoo9mh8uyntebhcj06qns6m2e5g0.png"
-                      alt="Explore the Palm by paddle"
+                      alt="Kids birthday party on the water at RIVA Beach Club, Palm Jumeirah"
                       style={{
                         width: "100%",
                         height: "100%",
@@ -545,7 +545,7 @@ export function WaterparkClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="https://ignitewatersports.com/wp-content/uploads/2024/02/IWS-New-Website-Image-2-1.png"
-                      alt="Explore the Palm by paddle"
+                      alt="Kayak rental at RIVA Beach Club, Palm Jumeirah"
                       style={{
                         width: "100%",
                         height: "100%",
@@ -577,7 +577,7 @@ export function WaterparkClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="https://ignitewatersports.com/wp-content/uploads/elementor/thumbs/SUP1-e1719384554118-qq7t4qbwrnvy1q5czbe5oml148jwh0elkzjiocgv0w.png"
-                      alt="Explore the Palm by paddle"
+                      alt="Stand up paddle board rental at RIVA Beach Club, Palm Jumeirah"
                       style={{
                         width: "100%",
                         height: "100%",
@@ -1098,8 +1098,8 @@ export function WaterparkClient() {
           .video-wrapper {
             position: relative;
             width: 100%;
-            max-width: 520px;
-            aspect-ratio: 16 / 9;
+            max-width: 300px;
+            aspect-ratio: 17 / 30;
             border-radius: 18px;
             overflow: hidden;
             background: #1e2d34;

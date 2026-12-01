@@ -24,7 +24,7 @@ export const metadata: Metadata = {
         url: "https://ignitewatersports.com/wp-content/uploads/2024/12/IGNITE_SocialIcon_WhiteWLogo_WaterSports.png",
         width: 1200,
         height: 630,
-        alt: "IGNITE Water Sports - Standup Paddle Boarding Dubai",
+        alt: "Kayaks on the calm water at RIVA Beach Club, Palm Jumeirah.",
       },
     ],
   },

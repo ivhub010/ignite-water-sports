@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   title: "eFoil rental Dubai | Electric hydrofoil on Palm Jumeirah",
 
   description:
-    "Rent an eFoil on Palm Jumeirah with IGNITE Water Sports. Fly above calm, motor-free waters with lessons for new riders. Weekly offers from AED 300. Book online in minutes.",
+    "Rent an eFoil on Palm Jumeirah with IGNITE Water Sports. Lessons for new riders, sessions from AED 300, and online booking.",
 
   openGraph: {
     title: "eFoil rental Dubai | Electric hydrofoil on Palm Jumeirah",
 
     description:
-    "Rent an eFoil on Palm Jumeirah with IGNITE Water Sports. Fly above calm, motor-free waters with lessons for new riders. Weekly offers from AED 300. Book online in minutes.",
+    "Rent an eFoil on Palm Jumeirah with IGNITE Water Sports. Lessons for new riders, sessions from AED 300, and online booking.",
     type: "website",
     siteName: "IGNITE Water Sports",
     images: [
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
         url: "https://ignitewatersports.com/wp-content/uploads/2024/12/IGNITE_SocialIcon_WhiteWLogo_WaterSports.png",
         width: 1200,
         height: 630,
-        alt: "IGNITE Water Sports - Standup Paddle Boarding Dubai",
+        alt: "Rider on an eFoil at RIVA Beach Club, Palm Jumeirah.",
       },
     ],
   },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "eFoil rental Dubai | Electric hydrofoil on Palm Jumeirah",
 
     description:
-    "Rent an eFoil on Palm Jumeirah with IGNITE Water Sports. Fly above calm, motor-free waters with lessons for new riders. Weekly offers from AED 300. Book online in minutes.",
+    "Rent an eFoil on Palm Jumeirah with IGNITE Water Sports. Lessons for new riders, sessions from AED 300, and online booking.",
     images: [
       "https://ignitewatersports.com/wp-content/uploads/2024/12/IGNITE_SocialIcon_WhiteWLogo_WaterSports.png",
     ],

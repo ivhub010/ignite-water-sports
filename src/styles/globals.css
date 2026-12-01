@@ -198,92 +198,113 @@ body {
 }
 
 .how-it-works {
-  background: #1f3036;
-  border-radius: 18px;
-  padding: 42px 32px 44px;
+  background: #1f2d33;
+  border-radius: 28px;
+  padding: 40px 44px 42px;
   color: #fff;
   max-width: 1200px;
   margin: 0 auto;
 }
 
+/* HEADER */
+
 .how-it-works-header {
-  margin-bottom: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 28px;
 }
 
-.section-label {
+.how-it-works-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.how-it-works .section-label {
   display: block;
-  color: #39b9dc;
+  color: #48c1df;
   font-size: 16px;
   font-weight: 700;
-  letter-spacing: 0.5px;
-  margin-bottom: 8px;
+  letter-spacing: 0;
+  margin-bottom: 14px;
 }
 
 .how-it-works-header h2 {
   margin: 0;
-  font-size: 28px;
+  font-size: 32px;
   line-height: 1.25;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.5px;
   color: #fff !important;
 }
 
 /* STEPS */
 
-.steps-wrapper {
+.how-it-works .steps-wrapper {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background: #39484d;
-  border-radius: 14px;
-  overflow: hidden;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
 }
 
-.step-card {
+.how-it-works .step-card {
   position: relative;
-  padding: 85px 25px 0;
-  min-height: 290px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px;
+  min-height: auto;
+  background: #2c3a40;
+  border-radius: 20px;
+  border: none;
 }
 
-.step-card:not(:last-child) {
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
+.how-it-works .step-card:not(:last-child) {
+  border: none;
 }
 
-.step-number {
-  position: absolute;
-  top: 22px;
-  left: 24px;
-  font-size: 60px;
-  line-height: 1;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.5);
-}
+/* STEP NUMBER */
 
-.step-icon {
-  color: #35c0e5;
-  height: 32px;
+.how-it-works .step-number {
+  position: static;
   display: flex;
   align-items: center;
-  margin-bottom: 18px;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background: #4bc3e1;
+  color: #1f3036;
+  border-radius: 50%;
+  font-size: 23px;
+  line-height: 1;
+  font-weight: 700;
 }
 
-.step-icon svg {
-  display: block;
-  width: 30px;
-  height: 30px;
+/* STEP CONTENT */
+
+.how-it-works .step-content {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
 }
 
-.step-card h3 {
-  margin: 0 0 10px;
+.how-it-works .step-card h3 {
+  margin: 0 0 8px;
   color: #fff !important;
-  font-size: 19px;
-  line-height: 1.3;
-  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.45;
+  font-weight: 700;
 }
 
-.step-card p {
+.how-it-works .step-card p {
   margin: 0;
-  color: #9fa9ad;
+  color: #a5b0b5;
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.5;
   font-weight: 400;
 }
 
@@ -291,8 +312,10 @@ body {
 
 .how-it-works-button-wrap {
   display: flex;
-  justify-content: center;
-  margin-top: 34px;
+  align-items: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
+  margin: 0;
 }
 
 .how-it-works-button {
@@ -300,14 +323,16 @@ body {
   justify-content: center;
   align-items: center;
   min-width: 255px;
-  min-height: 54px;
-  padding: 12px 28px;
+  min-height: 62px;
+  padding: 16px 28px;
   background: #ff9418;
-  color: #fff;
+  color: #fff !important;
   text-decoration: none;
-  border-radius: 11px;
-  font-size: 17px;
+  text-align: center;
+  border-radius: 15px;
+  font-size: 18px;
   font-weight: 700;
+  white-space: nowrap;
   transition:
     background 0.25s ease,
     transform 0.25s ease;
@@ -316,6 +341,7 @@ body {
 .how-it-works-button:hover {
   background: #ff8700;
   transform: translateY(-2px);
+  color: #fff !important;
 }
 
 .elementor-heading-title{
@@ -534,95 +560,122 @@ body {
 }
 /* TABLET */
 
-@media (max-width: 900px) {
+@media (max-width: 1024px) {
   .how-it-works {
-    padding: 35px 24px 38px;
+    padding: 32px 28px;
+    border-radius: 22px;
   }
 
   .how-it-works-header h2 {
-    font-size: 24px;
+    font-size: 27px;
   }
 
-  .step-card {
-    padding: 92px 20px 10px;
+  .how-it-works .steps-wrapper {
+    gap: 14px;
   }
 
-  .step-card h3 {
-    font-size: 17px;
+  .how-it-works .step-card {
+    padding: 20px 16px;
+    gap: 12px;
   }
 
-  .step-card p {
+  .how-it-works .step-number {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .how-it-works .step-card h3 {
+    font-size: 18px;
+  }
+
+  .how-it-works .step-card p {
     font-size: 15px;
+  }
+
+  .how-it-works-button {
+    min-width: 210px;
+    min-height: 54px;
+    padding: 14px 20px;
+    font-size: 16px;
   }
 }
 
 /* MOBILE */
 
 @media (max-width: 767px) {
-  .footerflex{
+  .footerflex {
     display: block;
   }
 
   .how-it-works {
-    border-radius: 14px;
-    padding: 30px 18px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 18px;
+    padding: 26px 18px;
   }
 
   .how-it-works-header {
-    margin-bottom: 24px;
+    display: contents;
   }
 
-  .section-label {
+  .how-it-works-heading {
+    order: 1;
+    margin-bottom: 22px;
+  }
+
+  .how-it-works .section-label {
     font-size: 14px;
+    margin-bottom: 10px;
   }
 
   .how-it-works-header h2 {
-    font-size: 22px;
+    font-size: 24px;
     line-height: 1.35;
+    letter-spacing: -0.3px;
   }
 
-  .steps-wrapper {
+  .how-it-works .steps-wrapper {
+    order: 2;
     grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .step-card {
-    min-height: auto;
-    padding: 82px 22px 10px;
+  .how-it-works .step-card {
+    padding: 20px 18px;
+    gap: 15px;
+    border-radius: 16px;
   }
 
-  .step-card:not(:last-child) {
-    border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  .how-it-works .step-number {
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
   }
 
-  .step-number {
-    top: 18px;
-    left: 22px;
-    font-size: 50px;
-  }
-
-  .step-icon {
-    font-size: 28px;
-    margin-bottom: 14px;
-  }
-
-  .step-card h3 {
+  .how-it-works .step-card h3 {
     font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 6px;
   }
 
-  .step-card p {
+  .how-it-works .step-card p {
     font-size: 15px;
     line-height: 1.5;
   }
 
   .how-it-works-button-wrap {
-    margin-top: 26px;
+    order: 3;
+    width: 100%;
+    margin-top: 24px;
   }
 
   .how-it-works-button {
     width: 100%;
     min-width: 0;
     min-height: 52px;
+    border-radius: 12px;
+    font-size: 16px;
   }
 }
 
@@ -996,4 +1049,13 @@ body {
   padding: 10px 10px 10px 10px;
   border-radius: 8px 8px 8px 8px;
   color: var( --e-global-color-accent ) !important;
+}
+
+.contactform{
+  --padding-top: 50px !important;
+  --padding-bottom: 50px !important;
+}
+
+.contactform input,.contactform textarea,.contactform select{
+  padding: 5px 10px !important;
 }

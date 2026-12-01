@@ -672,7 +672,7 @@ export function SomabreathClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="https://ignitewatersports.com/wp-content/uploads/elementor/thumbs/SUP1-e1719384554118-qq7t4qbwrnvy1q5czbe5oml148jwh0elkzjiocgv0w.png"
-                      alt="Explore the Palm by paddle"
+                      alt="Stand up paddle board rental at RIVA Beach Club, Palm Jumeirah"
                       style={{
                         width: "100%",
                         height: "100%",
@@ -704,7 +704,7 @@ export function SomabreathClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="/watersports/soundheal-scaled.jpeg"
-                      alt="Explore the Palm by paddle"
+                      alt="SUP sound healing at RIVA Beach Club, Palm Jumeirah."
                       style={{
                         width: "100%",
                         height: "100%",
@@ -736,7 +736,7 @@ export function SomabreathClient() {
                 <div className="related-image-placeholder">
                   <img
                       src="https://ignitewatersports.com/wp-content/uploads/2025/10/teambonding.jpeg"
-                      alt="Learn to fly on water"
+                      alt="Beach yoga at RIVA Beach Club, Palm Jumeirah."
                       style={{
                         width: "100%",
                         height: "100%",
@@ -1257,8 +1257,8 @@ export function SomabreathClient() {
           .video-wrapper {
             position: relative;
             width: 100%;
-            max-width: 520px;
-            aspect-ratio: 16 / 9;
+            max-width: 300px;
+            aspect-ratio: 17 / 30;
             border-radius: 18px;
             overflow: hidden;
             background: #1e2d34;
