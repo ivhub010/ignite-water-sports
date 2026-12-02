@@ -188,9 +188,9 @@ export default function SiteHeader({ transparent = false }: SiteHeaderProps) {
                   <div id="ekit-megamenu-divided-right-navigation" className="elementskit-menu-container elementskit-menu-offcanvas-elements elementskit-navbar-nav-default ekit-nav-menu-one-page-no ekit-nav-dropdown-hover"><ul id="menu-divided-right-navigation" className="elementskit-navbar-nav elementskit-menu-po-left submenu-click-on-icon">
     <li className="menu-item nav-item elementskit-mobile-builder-content"><a href="/our-events" className="ekit-menu-nav-link">Events</a></li>
     <li className="menu-item menu-item-has-children nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"><a href="/shop" className="ekit-menu-nav-link ekit-menu-dropdown-toggle">Shop</a>
-      <ul className="elementskit-dropdown elementskit-submenu-panel">
+      {/* <ul className="elementskit-dropdown elementskit-submenu-panel">
         <li className="menu-item nav-item elementskit-mobile-builder-content"><a href="/shop" className="ekit-menu-nav-link">Merch</a></li>
-      </ul>
+      </ul> */}
     </li>
     <li className="menu-item nav-item elementskit-mobile-builder-content"><a href="/faq" className="ekit-menu-nav-link">FAQ</a></li>
     <li className="menu-item nav-item elementskit-mobile-builder-content"><a href="/contact-us" className="ekit-menu-nav-link">Contact Us</a></li>
@@ -486,7 +486,7 @@ export default function SiteHeader({ transparent = false }: SiteHeaderProps) {
                               </span>
                             </a>
 
-                            <ul
+                            {/* <ul
                               className="elementskit-dropdown elementskit-submenu-panel"
                               style={{
                                 display: mobileSubmenu === "shop" ? "inline-block" : "none",
@@ -497,7 +497,7 @@ export default function SiteHeader({ transparent = false }: SiteHeaderProps) {
                                   Merch
                                 </a>
                               </li>
-                            </ul>
+                            </ul> */}
                           </li>                         
                          <li id="menu-item-faq" className="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content" data-vertical-menu="750px"><a href="/faq" className="ekit-menu-nav-link">FAQ</a></li>
                          <li id="menu-item-faq" className="menu-item menu-item-type-post_type menu-item-object-page nav-item elementskit-mobile-builder-content" data-vertical-menu="750px"><a href="/contact-us" className="ekit-menu-nav-link">Contact Us</a></li></ul><div className="elementskit-nav-identity-panel"><button className="elementskit-menu-close elementskit-menu-toggler" type="button">X</button></div></div>
