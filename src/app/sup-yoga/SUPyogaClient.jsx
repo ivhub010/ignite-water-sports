@@ -57,7 +57,7 @@ const sessionDetails = [
   {
     icon: 'users',
     label: 'Group size',
-    value: 'Minimum of 10 people',
+    value: 'Choose your private class',
   },
   {
     icon: 'yoga',
@@ -67,7 +67,7 @@ const sessionDetails = [
   {
     icon: 'instructor',
     label: 'Led by',
-    value: 'A certified yoga instructor',
+    value: 'Our certified yoga instructor, or your own instructor',
   },
   {
     icon: 'pin',
@@ -131,7 +131,7 @@ const faqs = [
   {
     question: 'Is SUP yoga a private class?',
     answer:
-      'Yes. Our SUP yoga classes are private group classes, with a minimum of 10 people per class.',
+      'SUP yoga is a private class. The minimum is 10 people with our instructor, or 6 people if you bring your own instructor and hire our boards.',
   },
   {
     question: 'Can I join SUP yoga on my own?',
@@ -389,7 +389,7 @@ export function SUPyogaClient() {
               {/* <h2>SUP rental on Palm Jumeirah</h2> */}
 
               <p>
-                Take your yoga practice onto the water. Private group classes led by a certified yoga instructor, for all levels, with a minimum of 10 people.
+                Private group classes for all levels. Choose our certified yoga instructor (minimum 10 people), or bring your own instructor and hire our boards (minimum 6 people).
               </p>
 
               <div className="sup-booking-actions">
@@ -403,7 +403,7 @@ export function SUPyogaClient() {
                 </a>
 
                 <span className="sup-booking-price">
-                  Private classes, minimum 10 people
+                  Private classes, from 6 people
                 </span>
               </div>
             </div>
@@ -439,30 +439,56 @@ export function SUPyogaClient() {
               </div>
             <div className="details-column">
                 <div className="info-panel sup-private-booking-panel">
-                    <h2 className="panel-title">Book a private class</h2>
+                  <h2 className="panel-title">Book a private class</h2>
 
-                    <h3 className="sup-private-heading">
-                      Groups of 10 or more
-                    </h3>
+                  <h3 className="sup-private-heading">
+                    Groups of 6 or more
+                  </h3>
 
-                    <p className="sup-private-description">
-                      Message us for group SUP yoga packages and prices.
-                      Our team will get back to you.
-                    </p>
+                  <div className="sup-private-packages">
+                    <div className="sup-private-package">
+                      <h4>With our instructor</h4>
 
-                    <a
-                      href={CORPORATE_WHATSAPP_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="camp-message-btn"
-                    >
-                      Ask about group packages
-                    </a>
+                      <p>
+                        A certified yoga instructor leads your group.
+                        Minimum of 10 people.{" "}
+                        <strong className="sup-private-price">
+                          <DirhamIcon size="1em" /> 125 per person.
+                        </strong>
+                      </p>
+                    </div>
 
-                    <p className="camp-booking-note">
-                      Minimum of 10 people per private class
-                    </p>
+                    <div className="sup-private-package">
+                      <h4>With your own instructor</h4>
+
+                      <p>
+                        Bring your own instructor and hire our boards.
+                        Minimum of 6 people.{" "}
+                        <strong className="sup-private-price">
+                          <DirhamIcon size="1em" /> 70 per board.
+                        </strong>
+                      </p>
+                    </div>
                   </div>
+
+                  <p className="sup-private-description">
+                    Message us to book. Our team will get back to you.
+                  </p>
+
+                  <a
+                    href={CORPORATE_WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="camp-message-btn"
+                  >
+                    Ask about group packages
+                  </a>
+
+                  <p className="camp-booking-note">
+                    Minimum of 10 people with our instructor, or 6 people
+                    with your own instructor
+                  </p>
+                </div>
 
 
                 <div className="info-panel">
@@ -2014,52 +2040,118 @@ export function SUPyogaClient() {
           }
 
           /* PRIVATE SUP YOGA BOOKING */
-
           .sup-private-booking-panel {
-            padding: 35px;
+            padding: 30px;
+            background: #f5f6f7;
+            border-radius: 24px;
+          }
+
+          .sup-private-booking-panel .panel-title {
+            margin: 0 0 24px;
+            color: #71787c;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: 1.6px;
+            text-transform: none;
           }
 
           .sup-private-heading {
-            margin: 25px 0 12px;
-            color: #111;
-            font-size: clamp(28px, 3vw, 38px);
+            margin: 0 0 14px;
+            color: #202d33;
+            font-size: 26px;
             font-weight: 800;
-            line-height: 1.15;
-            letter-spacing: -0.8px;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
           }
 
-          .sup-private-description {
-            margin: 0 0 22px;
-            color: #666;
-            font-size: 16px;
-            line-height: 1.8;
+          /* PACKAGE CARDS */
+
+          .sup-private-packages {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
           }
+
+          .sup-private-package {
+            padding: 20px;
+            background: #fff;
+            border: 1px solid #e1e5e7;
+            border-radius: 14px;
+          }
+
+          .sup-private-package h4 {
+            margin: 0 0 8px;
+            color: #202d33;
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.3;
+          }
+
+          .sup-private-package p {
+            margin: 0;
+            color: #6c767c;
+            font-size: 16px;
+            line-height: 1.65;
+          }
+
+          .sup-private-price {
+            color: #f58d32;
+            font-weight: 800;
+          }
+
+          .sup-private-price :global(svg) {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            vertical-align: -0.1em;
+            color: inherit;
+          }
+
+          /* BOOKING DESCRIPTION */
+
+          .sup-private-description {
+            margin: 16px 0 18px;
+            color: #6c767c;
+            font-size: 17px;
+            line-height: 1.6;
+          }
+
+          /* BOOKING BUTTON */
 
           .sup-private-booking-panel .camp-message-btn {
             display: flex;
             align-items: center;
             justify-content: center;
+            box-sizing: border-box;
             width: 100%;
-            min-height: 60px;
-            margin-top: 20px;
-            padding: 16px 20px;
-            background: #ff9017;
-            border-radius: 12px;
+            min-height: 70px;
+            margin: 0;
+            padding: 18px 20px;
+            background: #e99a45;
+            border-radius: 14px;
             color: #fff;
-            font-size: 17px;
-            font-weight: 700;
+            font-size: 19px;
+            font-weight: 800;
+            line-height: 1.4;
             text-align: center;
             text-decoration: none;
+            transition: background 0.25s ease;
           }
 
           .sup-private-booking-panel .camp-message-btn:hover {
-            background: #f47c00;
+            background: #ff9017;
+            color: #fff;
           }
 
+          /* BOOKING NOTE */
+
           .sup-private-booking-panel .camp-booking-note {
-            margin: 14px 0 0;
-            color: #999;
-            font-size: 13px;
+            margin: 16px 0 0;
+            color: #8e989f;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.65;
             text-align: center;
           }
 
@@ -2068,10 +2160,29 @@ export function SUPyogaClient() {
           @media (max-width: 767px) {
             .sup-private-booking-panel {
               padding: 24px 20px;
+              border-radius: 18px;
+            }
+
+            .sup-private-booking-panel .panel-title {
+              font-size: 18px;
+              margin-bottom: 20px;
             }
 
             .sup-private-heading {
-              font-size: 30px;
+              font-size: 24px;
+            }
+
+            .sup-private-package {
+              padding: 18px;
+              border-radius: 12px;
+            }
+
+            .sup-private-package h4 {
+              font-size: 18px;
+            }
+
+            .sup-private-package p {
+              font-size: 15px;
             }
 
             .sup-private-description {
@@ -2079,7 +2190,12 @@ export function SUPyogaClient() {
             }
 
             .sup-private-booking-panel .camp-message-btn {
-              font-size: 15px;
+              min-height: 60px;
+              font-size: 16px;
+            }
+
+            .sup-private-booking-panel .camp-booking-note {
+              font-size: 13px;
             }
           }
         `}</style>

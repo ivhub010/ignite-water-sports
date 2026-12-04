@@ -239,7 +239,7 @@ export default function Home() {
                                       data-widget_type="heading.default"
                                     >
                                       <h1 className="elementor-heading-title elementor-size-default">
-                                        Dubai&apos;s #1 water sports experience
+                                        Water sports, wellness and play on the Palm
                                       </h1>
                                     </div>
 
@@ -252,7 +252,7 @@ export default function Home() {
                                       data-widget_type="text-editor.default"
                                     >
                                       <p>
-                                        eFoil, kayak, SUP, kid's parties and more, right on the Palm.
+                                        eFoil, kayak, SUP, yoga, kids' parties and more, right on Palm Jumeirah.
                                       </p>
                                       <br/>
                                       <div
@@ -367,7 +367,7 @@ export default function Home() {
                                       data-widget_type="heading.default"
                                     >
                                       <h1 className="elementor-heading-title elementor-size-default">
-                                        Dubai's #1 water sports experience
+                                        Water sports, wellness and play on the Palm
                                       </h1>{" "}
                                     </div>
                                     <div
@@ -379,7 +379,7 @@ export default function Home() {
                                       data-widget_type="text-editor.default"
                                     >
                                       <p>
-                                        eFoil, kayak, SUP, kid's parties and more, right on the Palm.
+                                        eFoil, kayak, SUP, yoga, kids' parties and more, right on Palm Jumeirah.
                                       </p>
                                       <br/>
                                     </div>
@@ -477,7 +477,7 @@ export default function Home() {
                                       data-widget_type="heading.default"
                                     >
                                       <h1 className="elementor-heading-title elementor-size-default">
-                                        Dubai's #1 water sports experience
+                                        Water sports, wellness and play on the Palm
                                       </h1>{" "}
                                     </div>
                                     <div
@@ -489,7 +489,7 @@ export default function Home() {
                                       data-widget_type="text-editor.default"
                                     >
                                       <p>
-                                        eFoil, kayak, SUP, kid's parties and more, right on the Palm.
+                                        eFoil, kayak, SUP, yoga, kids' parties and more, right on Palm Jumeirah.
                                       </p>
                                       <br/>
                                     </div>

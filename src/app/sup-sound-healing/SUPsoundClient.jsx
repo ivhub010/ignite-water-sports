@@ -2019,7 +2019,7 @@ export function SUPsoundClient() {
           }
           .sound-hero-offer s { opacity: 0.75; }
           .sup-booking-price { display: inline-flex; align-items: center; }
-          .sound-booking-price { align-items: center; justify-content: space-between; }
+          .sound-booking-price { align-items: baseline; justify-content: center; }
           .sound-booking-price .sound-offer-badge { margin-top: 0; }
           .sound-price-detail { gap: 5px; }
           .sound-corporate-panel .sound-corporate-btn { margin-top: 12px; }

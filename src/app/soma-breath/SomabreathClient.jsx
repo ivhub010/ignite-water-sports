@@ -153,22 +153,26 @@ const somaPackages = [
     title: 'SOMA and coffee',
     description: 'Breath journey, then coffee included',
     price: 170,
+    saving: 5,
   },
   {
     title: 'SOMA and ice plunge',
     description: 'Breath journey, then a revitalising ice plunge',
     price: 210,
+    saving: 20,
   },
   {
     title: 'SOMA, ice plunge and coffee',
     description: 'Breath journey, ice plunge and coffee included',
     price: 230,
+    saving: 25,
   },
   {
     title: 'SOMA, ice plunge, paddle and coffee',
     description:
       'Breath journey, ice plunge, a SUP or single-seat kayak session and coffee',
     price: 270,
+    saving: 60,
   },
 ];
 
@@ -516,7 +520,19 @@ export function SomabreathClient() {
                     {somaPackages.map((pkg) => (
                       <div className="soma-package-card" key={pkg.title}>
                         <div className="soma-package-info">
-                          <strong>{pkg.title}</strong>
+
+                          <div className="soma-package-heading">
+                            <strong className="soma-package-title">
+                              {pkg.title}
+                            </strong>
+
+                            {pkg.saving > 0 && (
+                              <span className="soma-saving">
+                                Save AED {pkg.saving}
+                              </span>
+                            )}
+                          </div>
+
                           <p>{pkg.description}</p>
                         </div>
 
@@ -2096,7 +2112,24 @@ export function SomabreathClient() {
           }
 
 
-          /* SOMA BREATH PACKAGES */
+        /* SOMA BREATH PACKAGES */
+
+        .soma-packages-panel {
+          padding: 28px;
+          background: #f5f6f7;
+          border-radius: 24px;
+          min-width: 0;
+        }
+
+        .soma-packages-panel .panel-title {
+          margin: 0 0 24px;
+          color: #71787c;
+          font-size: 20px;
+          font-weight: 700;
+          line-height: 1.3;
+          letter-spacing: 1.6px;
+          text-transform: none;
+        }
 
         .soma-package-list {
           display: flex;
@@ -2111,8 +2144,8 @@ export function SomabreathClient() {
           gap: 16px;
           padding: 20px;
           background: #fff;
-          border: 1px solid #e5e8ea;
-          border-radius: 12px;
+          border: 1px solid #e1e5e7;
+          border-radius: 14px;
         }
 
         .soma-package-info {
@@ -2120,46 +2153,105 @@ export function SomabreathClient() {
           min-width: 0;
         }
 
-        .soma-package-info strong {
-          display: block;
-          color: #30373b;
-          font-size: 16px;
-          font-weight: 700;
-          line-height: 1.3;
+        /* PACKAGE TITLE AND SAVING BADGE */
+
+        .soma-package-heading {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 8px 10px;
         }
 
-        .soma-package-info p {
-          margin: 5px 0 0;
-          color: #8a9297;
-          font-size: 13px;
-          line-height: 1.5;
-        }
-
-        .soma-package-price {
-          display: inline-flex;
-          align-items: baseline;
-          gap: 4px;
-          flex-shrink: 0;
-          color: #f39836;
+        .soma-package-info .soma-package-title {
+          display: inline-block;
+          color: #202d33;
           font-size: 18px;
           font-weight: 800;
+          line-height: 1.35;
+        }
+
+        .soma-saving {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          padding: 4px 12px;
+          background: #ff9017;
+          color: #fff;
+          border-radius: 30px;
+          font-size: 12px;
+          font-weight: 700;
+          line-height: 1.3;
           white-space: nowrap;
         }
 
-        .soma-packages-panel .soma-booking-btn {
-          width: 100%;
-          margin-top: 18px;
-          background: #f39836;
-          border-radius: 12px;
-          color: #fff;
-          font-size: 16px;
+        /* PACKAGE DESCRIPTION */
+
+        .soma-package-info p {
+          margin: 8px 0 0;
+          color: #8e989f;
+          font-size: 15px;
+          font-weight: 400;
+          line-height: 1.55;
         }
 
-        .soma-packages-panel .camp-booking-note {
-          margin-top: 12px;
+        /* PACKAGE PRICE */
+
+        .soma-package-price {
+          display: inline-flex;
+          align-items: center;
+          justify-content: flex-end;
+          gap: 5px;
+          flex-shrink: 0;
+          color: #f59138;
+          font-size: 25px;
+          font-weight: 800;
+          line-height: 1.2;
+          white-space: nowrap;
+        }
+
+        .soma-package-price :global(svg) {
+          width: 0.85em;
+          height: 0.85em;
+          flex-shrink: 0;
+          color: inherit;
+        }
+
+        /* BOOKING BUTTON */
+
+        .soma-packages-panel .soma-booking-btn {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-sizing: border-box;
+          width: 100%;
+          min-height: 76px;
+          padding: 20px;
+          margin-top: 18px;
+          background: #e99a45;
+          border-radius: 14px;
+          color: #fff;
+          font-size: 20px;
+          font-weight: 800;
+          line-height: 1.4;
           text-align: center;
-          color: #999;
-          font-size: 13px;
+          text-decoration: none;
+          transition: background 0.25s ease;
+        }
+
+        .soma-packages-panel .soma-booking-btn:hover {
+          background: #ff9017;
+          color: #fff;
+        }
+
+        /* BOOKING NOTE */
+
+        .soma-packages-panel .camp-booking-note {
+          margin: 16px 0 0;
+          color: #8e989f;
+          font-size: 15px;
+          font-weight: 400;
+          line-height: 1.6;
+          text-align: center;
         }
 
         /* SOMA BENEFITS */
@@ -2183,28 +2275,81 @@ export function SomabreathClient() {
         }
 
         /* MOBILE */
-
         @media (max-width: 767px) {
-          .soma-package-card {
-            padding: 16px 14px;
-            gap: 10px;
+          .soma-packages-panel {
+            padding: 24px 18px;
+            border-radius: 18px;
           }
 
-          .soma-package-info strong {
-            font-size: 14px;
+          .soma-packages-panel .panel-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+          }
+
+          .soma-package-card {
+            padding: 16px;
+            gap: 12px;
+            border-radius: 12px;
+          }
+
+          .soma-package-info .soma-package-title {
+            font-size: 16px;
+          }
+
+          .soma-package-heading {
+            gap: 7px 8px;
           }
 
           .soma-package-info p {
-            font-size: 12px;
+            font-size: 14px;
+            margin-top: 7px;
+          }
+
+          .soma-saving {
+            padding: 3px 10px;
+            font-size: 11px;
           }
 
           .soma-package-price {
-            font-size: 15px;
+            font-size: 22px;
+          }
+
+          .soma-packages-panel .soma-booking-btn {
+            min-height: 62px;
+            font-size: 18px;
+            border-radius: 12px;
+          }
+
+          .soma-packages-panel .camp-booking-note {
+            font-size: 13px;
           }
 
           .soma-benefit-tag {
             padding: 7px 13px;
             font-size: 12px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .soma-package-card {
+            padding: 14px;
+            gap: 10px;
+          }
+
+          .soma-package-info .soma-package-title {
+            font-size: 15px;
+          }
+
+          .soma-package-info p {
+            font-size: 13px;
+          }
+
+          .soma-package-price {
+            font-size: 20px;
+          }
+
+          .soma-package-heading {
+            gap: 6px;
           }
         }
         `}</style>

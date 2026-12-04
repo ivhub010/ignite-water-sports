@@ -109,12 +109,12 @@ const faqs = [
   {
     question: 'Do I need experience to try SUP?',
     answer:
-      'No experience needed. Our certified instructors give you a full briefing and tutorial before you get on the water. SUP is one of the easiest water sports to pick up and most people are paddling confidently within minutes.',
+      'No experience is needed. Instructors give a full safety briefing, and most people feel confident within minutes.',
   },
   {
-    question: 'What should I bring?',
+    question: 'Is there a pack for regular paddlers?',
     answer:
-      'Wear swimwear or clothing you don’t mind getting wet. Bring sunscreen, sunglasses, and a water bottle. We provide the board, paddle, and life jacket.',
+      'Yes. The Flexi Pack gives you 4 hours for AED 240 on a standup paddle board or a single seat kayak. That works out at AED 60 an hour instead of AED 75. Use the hours across separate visits or share them with friends. You can book it online when you click Book now.',
   },
   {
     question: 'How long is a session?',

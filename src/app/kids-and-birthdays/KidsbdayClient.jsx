@@ -8,12 +8,12 @@ import "dirham/css";
 import { DirhamIcon } from "dirham/react";
 
 const QUOTE_URL = 'https://api.whatsapp.com/send?phone=971522495311&text=I%20would%20like%20more%20information%20on%20your%20birthday%20packages';
-const GUIDE_URL = 'https://ignitewatersports.com/wp-content/uploads/2026/11/IGNITE-Water-Sports-Birthday-Party-Guide.pdf';
+const GUIDE_URL = 'https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE-Water-Sports-Birthday-Party-Guide.pdf';
 
 const birthdayPackages = [
   {
     id: 'water-sports-park', title: 'Water sports and water park', age: '6 to 16 years',
-    duration: '1.5 hours', photo: 'https://ignitewatersports.com/wp-content/uploads/2024/02/kidscamp1.png', color: 'blue',
+    duration: '1.5 hours', photo: 'https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE-water-sports-and-water-park-birthday-party.png', color: 'blue',
     description: '30 minutes of water sports followed by 60 minutes on the IGNITE water park. The split can be adjusted to suit the celebrant.',
     features: [
       'Land-based challenges first, such as sack races and musical hoops',
@@ -23,7 +23,7 @@ const birthdayPackages = [
   },
   {
     id: 'water-sports', title: 'Water sports', age: '6 to 16 years',
-    duration: '1.5 hours', photo: 'https://ignitewatersports.com/wp-content/uploads/2024/02/IWS-New-Website-Banner-1-1.png', color: 'blue',
+    duration: '1.5 hours', photo: 'https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE-water-sports-birthday-party.png', color: 'blue',
     description: 'Land-based challenges followed by water sports, tailored to the age of the group.',
     features: [
       'Sack races and musical hoops before heading to the water',
@@ -373,7 +373,7 @@ export function KidsbdayClient() {
                         objectFit: "cover",
                       }}
                     />
-                  <span className="related-badge">Kayak</span>
+                  <span className="related-badge">eFoil</span>
                 </div>
 
                 <div className="related-card-content">

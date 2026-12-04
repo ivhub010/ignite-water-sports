@@ -66,6 +66,7 @@ export function ShopClient() {
               data-widget_type="heading.default"
             >
               <h1 className="elementor-heading-title elementor-size-default">IGNITE Merch</h1>
+              <p className="hero-line">Stand up paddle boards, carbon fibre paddles, leashes and IGNITE apparel, from Palm Jumeirah. Ordering for a team, venue or overseas? See wholesale and custom orders.</p>
             </div>
           </div>
         </div>
@@ -133,12 +134,31 @@ export function ShopClient() {
               ))}
             </div>
             <p className="shop-product-count">Showing {visibleProducts.length} of {products.length} products</p>
+            {/* Wholesale and custom orders */}
+            <section className="shop-wholesale">
+              <h2>Need boards or merch for your team or business?</h2>
+
+              <p>
+                We supply IGNITE boards, paddles and merch internationally
+                and offer white label. Tell us what you need and we'll quote.
+              </p>
+
+              <a
+                href="https://wa.me/971522495311?text=Hi%20IGNITE%2C%20I%20would%20like%20to%20enquire%20about%20wholesale%20and%20custom%20orders."
+                className="shop-wholesale-btn"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Wholesale and custom orders
+              </a>
+            </section>
           </div>
         </section>
 
         <style jsx>{`
           .sup-page { background: #fff; overflow: hidden; }
-          .sup { display: flex !important; min-height: 420px !important; background-image: url('/watersports/loch.png') !important; background-position: center; background-size: cover; }
+          .hero-line{color: #fff;max-width: 740px;margin: auto;font-size: 17px;line-height: 1.6;text-align:center;}
+          .sup { display: flex !important; min-height: 420px !important; background-image: linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.5)), url(/watersports/loch.png) !important; background-position: center; background-size: cover; }
           .sup .e-con-inner { align-content: center !important; }
           .sup h1 { font-size: 40px; color: #fff; text-align: center; }
           .ignite-shop { padding: 38px 0 55px; color: #242a2e; }
@@ -163,6 +183,79 @@ export function ShopClient() {
           .shop-add-btn { min-height: 46px; width: 100%; margin-top: auto; padding: 10px 12px; border: 0; border-radius: 10px; background: #f39836; color: white; font-size: 16px; font-weight: 700; cursor: pointer; transition: background .2s; }
           .shop-add-btn:hover { background: #e78318; }
           .shop-product-count { margin: 34px 0 0; color: #92999d; text-align: center; font-size: 14px; }
+          /* Wholesale and custom orders */
+          .shop-wholesale {
+            margin-top: 45px;
+            padding: 55px 40px 45px;
+            background: #f4f5f6;
+            border-radius: 30px;
+            text-align: center;
+          }
+
+          .shop-wholesale h2 {
+            margin: 0 0 22px;
+            color: #202d34;
+            font-size: 34px;
+            font-weight: 800;
+            line-height: 1.3;
+            letter-spacing: -0.5px;
+          }
+
+          .shop-wholesale p {
+            max-width: 850px;
+            margin: 0 auto 32px;
+            color: #6d767c;
+            font-size: 21px;
+            line-height: 1.65;
+            font-weight: 400;
+          }
+
+          .shop-wholesale-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 48px;
+            background: #e99b46;
+            color: #fff !important;
+            border-radius: 17px;
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.4;
+            text-decoration: none !important;
+            transition: background 0.2s ease;
+          }
+
+          .shop-wholesale-btn:hover {
+            background: #f39836;
+            color: #fff !important;
+          }
+
+          @media (max-width: 650px) {
+            .shop-wholesale {
+              margin-top: 30px;
+              padding: 30px 20px;
+              border-radius: 22px;
+            }
+
+            .shop-wholesale h2 {
+              font-size: 25px;
+              margin-bottom: 15px;
+            }
+
+            .shop-wholesale p {
+              font-size: 16px;
+              line-height: 1.6;
+              margin-bottom: 24px;
+            }
+
+            .shop-wholesale-btn {
+              width: 100%;
+              padding: 18px 15px;
+              font-size: 17px;
+              border-radius: 12px;
+              box-sizing: border-box;
+            }
+          }
           @media (max-width: 900px) { .shop-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
           @media (max-width: 650px) { .sup { min-height: 270px !important; } .sup h1 { font-size: 30px; } .ignite-shop { padding: 26px 0 40px; } .shop-container { width: calc(100% - 30px); } .shop-filters { gap: 8px; } .shop-filter { padding: 9px 14px; font-size: 13px; } .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .shop-product { border-radius: 14px; } .shop-product-info { padding: 13px 12px; } .shop-product-info h2 { font-size: 14px; } .shop-product-price { font-size: 15px; } .shop-add-btn { font-size: 13px; min-height: 42px; } .shop-photo-placeholder { font-size: 10px; left: 8px; } }
         `}</style>

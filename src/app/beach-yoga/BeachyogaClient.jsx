@@ -68,11 +68,35 @@ const goodToKnow = [
 ];
 
 const campPackages = [
-  { title: 'Single class', description: 'An hour of yoga with a view of the Palm', price: 60 },
-  { title: 'Yoga and paddle', description: 'An hour of yoga and a SUP or single-seater kayak rental', price: 100 },
-  { title: 'Yoga, plunge and coffee', description: 'Yoga, an ice plunge, a SUP or single-seater kayak rental and a coffee voucher', price: 150 },
-  { title: 'Weekend wellness pack', description: 'Yoga, an ice plunge, a SUP or single-seat kayak and a coffee voucher', price: 200 },
-  { title: '4 pack yoga and coffee', description: '4 yoga sessions to use on different days or share with friends, plus 4 coffee vouchers', price: 250 },
+  {
+    title: 'Single class',
+    description: 'An hour of yoga with a view of the Palm',
+    price: 60,
+  },
+  {
+    title: 'Yoga and paddle',
+    description: 'An hour of yoga and a SUP or single-seater kayak rental',
+    price: 100,
+    saving: 35,
+  },
+  {
+    title: 'Yoga, plunge and coffee',
+    description: 'Yoga, an ice plunge, a SUP or single-seater kayak rental and a coffee voucher',
+    price: 150,
+    saving: 15,
+  },
+  {
+    title: 'Weekend wellness pack',
+    description: 'Yoga, an ice plunge, a SUP or single-seat kayak and a coffee voucher',
+    price: 200,
+    saving: 40,
+  },
+  {
+    title: '4 pack yoga and coffee',
+    description: '4 yoga sessions to use on different days or share with friends, plus 4 coffee vouchers',
+    price: 250,
+    saving: 90,
+  },
 ];
 
 const whyIgnite = [
@@ -375,16 +399,47 @@ export function BeachyogaClient() {
             <div className="details-column">
                 <div className="info-panel camp-next-panel">
                   <h2 className="panel-title">Classes and packages</h2>
+
                   <div className="camp-package-list">
                     {campPackages.map((pkg) => (
                       <div className="camp-package" key={pkg.title}>
-                        <div><strong>{pkg.title}</strong><p>{pkg.description}</p></div>
-                        <strong className="camp-package-price"><DirhamIcon size="1em" /> {pkg.price}</strong>
+                        <div className="camp-package-content">
+
+                          <div className="camp-package-heading">
+                            <strong className="camp-package-title">
+                              {pkg.title}
+                            </strong>
+
+                            {pkg.saving > 0 && (
+                              <span className="camp-saving">
+                                Save AED {pkg.saving}
+                              </span>
+                            )}
+                          </div>
+
+                          <p>{pkg.description}</p>
+
+                        </div>
+
+                        <strong className="camp-package-price">
+                          <DirhamIcon size="1em" /> {pkg.price}
+                        </strong>
                       </div>
                     ))}
                   </div>
-                  <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="camp-message-btn">Book your class</a>
-                  <p className="camp-booking-note">Check the booking page for current class times</p>
+
+                  <a
+                    href={BOOKING_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="camp-message-btn"
+                  >
+                    Book your class
+                  </a>
+
+                  <p className="camp-booking-note">
+                    Check the booking page for current class times
+                  </p>
                 </div>
                 <div className="info-panel">
                   <h2 className="panel-title">Good to know</h2>
@@ -1690,8 +1745,28 @@ export function BeachyogaClient() {
             stroke: #ff9017;
           }
 
+          /* CLASSES AND PACKAGES */
+
+          .camp-next-panel {
+            padding: 28px;
+            background: #f5f6f7;
+            border-radius: 24px;
+            min-width: 0;
+          }
+
+          .camp-next-panel .panel-title {
+            margin: 0 0 24px;
+            color: #71787c;
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: 1.6px;
+            text-transform: none;
+          }
+
           .camp-package-list {
-            display: grid;
+            display: flex;
+            flex-direction: column;
             gap: 12px;
           }
 
@@ -1699,72 +1774,116 @@ export function BeachyogaClient() {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 15px;
+            gap: 18px;
             padding: 20px;
             background: #fff;
-            border: 1px solid #e5e8ea;
+            border: 1px solid #e1e5e7;
             border-radius: 14px;
           }
 
-          .camp-package > div {
+          .camp-package-content {
             flex: 1;
+            min-width: 0;
           }
 
-          .camp-package strong {
-            color: #26343b;
+          /* PACKAGE TITLE AND SAVING */
+
+          .camp-package-heading {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px 9px;
           }
 
-          .camp-package p {
-            margin: 5px 0 0;
-            color: #8a9297;
-            font-size: 13px;
-            line-height: 1.5;
+          .camp-package-title {
+            color: #202d33;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.35;
           }
 
           .camp-saving {
-            display: table;
-            margin-top: 5px;
-            padding: 3px 9px;
-            background: #e0f5eb;
-            color: #26956b;
-            border-radius: 20px;
-            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4px 12px;
+            margin: 0;
+            background: #ff9017;
+            color: #fff;
+            border-radius: 30px;
+            font-size: 12px;
             font-weight: 700;
+            line-height: 1.3;
+            white-space: nowrap;
           }
+
+          /* PACKAGE DESCRIPTION */
+
+          .camp-package p {
+            margin: 8px 0 0;
+            color: #8e989f;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.55;
+          }
+
+          /* PACKAGE PRICE */
 
           .camp-package-price {
             display: inline-flex;
             align-items: center;
+            justify-content: flex-end;
+            flex-shrink: 0;
             gap: 5px;
-            color: #ff9017 !important;
-            font-size: 20px;
+            color: #f59138;
+            font-size: 25px;
+            font-weight: 800;
+            line-height: 1.2;
             white-space: nowrap;
           }
+
+          .camp-package-price :global(svg) {
+            width: 0.85em;
+            height: 0.85em;
+            flex-shrink: 0;
+            color: inherit;
+          }
+
+          /* BOOKING BUTTON */
 
           .camp-message-btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 18px 20px;
-            margin-top: 16px;
-            background: #f39836;
+            box-sizing: border-box;
+            width: 100%;
+            min-height: 76px;
+            padding: 20px;
+            margin-top: 18px;
+            background: #e99a45;
             color: #fff;
-            border-radius: 12px;
-            font-weight: 700;
+            border-radius: 14px;
+            font-size: 20px;
+            font-weight: 800;
+            line-height: 1.4;
             text-align: center;
             text-decoration: none;
-            transition: background 0.2s;
+            transition: background 0.25s ease;
           }
 
           .camp-message-btn:hover {
-            background: #ff8a12;
+            background: #ff9017;
             color: #fff;
           }
 
+          /* BOOKING NOTE */
+
           .camp-booking-note {
-            margin: 12px 0 0;
-            color: #8a9297;
-            font-size: 12px;
+            margin: 16px 0 0;
+            color: #8e989f;
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 1.6;
             text-align: center;
           }
 

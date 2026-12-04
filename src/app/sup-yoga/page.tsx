@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   title: "SUP yoga Dubai | Private group SUP yoga classes on Palm Jumeirah",
 
   description:
-    "Private group SUP yoga classes on Palm Jumeirah for groups of 10 or more. All levels, led by a certified yoga instructor. Ask about packages.",
+    "Private group SUP yoga classes on Palm Jumeirah for groups of 6 or more. Choose our instructor or bring your own. Ask about packages.",
 
   openGraph: {
     title: "SUP yoga Dubai | Private group SUP yoga classes on Palm Jumeirah",
 
     description:
-    "Private group SUP yoga classes on Palm Jumeirah for groups of 10 or more. All levels, led by a certified yoga instructor. Ask about packages.",
+    "Private group SUP yoga classes on Palm Jumeirah for groups of 6 or more. Choose our instructor or bring your own. Ask about packages.",
     type: "website",
     siteName: "IGNITE Water Sports",
     images: [
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     title: "SUP yoga Dubai | Private group SUP yoga classes on Palm Jumeirah",
 
     description:
-    "Private group SUP yoga classes on Palm Jumeirah for groups of 10 or more. All levels, led by a certified yoga instructor. Ask about packages.",
+    "Private group SUP yoga classes on Palm Jumeirah for groups of 6 or more. Choose our instructor or bring your own. Ask about packages.",
     images: [
       "https://ignitewatersports.com/wp-content/uploads/2024/12/IGNITE_SocialIcon_WhiteWLogo_WaterSports.png",
     ],
