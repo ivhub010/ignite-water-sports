@@ -354,6 +354,58 @@ var PRODUCTS = {
         },
     ],
 };
+var CLASS_CATS = [
+  { id: 'yoga', name: 'Beach Yoga' },
+  { id: 'sound', name: 'SUP Sound Healing' },
+  { id: 'moon', name: 'Full Moon Series' },
+  { id: 'supyoga', name: 'SUP Yoga' },
+  { id: 'soma', name: 'SOMA Breath' },
+  { id: 'reset', name: 'IGNITE Reset Club' }
+];
+var CLASS_INFO = {
+  yoga: 'Saturdays at 6:30 am. Seasonal schedule.',
+  sound: 'Saturdays at 6:30 am. Next dates to be confirmed.',
+  moon: 'Once a month, on the full moon. Next date to be confirmed.',
+  supyoga: 'Private SUP yoga for groups. Pick your date and time.',
+  soma: 'Saturdays at 8:00 am.',
+  reset: 'Saturdays at 7:00 am.'
+};
+var NOPROD = { id: 'none', name: 'No class selected', dur: '', price: 0, unit: 'guests', note: '' };
+function sched(list, extra) { return list.map(function (p) { for (var k in extra) { if (p[k] === undefined) p[k] = extra[k]; } return p; }); }
+PRODUCTS.yoga = sched([
+  { id: 'by1', name: 'Beach Yoga', price: 60, note: 'Yoga class on the beach' },
+  { id: 'by2', name: 'Yoga and Paddle', price: 100, note: 'Beach yoga plus a paddle', tag: 'Save Ð 35', save: 35 },
+  { id: 'by3', name: 'Yoga, Plunge and Coffee', price: 150, note: 'Beach yoga, ice plunge and a coffee', tag: 'Save Ð 15', save: 15 },
+  { id: 'by4', name: 'Weekend Wellness Pack', price: 200, note: 'Yoga, plunge, paddle and coffee', tag: 'Save Ð 40', save: 40 },
+  { id: 'by5', name: '4 Pack Yoga and Coffee', price: 250, unit: 'packs', note: 'Four yoga classes with coffee', tag: 'Save Ð 90', save: 90 }
+], { dur: 'Sat 6:30 am', unit: 'guests', days: [6], hours: [6.5], slotLabel: '6:30 am' });
+PRODUCTS.sound = sched([
+  { id: 'ss1', name: 'SUP Sound Healing', price: 100, was: 200, note: 'Sound healing on a SUP board', tag: 'Save Ð 100', save: 100 }
+], { dur: 'Sat 6:30 am', unit: 'guests', days: [6], hours: [6.5], slotLabel: '6:30 am', blocked: 'Next dates to be confirmed' });
+PRODUCTS.moon = sched([
+  { id: 'fm1', name: 'Yoga only', price: 100, dur: 'Starts 7 pm', note: 'Full Moon Yoga' },
+  { id: 'fm2', name: 'Sound healing only', price: 200, dur: 'Starts 9 pm', note: 'SUP Sound Healing' },
+  { id: 'fm3', name: 'SOMA Breath only', price: 200, dur: 'Starts 8 pm', note: 'Guided breathwork with music and headsets' },
+  { id: 'fm4', name: 'Yoga and SOMA Breath', price: 250, dur: 'Starts 7 pm', note: 'Full Moon Yoga at 7 pm, then SOMA Breath at 8 pm', tag: 'Save Ð 50', save: 50 },
+  { id: 'fm5', name: 'Yoga, sound healing and SOMA Breath', price: 300, dur: 'Starts 7 pm', note: 'The full evening', tag: 'Save Ð 200', save: 200 }
+], { unit: 'guests', blocked: 'Next date to be confirmed' });
+PRODUCTS.supyoga = [
+  { id: 'sy1', name: 'Private group with instructor', dur: 'per person', price: 125, unit: 'people', note: 'Minimum 10 people', min: 10 },
+  { id: 'sy2', name: 'Your own instructor, board hire', dur: 'per board', price: 70, unit: 'boards', note: 'Minimum 6 boards', min: 6 }
+];
+PRODUCTS.soma = sched([
+  { id: 'sb1', name: 'Soma Breath', price: 150, note: 'Guided breathwork session' },
+  { id: 'sb2', name: 'Soma and Coffee', price: 170, note: 'Breathwork plus a coffee', tag: 'Save Ð 5', save: 5 },
+  { id: 'sb3', name: 'Soma and Ice Plunge', price: 210, note: 'Breathwork plus an ice plunge', tag: 'Save Ð 20', save: 20 },
+  { id: 'sb4', name: 'Soma, Ice Plunge, Coffee', price: 230, note: 'Breathwork, ice plunge and a coffee', tag: 'Save Ð 25', save: 25 },
+  { id: 'sb5', name: 'Soma, Ice Plunge, Paddle, Coffee', price: 270, note: 'Breathwork, ice plunge, paddle and coffee', tag: 'Save Ð 60', save: 60 }
+], { dur: 'Sat 8:00 am', unit: 'guests', blocked: 'Not on at the moment' });
+PRODUCTS.reset = sched([
+  { id: 'rc1', name: 'IGNITE Reset Club', dur: 'Sat 7:00 am', price: 160, was: 275, note: '3 rotations: mobility, HIIT and ice plunge. Includes a SUP or single seat kayak rental', tag: 'Save Ð 115', save: 115 },
+  { id: 'rc2', name: 'IGNITE Reset Club Flexi Pack', dur: '4 sessions', price: 500, was: 1100, unit: 'packs', note: 'Use yourself or with friends. 3 rotations (mobility, HIIT, ice plunge) plus a SUP or single seat kayak rental. Valid for one month', tag: 'Save Ð 600', save: 600 }
+], { unit: 'guests', blocked: 'Coming soon' });
+var MODES = [{ id: 'rentals', name: 'Rentals', sub: 'SUP, kayak, E-Foil, pedalo, water park' }, { id: 'classes', name: 'Classes', sub: 'Yoga, sound healing, breathwork' }];
+
 var HOURS = [6.5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 16.5];
 var GROUPS = [
     { label: "Morning", min: 0, max: 12 },
@@ -480,62 +532,38 @@ function getValues(s, setState, base) {
     var self = {
         setState: (patch) => setState((old) => ({ ...old, ...patch })),
     };
+    var mode = s.mode || "rentals";
     var prods = PRODUCTS[s.cat];
-    var prod =
-        prods.filter(function (p) {
-            return p.id === s.pid;
-        })[0] || prods[0];
-
-    var cats = CATS.map(function (c) {
-        var on = c.id === s.cat;
-        return {
-            name: c.name,
-            style: on ? CAT_ON : CAT_OFF,
-            pressed: on ? "true" : "false",
-            pick: function () {
-                self.setState({
-                    cat: c.id,
-                    pid: PRODUCTS[c.id][0].id,
-                    qty: 1,
-                    variant: null,
-                    resident: false,
-                    day: firstAllowed(PRODUCTS[c.id][0]),
-                    month: monthOf(firstAllowed(PRODUCTS[c.id][0])),
-                    slot: null,
-                });
-            },
-        };
-    });
-
-    var products = prods.map(function (p) {
+    var selected = prods.find(p => p.id === s.pid && !p.blocked);
+    var noProd = !selected;
+    var prod = selected || NOPROD;
+    function selectCategory(cat, nextMode) {
+        var p = PRODUCTS[cat].find(p => !p.blocked);
+        var day = p ? firstAllowed(p) : 0;
+        if (p && p.hours && day === 0 && !isOpen(day, p.hours[0])) {
+            for (var d = 1; d <= 75; d++) if (allowed(p, d)) { day = d; break; }
+        }
+        self.setState({ mode: nextMode, cat, pid: p?.id || null,
+            qty: p?.min || 1, variant: null, resident: false, day,
+            month: monthOf(day), slot: p?.hours && isOpen(day, p.hours[0]) ? p.hours[0] : null });
+    }
+    var modes = MODES.map(m => ({ ...m, on: m.id === mode,
+        pick: () => { if (m.id !== mode) selectCategory((m.id === 'classes' ? CLASS_CATS : CATS)[0].id, m.id); } }));
+    var cats = (mode === 'classes' ? CLASS_CATS : CATS).map(c => ({
+        name: c.name, style: c.id === s.cat ? CAT_ON : CAT_OFF,
+        pressed: c.id === s.cat, pick: () => { if (c.id !== s.cat) selectCategory(c.id, mode); }
+    }));
+    var products = prods.map(p => {
         var on = p.id === prod.id;
-        return {
-            name: p.name,
-            dur: p.dur,
-            note: p.note,
-            price: fmt(p.price),
-            on: on,
-            hasTag: !!p.tag,
-            tag: p.tag || "",
-            style: on ? P_ON : P_OFF,
-            pressed: on ? "true" : "false",
-            pick: function () {
+        return { ...p, price: fmt(p.price), was: p.was ? fmt(p.was) : '', on,
+            hasTag: !!p.tag, pressed: on, style: p.blocked ? P_OFF + '; opacity: .82; cursor: not-allowed' : on ? P_ON : P_OFF,
+            pick: () => {
+                if (p.blocked) return;
                 var nd = allowed(p, s.day) ? s.day : firstAllowed(p);
-                var ns = p.hours
-                    ? p.hours[0]
-                    : isOpen(nd, s.slot) && hourOk(p, s.slot)
-                      ? s.slot
-                      : null;
-                if (ns !== null && !isOpen(nd, ns)) ns = null;
-                self.setState({
-                    pid: p.id,
-                    resident: false,
-                    variant: null,
-                    day: nd,
-                    month: monthOf(nd),
-                    slot: ns,
-                });
-            },
+                var ns = p.hours ? p.hours[0] : isOpen(nd, s.slot) && hourOk(p, s.slot) ? s.slot : null;
+                if (!isOpen(nd, ns)) ns = null;
+                self.setState({ pid: p.id, qty: p.min || (prod.min ? 1 : s.qty), resident: false, variant: null, day: nd, month: monthOf(nd), slot: ns });
+            }
         };
     });
 
@@ -561,7 +589,7 @@ function getValues(s, setState, base) {
                     )) /
                     86400000,
             );
-            var ok = rel >= 0 && rel <= MAXD && allowed(prod, rel);
+            var ok = !noProd && rel >= 0 && rel <= MAXD && allowed(prod, rel);
             var on = ok && rel === s.day;
             var cd = new Date(
                 base.getFullYear(),
@@ -612,10 +640,10 @@ function getValues(s, setState, base) {
         : [];
     var slotOk =
         allowed(prod, s.day) && isOpen(s.day, s.slot) && hourOk(prod, s.slot);
-    var payOk = slotOk && !needVar;
-    var payPrompt = needVar ? prod.vPrompt : "Choose a time to continue";
+    var payOk = !noProd && slotOk && !needVar;
+    var payPrompt = noProd ? "Choose a class to continue" : needVar ? prod.vPrompt : "Choose a time to continue";
 
-    var LIST = prod.hours || HOURS;
+    var LIST = noProd ? [] : prod.hours || HOURS;
     var groups = GROUPS.map(function (g) {
         var slots = [];
         for (var i = 0; i < LIST.length; i++) {
@@ -646,17 +674,18 @@ function getValues(s, setState, base) {
     var total = prod.price * s.qty;
 
     return {
+        modes, mode, catNote: mode === "classes" ? CLASS_INFO[s.cat] : "",
         cats: cats,
         products: products,
         isEfoil: s.cat === "efoil",
         qty: s.qty,
         qtyQuestion:
-            "How many " + (vSel && vSel.unit ? vSel.unit : prod.unit) + "?",
+            "How many " + (vSel && vSel.unit ? vSel.unit : prod.unit) + "?" + (prod.min ? " (minimum " + prod.min + ")" : ""),
         inc: function () {
-            self.setState({ qty: Math.min(10, s.qty + 1) });
+            self.setState({ qty: Math.min(prod.min ? 40 : 10, s.qty + 1) });
         },
         dec: function () {
-            self.setState({ qty: Math.max(1, s.qty - 1) });
+            self.setState({ qty: Math.max(prod.min || 1, s.qty - 1) });
         },
         cells: cells,
         monthName: MNL[first.getMonth()] + " " + first.getFullYear(),
@@ -681,8 +710,8 @@ function getValues(s, setState, base) {
         }),
         sumProduct: vSel ? prod.name + " (" + vSel.name + ")" : prod.name,
         sumDur: prod.dur + ", " + fmt(prod.price) + " each",
-        sumDate: DN[dt.getDay()] + " " + dt.getDate() + " " + MN[dt.getMonth()],
-        sumTime: slotOk ? prod.slotLabel || hourLabel(s.slot) : "Choose a time",
+        sumDate: noProd ? "Choose a class" : DN[dt.getDay()] + " " + dt.getDate() + " " + MN[dt.getMonth()],
+        sumTime: !noProd && slotOk ? prod.slotLabel || hourLabel(s.slot) : "Choose a time",
         sumQtyLabel: prod.unit.charAt(0).toUpperCase() + prod.unit.slice(1),
         sumQtyLine: s.qty + " x " + fmt(prod.price),
         total: fmt(total),
@@ -715,6 +744,7 @@ function getValues(s, setState, base) {
 export function BookClient() {
     const [base, setBase] = useState(null);
     const [state, setState] = useState({
+        mode: "rentals",
         cat: "sup",
         pid: "sup1",
         qty: 2,
@@ -754,6 +784,7 @@ export function BookClient() {
             </>
         );
     const {
+        modes, mode, catNote,
         cats,
         products,
         isEfoil,
@@ -896,6 +927,14 @@ export function BookClient() {
                                     "flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px",
                                 )}
                             >
+                                <div role="tablist" aria-label="Booking type" style={css("display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid #E3E8EB")}>
+                                    {modes.map(m => (
+                                        <button key={m.id} type="button" role="tab" aria-selected={m.on} onClick={m.pick}
+                                            style={css("padding: 12px 4px; margin-bottom: -1px; background: transparent; border: 0; text-align: left; cursor: pointer; border-bottom: 3px solid " + (m.on ? "#54C8E8" : "transparent"))}>
+                                            <span style={css("font-size: 24px; font-weight: 700; color: " + (m.on ? "#222E34" : "#6B777D"))}>{m.name}</span>
+                                        </button>
+                                    ))}
+                                </div>
                                 <section
                                     style={css(
                                         "background: #f8f9fa; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px",
@@ -918,7 +957,7 @@ export function BookClient() {
                                                 "margin: 0; font-size: 22px; font-weight: 700",
                                             )}
                                         >
-                                            Choose your activity
+                                            {mode === "classes" ? "Choose your class" : "Choose your activity"}
                                         </h2>
                                     </div>
                                     <div
@@ -941,6 +980,7 @@ export function BookClient() {
                                             </Fragment>
                                         ))}
                                     </div>
+                                    {catNote && <div style={css("background: #FFFFFF; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #222E34")}>{catNote}</div>}
                                     {isEfoil && (
                                         <>
                                             <div
@@ -974,6 +1014,7 @@ export function BookClient() {
                                                     type="button"
                                                     style={css(p.style)}
                                                     aria-pressed={p.pressed}
+                                                    disabled={!!p.blocked}
                                                     onClick={p.pick}
                                                 >
                                                     <span
@@ -1012,6 +1053,7 @@ export function BookClient() {
                                                             </>
                                                         )}
                                                     </span>
+                                                    {p.blocked && <span style={css("background: #E3F6FB; color: #222E34; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px")}>{p.blocked}</span>}
                                                     {p.hasTag && (
                                                         <>
                                                             <span
@@ -1049,7 +1091,7 @@ export function BookClient() {
                                                                 "font-size: 16px; font-weight: 700; color: #222E34",
                                                             )}
                                                         >
-                                                            {moneyText(p.price)}
+                                                            {p.was && <span style={css("font-size: 13px; color: #888888; text-decoration: line-through; margin-right: 6px")}>{moneyText(p.was)}</span>}{moneyText(p.price)}
                                                         </span>
                                                     </span>
                                                 </button>
