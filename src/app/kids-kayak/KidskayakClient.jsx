@@ -132,7 +132,7 @@ const faqs = [
   {
     question: 'What if my child is older than 10?',
     answer:
-      'Children aged 6 and over can also use our regular kayaks with an adult supervising. See our <a href="https://ignitewatersports.onrender.com/kayak" target="_blank" rel="noopener noreferrer"><b>kayak rental page</b></a>.',
+      'Children aged 6 and over can also use our regular kayaks with an adult supervising. See our <a href="/kayak" target="_blank" rel="noopener noreferrer"><b>kayak rental page</b></a>.',
   },
   {
     question: 'What should my child bring?',

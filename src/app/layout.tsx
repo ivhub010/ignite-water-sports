@@ -37,9 +37,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Script src="/theme/wp/js/jquery/jquery-migrate.min5589.js?ver=3.4.1" strategy="beforeInteractive" />
 
         {/* Theme chrome: the custom cursor target and the accessibility skip link. */}
-        <div id="magic-cursor">
+        {/* <div id="magic-cursor">
           <div id="ball" />
-        </div>
+        </div> */}
         <a className="skip-link screen-reader-text" href="#content">
           Skip to content
         </a>

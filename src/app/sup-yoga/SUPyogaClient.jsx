@@ -136,7 +136,7 @@ const faqs = [
   {
     question: 'Can I join SUP yoga on my own?',
     answer:
-      'SUP yoga is a private class for a minimum of 10 people. To practise on your own, join our <b><a href="https://ignitewatersports.onrender.com/beach-yoga" target="_blank" rel="noopener noreferrer">beach yoga class</a></b>.',
+      'SUP yoga is a private class for a minimum of 10 people. To practise on your own, join our <b><a href="/beach-yoga" target="_blank" rel="noopener noreferrer">beach yoga class</a></b>.',
   },
   {
     question: 'Do I need yoga or paddle boarding experience?',
