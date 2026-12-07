@@ -469,7 +469,7 @@ export function KidsbdayClient() {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          object-position: center;
+          object-position: 50% 65%;
           transition: transform 0.4s ease;
         }
 

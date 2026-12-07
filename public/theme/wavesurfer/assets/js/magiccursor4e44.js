@@ -26,8 +26,8 @@ if ($("body").not(".is-mobile").hasClass("tt-magic-cursor")) {
         });
         document.addEventListener("mousemove", mouseMove);
         function mouseMove(e) {
-            $mouse.x = e.clientX;
-            $mouse.y = e.clientY;
+            // $mouse.x = e.clientX;
+            // $mouse.y = e.clientY;
         }
         gsap.ticker.add(updatePosition);
         function updatePosition() {

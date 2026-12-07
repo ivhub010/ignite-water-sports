@@ -141,9 +141,9 @@ export default function SiteHeader({ transparent = false }: SiteHeaderProps) {
         <li className="menu-item nav-item elementskit-mobile-builder-content"><a href="/e-foil" className="ekit-menu-nav-link">E-Foil</a></li>
       </ul>
     </li>
-    <li className="menu-item menu-item-has-children nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"><a href="#" className="ekit-menu-nav-link ekit-menu-dropdown-toggle">Kids and Birthday</a>
+    <li className="menu-item menu-item-has-children nav-item elementskit-dropdown-has relative_position elementskit-dropdown-menu-default_width elementskit-mobile-builder-content"><a href="#" className="ekit-menu-nav-link ekit-menu-dropdown-toggle">Kids and birthdays</a>
       <ul className="elementskit-dropdown elementskit-submenu-panel">
-        <li className="menu-item nav-item elementskit-mobile-builder-content"><a href="/kids-and-birthdays" className="ekit-menu-nav-link">Kids Birthday Party</a></li>
+        <li className="menu-item nav-item elementskit-mobile-builder-content"><a href="/kids-and-birthdays" className="ekit-menu-nav-link">Birthday Parties</a></li>
         <li className="menu-item nav-item elementskit-mobile-builder-content"><a href="/kids-kayak" className="ekit-menu-nav-link">Kids Kayak</a></li>
         <li className="menu-item nav-item elementskit-mobile-builder-content"><a href="/kids-camp" className="ekit-menu-nav-link">Kids Camp</a></li>
         <li className="menu-item nav-item elementskit-mobile-builder-content"><a href="/water-sports-club" className="ekit-menu-nav-link">Water Sports Club</a></li>
@@ -324,7 +324,7 @@ export default function SiteHeader({ transparent = false }: SiteHeaderProps) {
                               className="ekit-menu-nav-link ekit-menu-dropdown-toggle"
                               onClick={(e) => toggleMobileSubmenu(e, "kids")}
                             >
-                              Kids and Birthday
+                              Kids and birthdays
                               <span className="mobile-submenu-arrow">
                                 {mobileSubmenu === "kids" ? "−" : "+"}
                               </span>
@@ -338,7 +338,7 @@ export default function SiteHeader({ transparent = false }: SiteHeaderProps) {
                             >
                               <li className="menu-item nav-item elementskit-mobile-builder-content">
                                 <a href="/kids-and-birthdays" className="ekit-menu-nav-link">
-                                  Kids Birthday Party
+                                  Birthday Parties
                                 </a>
                               </li>
 

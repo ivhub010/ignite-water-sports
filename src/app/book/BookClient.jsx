@@ -1627,13 +1627,22 @@ export function BookClient() {
                                             )}
                                         />
                                         <span>
-                                            I agree to the{" "}
-                                            <a href={undefined}>safety rules</a>{" "}
-                                            and{" "}
-                                            <a href={undefined}>
-                                                booking terms
-                                            </a>
-                                            .
+                                        I agree to the{" "}
+                                        <a
+                                            href="/safety-rules"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            safety rules
+                                        </a>{" "}
+                                        and{" "}
+                                        <a
+                                            href="/booking-terms"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                        >
+                                            booking terms
+                                        </a>.
                                         </span>
                                     </label>
                                 </section>

@@ -12,10 +12,35 @@ const faqGroups = [
   {
     title: 'Booking and payment', icon: 'calendar',
     faqs: [
-      { question: 'How do I book?', answer: <>You can book online in minutes on our <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">booking page</a>, or message us on WhatsApp on <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">+971 52 249 5311</a>.</> },
-      { question: 'Can I cancel or reschedule my booking?', answer: <>Yes. We are flexible. Message us on WhatsApp as early as you can and we will help you reschedule.</> },
-      { question: 'What payment options are available?', answer: <>We accept cash and card, including American Express. Online bookings are paid at checkout.</> },
-    ],
+    {
+      question: 'How do I book?',
+      answer: <>You can book online in minutes on our <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">booking page</a>, or message us on WhatsApp on <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">+971 52 249 5311</a>.</>
+    },
+    {
+      question: 'Can I cancel or reschedule my booking?',
+      answer: <>Yes. Cancel or reschedule at least 2 hours before your session and you receive a credit for the full amount. We are flexible. Message us on WhatsApp as early as you can and we will help you reschedule.</>
+    },
+    {
+      question: 'What payment options are available?',
+      answer: <>We accept cash and card, including American Express. Online bookings are paid at checkout.</>
+    },
+    {
+      question: 'What happens if the weather is bad?',
+      answer: <>If we cancel or change your session because of wind, weather or sea conditions, you can reschedule for free.</>
+    },
+    {
+      question: 'What if I am running late?',
+      answer: <>Message us on <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a>. We will try to accommodate you if possible.</>
+    },
+    {
+      question: 'Do vouchers and packages expire?',
+      answer: <>Yes. Vouchers and packages are valid for 3 to 6 months from purchase. The expiry date is shown on your voucher or package.</>
+    },
+    {
+      question: 'Do I need to sign a waiver?',
+      answer: <>Yes. Everyone completes the IGNITE waiver before their session. A parent or guardian completes it for children.</>
+    },
+  ],
   },
   {
     title: 'Rentals and equipment', icon: 'waves',
@@ -47,6 +72,19 @@ const faqGroups = [
     faqs: [
       { question: 'What is your birthday offer?', answer: <>Happy birthday from IGNITE! You get 1 hour of free standup paddle boarding on your birthday. It is valid only on your actual birthday, between 6:30am and 4:00pm. Please bring valid ID showing your date of birth, and note that swimming ability is mandatory. To book, send a WhatsApp message to <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">+971 52 249 5311</a> with your name, the time and the date you’ll join.</> },
       { question: 'Do you offer discounts for groups?', answer: <>Yes. Our Flexi Pack gives you 4 hours of credit that can be shared among friends. See our offers on the <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer">booking page</a>.</> },
+    ],
+  },
+  {
+    title: 'Shop', icon: 'gift',
+    faqs: [
+      {
+        question: 'How do I get my shop order?',
+        answer: <>Collect your order at RIVA Beach Club on Palm Jumeirah. Need it delivered or shipped abroad? <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Message us</a> and we will quote.</>
+      },
+      {
+        question: 'Can I exchange an item?',
+        answer: <>Size exchanges within 7 days of collection, if the item is unworn, unwashed and has its tags. For hygiene reasons we cannot exchange swim caps or items worn in the water. If an item is faulty, we will replace it or refund you.</>
+      },
     ],
   },
 ];

@@ -97,7 +97,7 @@ const howitworks = [
     number: "1",
     icon: <CompassIcon />,
     title: "Choose your adventure",
-    text: "eFoil, SUP, kayak, kids parties, classes, and more — pick what excites you.",
+    text: "eFoil, SUP, kayak, kids parties, classes, and more, pick what excites you.",
   },
   {
     number: "2",
@@ -109,7 +109,7 @@ const howitworks = [
     number: "3",
     icon: <WaveIcon />,
     title: "Show up and get on the water",
-    text: "Arrive 10 minutes early. We handle the rest — gear, safety briefing, good vibes.",
+    text: "Arrive 10 minutes early. We handle the rest, gear, safety briefing, good vibes.",
   },
 ];
 
@@ -572,7 +572,7 @@ export default function Home() {
                   <div className="ekit-wid-con">
                     {" "}
                     {/* link opening */}
-                    <a href="#" className="ekit_global_links">
+                    <a href="/e-foil" className="ekit_global_links">
                       {/* end link opening */}
                       <div className="elementskit-infobox text-center text- icon-top-align elementor-animation-   ">
                         <div className="elementskit-box-header elementor-animation-">
@@ -609,7 +609,7 @@ export default function Home() {
                         </div>
                         <div className="box-body">
                           <h3 className="elementskit-info-box-title">
-                            eFoil & rentals{" "}
+                            eFoil and rentals{" "}
                           </h3>
                           <p>
                             Experience the future of water sports with electric
@@ -635,7 +635,7 @@ export default function Home() {
                   <div className="ekit-wid-con">
                     {" "}
                     {/* link opening */}
-                    <a href="#" className="ekit_global_links">
+                    <a href="/kids-and-birthdays" className="ekit_global_links">
                       {/* end link opening */}
                       <div className="elementskit-infobox text-center text- icon-top-align elementor-animation-   ">
                         <div className="elementskit-box-header elementor-animation-">
@@ -673,7 +673,7 @@ export default function Home() {
                         </div>
                         <div className="box-body">
                           <h3 className="elementskit-info-box-title">
-                            Kids & birthday parties{" "}
+                            Kids and birthdays{" "}
                           </h3>
                           <p>
                             Unforgettable inflatable water park fun, seasonal
@@ -699,7 +699,7 @@ export default function Home() {
                   <div className="ekit-wid-con">
                     {" "}
                     {/* link opening */}
-                    <a href="#" className="ekit_global_links">
+                    <a href="/our-events" className="ekit_global_links">
                       {/* end link opening */}
                       <div className="elementskit-infobox text-center text- icon-top-align elementor-animation-   ">
                         <div className="elementskit-box-header elementor-animation-">
@@ -724,7 +724,7 @@ export default function Home() {
                         </div>
                         <div className="box-body">
                           <h3 className="elementskit-info-box-title">
-                            Classes & wellness{" "}
+                            Classes and wellness{" "}
                           </h3>
                           <p>
                             Yoga, breathwork, sound healing, HIIT, ice plunge
@@ -1094,7 +1094,7 @@ export default function Home() {
                   <h3 style={{ fontSize: "22px", fontWeight: "700", marginBottom: "6px", color: "#111827" }}>
                     Classes and wellness
                   </h3>
-                  <p>Yoga, breathwork, soundhealing and ice plunge</p>
+                  <p>Yoga, breathwork, sound healing and ice plunge</p>
                   <p style={{ fontSize: "16px", color: "#4b5563", fontWeight: "600", marginBottom: "16px" }}>
                     From{" "}
                     <span style={{ color: "#ff7700", fontWeight: "800" }}>
@@ -1720,7 +1720,7 @@ export default function Home() {
                             <option value="eFoil">eFoil</option>
                             <option value="Pedalo">Pedalo</option>
                             <option value="Kids birthday party">Kids birthday party</option>
-                            <option value="Kids club">Kids club</option>
+                            <option value="Water sports club (kids club)">Water sports club (kids club)</option>
                             <option value="Kids camp">Kids camp</option>
                             <option value="Team bonding">Team bonding</option>
                             <option value="Beach yoga">Beach yoga</option>

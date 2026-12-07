@@ -1079,7 +1079,7 @@ strong[class$="-price"]{
 }
 
 @media (min-width:1100px){
-  .video-media{
+  /* .video-media{
     justify-content: end !important;
-  }
+  } */
 }
