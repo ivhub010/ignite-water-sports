@@ -1,0 +1,677 @@
+[
+  {
+    "id": 1,
+    "slug": "ignite-classic-cap-founders-edition",
+    "title": "IGNITE Classic Cap, Founders Edition",
+    "category": "Headwear",
+    "price": 170,
+    "photo": "https://ignitewatersports.com/wp-content/uploads/2026/08/IGNITE_Classic_Cap_Front-300x400.jpg",
+    "images": [
+      "https://ignitewatersports.com/wp-content/uploads/2026/08/IGNITE_Classic_Cap_Front-300x400.jpg"
+    ],
+    "shortDescription": "Our black Founders Edition cap with the raised IGNITE logo. The symbol on the back is a nod to where it all started in 2010.",
+    "description": "The Founders Edition is a lifestyle cap, black with the raised IGNITE logo on the front. The detail is on the back: a lime IGNITE symbol, reworked as a play on the original mark from 2010, when IGNITE began. Look inside and you will find a lime underbrim and IGNITE EST. 2010 taping.",
+    "details": [
+      "Black with the raised IGNITE logo",
+      "Lime embroidered IGNITE symbol on the back, a variation on the original 2010 mark",
+      "Lime underbrim and IGNITE EST. 2010 taping inside",
+      "Adjustable plastic strap with multiple click-in positions",
+      "Universal fit"
+    ],
+    "variants": [],
+    "comingSoon": false,
+    "isNew": true,
+    "limitedEdition": false
+  },
+  {
+    "id": 2,
+    "slug": "ignite-dubai-water-sports-cap-blue",
+    "title": "IGNITE Dubai Water Sports Cap, Blue",
+    "category": "Headwear",
+    "price": 170,
+    "photo": "https://ignitewatersports.com/wp-content/uploads/2026/08/IGNITE-Dubai-Water-Sports-Cap-%E2%80%93-Breathable-Performance-Cap-Blue_Front-300x400.jpg",
+    "images": [
+      "https://ignitewatersports.com/wp-content/uploads/2026/08/IGNITE-Dubai-Water-Sports-Cap-%E2%80%93-Breathable-Performance-Cap-Blue_Front-300x400.jpg"
+    ],
+    "shortDescription": "A special Dubai edition. Our breathable performance cap in aqua and white, with laser-cut ventilation and DUBAI embroidered on the back.",
+    "description": "Built for hot days on the water. This special Dubai edition is the cap we wear on the Palm: a clean white front panel with the IGNITE Water Sports logo, aqua side and back panels with laser-cut ventilation, and a mesh-lined crown that lets heat out. DUBAI is embroidered across the back, so it doubles as a souvenir you will actually wear.",
+    "details": [
+      "Aqua and white five-panel design with a curved peak and stitched rows",
+      "IGNITE Water Sports logo embroidered on the front",
+      "Laser-cut ventilation on the side and back panels",
+      "Perforated mesh lining with IGNITE EST. 2010 taping inside",
+      "White IGNITE print on the side and DUBAI embroidered on the back",
+      "Special Dubai edition",
+      "Adjustable velcro closure at the back"
+    ],
+    "variants": [],
+    "comingSoon": false,
+    "isNew": true,
+    "limitedEdition": false
+  },
+  {
+    "id": 3,
+    "slug": "ignite-trucker-cap-black",
+    "title": "IGNITE Trucker Cap, Black",
+    "category": "Headwear",
+    "price": 150,
+    "photo": null,
+    "images": [],
+    "shortDescription": "A black IGNITE trucker cap with a foam front, lime logo and mesh back.",
+    "description": "A classic trucker in IGNITE black. The foam front carries the lime embroidered IGNITE logo, the mesh back keeps your head cool, and lime lettering runs down the side. Inside, IGNITE EST. 2010 taping finishes it off.",
+    "details": [
+      "Black foam front with the lime embroidered IGNITE logo",
+      "Mesh back for airflow",
+      "Lime IGNITE lettering on the side",
+      "IGNITE EST. 2010 taping inside",
+      "Adjustable strap"
+    ],
+    "variants": [],
+    "comingSoon": false,
+    "isNew": false,
+    "limitedEdition": false
+  },
+  {
+    "id": 4,
+    "slug": "ignite-lifeguard-straw-hat",
+    "title": "IGNITE Lifeguard Straw Hat",
+    "category": "Headwear",
+    "price": 170,
+    "photo": "https://ignitewatersports.com/wp-content/uploads/2024/08/IGNITE-Life-Guard-Straw-Hat-IGNITE-300x400.jpg",
+    "images": [
+      "https://ignitewatersports.com/wp-content/uploads/2024/08/IGNITE-Life-Guard-Straw-Hat-IGNITE-300x400.jpg"
+    ],
+    "shortDescription": "A woven straw hat with a wide brim and the IGNITE Est. 2010 patch. Real shade for the beach and the boat.",
+    "description": "The IGNITE Lifeguard Straw Hat gives you a proper brim of shade. Woven straw with cream trim, a black IGNITE Est. 2010 patch on the front, and a black cord chin strap with a wooden bead, so it stays on when the wind picks up. A cream band and label sit inside.",
+    "details": [
+      "Woven straw with a wide brim",
+      "Cream trim",
+      "Black IGNITE Est. 2010 patch",
+      "Black cord chin strap with a wooden bead",
+      "Cream band and label inside"
+    ],
+    "variants": [],
+    "comingSoon": false,
+    "isNew": false,
+    "limitedEdition": false
+  },
+  {
+    "id": 5,
+    "slug": "ignite-flip-flops-black",
+    "title": "IGNITE Flip Flops, Black",
+    "category": "Accessories",
+    "price": 90,
+    "photo": null,
+    "images": [],
+    "shortDescription": "Black IGNITE flip flops with a textured footbed and the IGNITE logo on the strap.",
+    "description": "The flip flops you slip on after a session. Black, with a textured footbed and a tread pattern on the strap, finished with the IGNITE logo. Keep a pair in your bag for the beach, the pool and the walk back to the car.",
+    "details": [
+      "Black, with the IGNITE logo on the strap",
+      "Textured footbed",
+      "Ridged sole",
+      "Sizes in EU sizing: 38-39, 41-41, 43-45 (confirm, see below)"
+    ],
+    "variants": [
+      {
+        "label": "Size",
+        "values": [
+          "Small (38-39)",
+          "Medium (42/43)",
+          "Large (44/45)"
+        ]
+      }
+    ],
+    "comingSoon": false,
+    "isNew": false,
+    "limitedEdition": false
+  },
+  {
+    "id": 6,
+    "slug": "ignite-waterproof-phone-case",
+    "title": "IGNITE Waterproof Phone Case",
+    "category": "Accessories",
+    "price": 100,
+    "photo": null,
+    "images": [],
+    "shortDescription": "Keep your phone dry and in use on the water. Watertight seal, lock-tight closure, touch screen friendly, with a removable lanyard.",
+    "description": "Your phone is the first thing you want on the water and the last thing you want to lose. The IGNITE waterproof case seals it in with a lock-tight closure, and the clear window lets you use the touch screen, take photos and check the time without taking it out. Wear it round your neck on the removable lanyard, in five colours. Made from recycled materials.",
+    "details": [
+      "Watertight seal with a lock-tight waterproof closure",
+      "Touch screen functionality through the transparent window",
+      "Removable lanyard included",
+      "Five colours: Yellow, Aqua, Blue, Black, Pink",
+      "Made from recycled materials (as printed on the pack)"
+    ],
+    "variants": [
+      {
+        "label": "Colour",
+        "values": [
+          "Yellow",
+          "Aqua",
+          "Blue",
+          "Black",
+          "Pink"
+        ]
+      }
+    ],
+    "comingSoon": false,
+    "isNew": false,
+    "limitedEdition": false,
+    "instructions": [
+      "1. Unlock the Open tabs on both sides and insert your phone.",
+      "2. Seal the inside of the case.",
+      "3. Align opposite sides of the seal, threading the tabs through the openings.",
+      "4. Turn the tabs to Close, secure and flush with the seal."
+    ],
+    "care": [
+      "- Test it in water before use, with dry paper inside for at least 3 minutes.",
+      "- Check the clip and opening after every use.",
+      "- Rinse off sand and mud, then let it dry fully.",
+      "- Avoid long exposure to the sun.",
+      "- Not for use in water above 30 degrees centigrade, such as hot springs.",
+      "- IGNITE is not responsible for loss or damage to personal property (put this in Delivery and returns)."
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "ignite-drawstring-swim-shorts",
+    "title": "IGNITE Drawstring Swim Shorts",
+    "category": "Swimwear",
+    "price": 170,
+    "photo": "https://ignitewatersports.com/wp-content/uploads/2024/02/black-swim-shorts-300x400.png",
+    "images": [
+      "https://ignitewatersports.com/wp-content/uploads/2024/02/black-swim-shorts-300x400.png",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/ignite-black-shorts-back.jpg"
+    ],
+    "shortDescription": "Drawstring swim shorts with the IGNITE logo, in black, blue, orange or our all-over logo print.",
+    "description": "Swim shorts you can paddle in, swim in and sit down to lunch in. A drawstring waist keeps them in place, and the IGNITE logo sits on the leg. Choose black, blue, orange, or the all-over logo print in white, blue, orange and black.",
+    "details": [
+      "Drawstring waist",
+      "Colours: Black, Blue, Orange and Logo Print (all-over IGNITE logo in white, blue, orange and black)",
+      "IGNITE logo on the leg"
+    ],
+    "variants": [
+      {
+        "label": "Colour",
+        "values": [
+          "Black",
+          "Blue",
+          "Orange",
+          "Logo Print"
+        ]
+      }
+    ],
+    "comingSoon": false,
+    "isNew": false,
+    "limitedEdition": false
+  },
+  {
+    "id": 8,
+    "slug": "ignite-rash-guard-long-sleeve",
+    "title": "IGNITE Rash Guard, Long Sleeve",
+    "category": "Rash guards and tops",
+    "price": 170,
+    "photo": null,
+    "images": [],
+    "shortDescription": "Long sleeve sun cover for paddling, kayaking and long days on the beach.",
+    "description": "Cover your arms from the sun and keep going. The IGNITE long sleeve rash guard is made for paddling, kayaking and long days on the water, and it layers easily under a life vest.",
+    "details": [
+      "Long sleeves for sun cover",
+      "Made for paddling, kayaking and the beach",
+      "Sizes XS, S, M, L, XL, XXL",
+      "Pairs with IGNITE swim shorts"
+    ],
+    "variants": [
+      {
+        "label": "Size",
+        "values": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    ],
+    "comingSoon": false,
+    "isNew": false,
+    "limitedEdition": false
+  },
+  {
+    "id": 9,
+    "slug": "ignite-rash-guard-short-sleeve",
+    "title": "IGNITE Rash Guard, Short Sleeve",
+    "category": "Rash guards and tops",
+    "price": 170,
+    "photo": null,
+    "images": [],
+    "shortDescription": "Short sleeve sun cover for paddling, kayaking and the beach.",
+    "description": "Sun cover without the extra heat. The IGNITE short sleeve rash guard is made for paddling, kayaking and long days on the water, and it layers easily under a life vest.",
+    "details": [
+      "Short sleeves for sun cover",
+      "Made for paddling, kayaking and the beach",
+      "Sizes XS, S, M, L, XL, XXL",
+      "Pairs with IGNITE swim shorts"
+    ],
+    "variants": [
+      {
+        "label": "Size",
+        "values": [
+          "XS",
+          "S",
+          "M",
+          "L",
+          "XL",
+          "XXL"
+        ]
+      }
+    ],
+    "comingSoon": false,
+    "isNew": false,
+    "limitedEdition": false
+  },
+  {
+    "id": 10,
+    "slug": "ignite-loch-water-bottle",
+    "title": "IGNITE Loch Water Bottle",
+    "category": "Bottles",
+    "price": 165,
+    "photo": "https://ignitewatersports.com/wp-content/uploads/2024/02/loch-300x400.png",
+    "images": [
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/ignite-loch-bottle-black.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/ignite-loch-bottle-orange.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/ignite-loch-bottle-turquoise.jpg"
+    ],
+    "shortDescription": "The IGNITE Loch bottle in three sizes and three colours. Take your water on the board, to the beach and to the gym.",
+    "description": "Stay hydrated on the water. The IGNITE Loch bottle comes in three sizes, 650 ml, 900 ml and 1200 ml, and three colours, so you can pick the one that fits your day, from a short paddle to a full day at RIVA Beach Club.",
+    "details": [
+      "Sizes: 650 ml, 900 ml and 1200 ml",
+      "Colours: Black, Orange and Turquoise",
+      "IGNITE branding",
+      "Made for the board, the beach and the gym"
+    ],
+    "variants": [
+      {
+        "label": "Size",
+        "values": [
+          "650 ml",
+          "900 ml",
+          "1200 ml"
+        ]
+      },
+      {
+        "label": "Colour",
+        "values": [
+          "Black",
+          "Orange",
+          "Turquoise"
+        ]
+      }
+    ],
+    "comingSoon": false,
+    "isNew": false,
+    "limitedEdition": false,
+    "pricePrefix": "From",
+    "sizePrices": {
+      "650 ml": 165,
+      "900 ml": 190,
+      "1200 ml": 250
+    }
+  },
+  {
+    "id": 11,
+    "slug": "ignite-kids-rash-guard",
+    "title": "IGNITE Kids Rash Guard",
+    "category": "Rash guards and tops",
+    "price": 120,
+    "photo": "https://ignitewatersports.com/wp-content/uploads/2026/12/ignite-kids-rash-guard-front.jpg",
+    "images": [
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/ignite-kids-rash-guard-front.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/ignite-kids-rash-guard-back.jpg"
+    ],
+    "shortDescription": "A bright IGNITE top for little paddlers, in white, blue and orange with a UAE flag on the sleeve.",
+    "description": "A bright top in IGNITE colours for kids who live in the water. Easy to spot on the beach, with the IGNITE logo on the chest, a UAE flag and Dubai on the sleeves. Ready for kayak and birthday days at RIVA.",
+    "details": [
+      "White, blue and orange IGNITE design",
+      "IGNITE logo on the chest",
+      "UAE flag and Dubai on the sleeves",
+      "Made for kids' water days",
+      "Sizes S, M, L",
+      "Pairs with Intex infant arm bands and kids swimwear"
+    ],
+    "variants": [
+      {
+        "label": "Size",
+        "values": [
+          "S",
+          "M",
+          "L"
+        ]
+      }
+    ],
+    "comingSoon": false,
+    "isNew": false,
+    "limitedEdition": false
+  },
+  {
+    "id": 12,
+    "slug": "ignite-boys-swim-shorts-black",
+    "title": "IGNITE Boys Swim Shorts, Black",
+    "category": "Swimwear",
+    "price": 120,
+    "photo": null,
+    "images": [],
+    "shortDescription": "Black IGNITE swim shorts for boys, in sizes S, M and L.",
+    "description": "Swim shorts for boys who live in the water. Black, easy to pull on and ready for paddle days, kayak days and the pool.",
+    "details": [
+      "Black",
+      "IGNITE Water Sports Club logo on the leg",
+      "Elastic waist and a back pocket",
+      "Sizes S, M, L",
+      "Pairs with the IGNITE Kids Rash Guard"
+    ],
+    "variants": [
+      {
+        "label": "Size",
+        "values": [
+          "S",
+          "M",
+          "L"
+        ]
+      }
+    ],
+    "comingSoon": false,
+    "isNew": false,
+    "limitedEdition": false
+  },
+  {
+    "id": 13,
+    "slug": "ignite-girls-swim-tights",
+    "title": "IGNITE Girls Swim Tights",
+    "category": "Swimwear",
+    "price": 120,
+    "photo": null,
+    "images": [],
+    "shortDescription": "Black IGNITE swim tights for girls, in sizes S, M and L.",
+    "description": "Swim tights for girls who spend their days on the board and in the water. Black, comfortable and ready for paddle days and beach days.",
+    "details": [
+      "Black",
+      "Sizes S, M, L",
+      "Pairs with the IGNITE Kids Rash Guard"
+    ],
+    "variants": [
+      {
+        "label": "Size",
+        "values": [
+          "S",
+          "M",
+          "L"
+        ]
+      }
+    ],
+    "comingSoon": false,
+    "isNew": false,
+    "limitedEdition": false
+  },
+  {
+    "id": 14,
+    "slug": "ignite-pink-is-punk-swim-shorts",
+    "title": "IGNITE Pink is Punk Swim Shorts",
+    "category": "Swimwear",
+    "price": 170,
+    "photo": "https://ignitewatersports.com/wp-content/uploads/2026/12/ignite-pink-is-punk-shorts-front.jpg",
+    "images": [
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/ignite-pink-is-punk-shorts-front.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/ignite-pink-is-punk-shorts-back.jpg"
+    ],
+    "shortDescription": "Our Pink is Punk swim shorts, from the IGNITE breast cancer awareness programme.",
+    "description": "Pink is Punk is IGNITE's breast cancer awareness programme, and it runs every October. These shorts carry the design and are in the range all year, because you love the look. Buying them is not a donation. To support the cause, join our October Pink is Punk events at ignite.ae/pink-is-punk.",
+    "details": [
+      "Pink swim shorts with the Pink is Punk print in white on the leg",
+      "IGNITE lettering on the other leg",
+      "Back pocket with the Pink is Punk print",
+      "Elastic waist with a black drawstring",
+      "Sizes S, M, L, XL"
+    ],
+    "variants": [
+      {
+        "label": "Size",
+        "values": [
+          "S",
+          "M",
+          "L",
+          "XL"
+        ]
+      }
+    ],
+    "comingSoon": false,
+    "isNew": false,
+    "limitedEdition": false
+  },
+  {
+    "id": 15,
+    "slug": "ignite-pink-swim-cap-limited-edition",
+    "title": "IGNITE Pink Swim Cap, Limited Edition",
+    "category": "Swimwear",
+    "price": 50,
+    "photo": null,
+    "images": [],
+    "shortDescription": "A limited edition IGNITE pink swim cap. Wear it with the Pink is Punk shorts.",
+    "description": "",
+    "details": [],
+    "variants": [],
+    "comingSoon": false,
+    "isNew": false,
+    "limitedEdition": true
+  },
+  {
+    "id": 16,
+    "slug": "ignite-head-band-black",
+    "title": "IGNITE Head Band, Black",
+    "category": "Accessories",
+    "price": null,
+    "photo": null,
+    "images": [],
+    "shortDescription": "A black terry head band with IGNITE embroidered in yellow.",
+    "description": "Keep sweat out of your eyes on the board, in the gym and on the run. Soft black terry with the IGNITE name embroidered in yellow.",
+    "details": [
+      "Black terry towelling",
+      "IGNITE embroidered in yellow",
+      "Made for training, paddling and the gym"
+    ],
+    "variants": [],
+    "comingSoon": true,
+    "isNew": false,
+    "limitedEdition": false
+  },
+  {
+    "id": 17,
+    "slug": "ignite-wrist-bands-black-pair",
+    "title": "IGNITE Wrist Bands, Black, pair",
+    "category": "Accessories",
+    "price": null,
+    "photo": null,
+    "images": [],
+    "shortDescription": "A pair of black terry wrist bands with IGNITE embroidered in yellow.",
+    "description": "Wipe your brow, keep your grip dry and match your head band. A pair of soft black terry wrist bands with the IGNITE name embroidered in yellow.",
+    "details": [
+      "Pair of black terry wrist bands",
+      "IGNITE embroidered in yellow",
+      "Made for training, paddling and the gym",
+      "Pairs with the IGNITE Head Band"
+    ],
+    "variants": [],
+    "comingSoon": true,
+    "isNew": false,
+    "limitedEdition": false
+  },
+  {
+    "id": 18,
+    "slug": "ignite-female-visors",
+    "title": "IGNITE Female Visors",
+    "category": "Headwear",
+    "price": null,
+    "photo": null,
+    "images": [],
+    "shortDescription": "Coming soon: IGNITE visors for women.",
+    "description": "",
+    "details": [],
+    "variants": [],
+    "comingSoon": true,
+    "isNew": false,
+    "limitedEdition": false
+  },
+  {
+    "id": 19,
+    "slug": "goggles",
+    "title": "Goggles",
+    "category": "Swimwear",
+    "price": 80,
+    "photo": null,
+    "images": [],
+    "shortDescription": "",
+    "description": "",
+    "details": [],
+    "variants": [],
+    "comingSoon": false
+  },
+  {
+    "id": 20,
+    "slug": "ignite-sup-leash",
+    "title": "IGNITE SUP Leash",
+    "category": "Accessories",
+    "price": 140,
+    "photo": null,
+    "images": [],
+    "shortDescription": "",
+    "description": "",
+    "details": [],
+    "variants": [],
+    "comingSoon": false
+  },
+  {
+    "id": 21,
+    "slug": "kayak-seat",
+    "title": "Kayak Seat",
+    "category": "Accessories",
+    "price": 90,
+    "photo": null,
+    "images": [],
+    "shortDescription": "",
+    "description": "",
+    "details": [],
+    "variants": [],
+    "comingSoon": false
+  },
+  {
+    "id": 22,
+    "slug": "sup-boards",
+    "title": "SUP boards",
+    "category": "Paddles, boards, kayaks",
+    "price": null,
+    "photo": null,
+    "images": [],
+    "shortDescription": "",
+    "description": "",
+    "details": [],
+    "variants": [],
+    "comingSoon": true
+  },
+  {
+    "id": 23,
+    "slug": "kayaks",
+    "title": "Kayaks",
+    "category": "Paddles, boards, kayaks",
+    "price": null,
+    "photo": null,
+    "images": [],
+    "shortDescription": "",
+    "description": "",
+    "details": [],
+    "variants": [],
+    "comingSoon": true
+  },
+  {
+    "id": 24,
+    "slug": "carbon-fibre-sup-paddles",
+    "title": "Carbon fibre SUP paddles",
+    "category": "Paddles, boards, kayaks",
+    "price": null,
+    "photo": null,
+    "images": [],
+    "shortDescription": "",
+    "description": "",
+    "details": [],
+    "variants": [],
+    "comingSoon": true
+  },
+  {
+    "id": 25,
+    "slug": "kayak-paddles",
+    "title": "Kayak paddles",
+    "category": "Paddles, boards, kayaks",
+    "price": null,
+    "photo": null,
+    "images": [],
+    "shortDescription": "",
+    "description": "",
+    "details": [],
+    "variants": [],
+    "comingSoon": true
+  },
+  {
+    "id": 26,
+    "slug": "pink-is-punk-set",
+    "title": "Pink is Punk Set",
+    "category": "Bundles",
+    "price": 200,
+    "photo": null,
+    "images": [],
+    "shortDescription": "",
+    "description": "",
+    "details": [],
+    "variants": [],
+    "comingSoon": false
+  },
+  {
+    "id": 27,
+    "slug": "ignite-toe-warmers",
+    "title": "IGNITE Toe Warmers",
+    "category": "Accessories",
+    "price": 70,
+    "photo": null,
+    "images": [],
+    "shortDescription": "Keep your feet comfortable in the ice plunge. Slip them on before you get in.",
+    "description": "If the cold gets to your feet first, these are for you. Wear IGNITE toe warmers for your ice plunge and stay in the water, and the experience, longer. Add them to your ice plunge booking and save.",
+    "details": [
+      "Made for ice plunges",
+      "Collect at RIVA with your session",
+      "Pairs with the IGNITE head band"
+    ],
+    "variants": [],
+    "comingSoon": false,
+    "safety": "If you have a medical condition that affects circulation or sensation, check with your doctor before an ice plunge.",
+    "note": "AED 50 when added to an ice plunge booking. Session plus toe warmers: AED 130."
+  },
+  {
+    "id": 28,
+    "slug": "intex-infant-arm-bands",
+    "title": "Intex Infant Arm Bands",
+    "category": "Accessories",
+    "price": 50,
+    "photo": "https://ignitewatersports.com/wp-content/uploads/2026/12/intex-infant-arm-bands.jpg",
+    "images": [
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/intex-infant-arm-bands.jpg"
+    ],
+    "shortDescription": "Intex arm bands for infants. A swimming aid for pool and beach days.",
+    "description": "",
+    "details": [
+      "From Intex",
+      "Swimming aid for infants"
+    ],
+    "variants": [],
+    "comingSoon": false,
+    "safety": "Arm bands are a swimming aid, not a safety device. Children must always be supervised by an adult in the water."
+  }
+]

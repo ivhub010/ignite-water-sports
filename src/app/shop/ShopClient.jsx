@@ -1,30 +1,20 @@
 'use client';
 
+import Link from 'next/link';
+import products from './products.json';
 import { useMemo, useState } from 'react';
 import SiteHeader from '@/components/layout/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter';
 import 'dirham/css';
 import { DirhamIcon } from 'dirham/react';
 
-const categories = ['All', 'Caps and hats', 'Swimwear', 'Rash guards and tops', 'Bottles', 'Accessories'];
-
-// Replace photo: null with a path such as '/watersports/merch/cap.jpg' when ready.
-const products = [
-  { id: 1, title: 'IGNITE Classic Cap, Founders Edition', category: 'Caps and hats', price: 100, isNew: true, photo: "https://ignitewatersports.com/wp-content/uploads/2026/08/IGNITE_Classic_Cap_Front-300x400.jpg" },
-  { id: 2, title: 'IGNITE Dubai Water Sports Cap', category: 'Caps and hats', price: 100, isNew: true, photo: "https://ignitewatersports.com/wp-content/uploads/2026/08/IGNITE-Dubai-Water-Sports-Cap-%E2%80%93-Breathable-Performance-Cap-Blue_Front-300x400.jpg" },
-  { id: 3, title: 'IGNITE Lifeguard Straw Hat', category: 'Caps and hats', price: 125, photo: "https://ignitewatersports.com/wp-content/uploads/2024/08/IGNITE-Life-Guard-Straw-Hat-IGNITE-300x400.jpg" },
-  { id: 4, title: 'Drawstring swim shorts', category: 'Swimwear', price: 150, photo: "https://ignitewatersports.com/wp-content/uploads/2024/02/black-swim-shorts-300x400.png", options: ['Black', 'Blue', 'Orange'], optionLabel: 'colour' },
-  { id: 5, title: 'Rash guard, long sleeves', category: 'Rash guards and tops', price: 150, photo: null },
-  { id: 6, title: 'Rash guard, short sleeves', category: 'Rash guards and tops', price: 120, photo: null },
-  { id: 7, title: 'IGNITE Loch water bottle', category: 'Bottles', price: 165, pricePrefix: 'From', photo: "https://ignitewatersports.com/wp-content/uploads/2024/02/loch-300x400.png", options: ['Small', 'Large'], optionLabel: 'size' },
-  { id: 8, title: 'Kids top', category: 'Rash guards and tops', price: 50, photo: "https://ignitewatersports.com/wp-content/uploads/2024/02/kids-top-300x400.png" },
-];
+const categories = ['All', ...new Set(products.map(p => p.category))];
 
 export function ShopClient() {
   const [category, setCategory] = useState('All');
   const [sort, setSort] = useState('latest');
-  const [selectedOptions, setSelectedOptions] = useState({});
-  const [cart, setCart] = useState([]);
+  
+  
 
   const visibleProducts = useMemo(() => {
     const filtered = products.filter((p) => category === 'All' || p.category === category);
@@ -35,15 +25,6 @@ export function ShopClient() {
       return a.id - b.id;
     });
   }, [category, sort]);
-
-  const addToCart = (product) => {
-    const selected = selectedOptions[product.id];
-    if (product.options && !selected) {
-      document.getElementById(`shop-option-${product.id}`)?.focus();
-      return;
-    }
-    setCart((previous) => [...previous, { ...product, selected }]);
-  };
 
   return (
     <>
@@ -94,43 +75,26 @@ export function ShopClient() {
                 <option value="price-high">Price: High to low</option>
                 <option value="name">Sort by: Name</option>
               </select>
-              {cart.length > 0 && <span className="shop-cart-count">Cart: {cart.length} item{cart.length !== 1 ? 's' : ''}</span>}
-            </div>
+                          </div>
 
             <div className="shop-grid">
               {visibleProducts.map((product) => (
-                <article className="shop-product" key={product.id}>
+                <Link href={`/shop/${product.slug}`} className="shop-product" key={product.id}>
                   <div className="shop-product-image">
                     {product.photo ? (
                       <img src={product.photo} alt={product.title} loading="lazy" />
                     ) : (
                       <span className="shop-photo-placeholder">Product photo, 3:4</span>
                     )}
-                    {product.isNew && <span className="shop-new-badge">New</span>}
+                    {(product.comingSoon || product.limitedEdition || product.isNew) && <span className={`shop-new-badge ${product.comingSoon ? "soon" : product.limitedEdition ? "limited" : ""}`}>{product.comingSoon ? "Coming soon" : product.limitedEdition ? "Limited edition" : "New"}</span>}
                   </div>
                   <div className="shop-product-info">
                     <h2>{product.title}</h2>
-                    <p className="shop-product-price">
-                      {product.pricePrefix && `${product.pricePrefix} `}
-                      <DirhamIcon size="1em" /> {product.price}
-                    </p>
-                    {product.options && (
-                      <select
-                        id={`shop-option-${product.id}`}
-                        className="shop-option-select"
-                        aria-label={`Select ${product.optionLabel} for ${product.title}`}
-                        value={selectedOptions[product.id] || ''}
-                        onChange={(e) => setSelectedOptions((prev) => ({ ...prev, [product.id]: e.target.value }))}
-                      >
-                        <option value="">Select {product.optionLabel}</option>
-                        {product.options.map((option) => <option key={option} value={option}>{option}</option>)}
-                      </select>
-                    )}
-                    <button type="button" className="shop-add-btn" onClick={() => addToCart(product)}>
-                      Add to cart
-                    </button>
+                    <p className="shop-short">{product.shortDescription}</p>
+                    <p className="shop-product-price">{product.comingSoon ? 'Coming soon' : <>{product.pricePrefix} <DirhamIcon size="1em" /> {product.price}</>}</p>
+                    <span className="shop-add-btn">{product.comingSoon ? 'View details' : 'View product'}</span>
                   </div>
-                </article>
+                </Link>
               ))}
             </div>
             <p className="shop-product-count">Showing {visibleProducts.length} of {products.length} products</p>
@@ -156,7 +120,7 @@ export function ShopClient() {
         </section>
 
         <style jsx>{`
-          .sup-page { background: #fff; overflow: hidden; }
+          .shop-product { text-decoration:none !important; } .shop-short {font-size:14px;color:#8b949a;margin:0 0 10px;} .shop-add-btn {text-align:center;display:grid;place-items:center;} .shop-new-badge.soon {background:#777;} .shop-new-badge.limited {background:#e69b4b;} .sup-page { background: #fff; overflow: hidden; }
           .hero-line{color: #fff;max-width: 740px;margin: auto;font-size: 17px;line-height: 1.6;text-align:center;}
           .sup { display: flex !important; min-height: 420px !important; background-image: linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.5)), url(/watersports/loch.png) !important; background-position: center; background-size: cover; }
           .sup .e-con-inner { align-content: center !important; }
