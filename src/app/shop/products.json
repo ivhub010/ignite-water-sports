@@ -7,7 +7,10 @@
     "price": 170,
     "photo": "https://ignitewatersports.com/wp-content/uploads/2026/08/IGNITE_Classic_Cap_Front-300x400.jpg",
     "images": [
-      "https://ignitewatersports.com/wp-content/uploads/2026/08/IGNITE_Classic_Cap_Front-300x400.jpg"
+      "https://ignitewatersports.com/wp-content/uploads/2026/08/IGNITE_Classic_Cap_Front-300x400.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Classic_Cap_Side-1.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Classic_Cap_Back-1.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Classic_Cap_Inside-1.jpg"
     ],
     "shortDescription": "Our black Founders Edition cap with the raised IGNITE logo. The symbol on the back is a nod to where it all started in 2010.",
     "description": "The Founders Edition is a lifestyle cap, black with the raised IGNITE logo on the front. The detail is on the back: a lime IGNITE symbol, reworked as a play on the original mark from 2010, when IGNITE began. Look inside and you will find a lime underbrim and IGNITE EST. 2010 taping.",
@@ -55,8 +58,13 @@
     "title": "IGNITE Trucker Cap, Black",
     "category": "Headwear",
     "price": 150,
-    "photo": null,
-    "images": [],
+    "photo": "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Trucker_Cap_Black_Front.jpg",
+    "images": [
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Trucker_Cap_Black_Front.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Trucker_Cap_Black_Side.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Trucker_Cap_Black_Back.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Trucker_Cap_Black_Inside.jpg"
+    ],
     "shortDescription": "A black IGNITE trucker cap with a foam front, lime logo and mesh back.",
     "description": "A classic trucker in IGNITE black. The foam front carries the lime embroidered IGNITE logo, the mesh back keeps your head cool, and lime lettering runs down the side. Inside, IGNITE EST. 2010 taping finishes it off.",
     "details": [
@@ -79,7 +87,9 @@
     "price": 170,
     "photo": "https://ignitewatersports.com/wp-content/uploads/2024/08/IGNITE-Life-Guard-Straw-Hat-IGNITE-300x400.jpg",
     "images": [
-      "https://ignitewatersports.com/wp-content/uploads/2024/08/IGNITE-Life-Guard-Straw-Hat-IGNITE-300x400.jpg"
+      "https://ignitewatersports.com/wp-content/uploads/2024/08/IGNITE-Life-Guard-Straw-Hat-IGNITE-300x400.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Lifeguard_Straw_Hat_Front.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Lifeguard_Straw_Hat_Inside.jpg"
     ],
     "shortDescription": "A woven straw hat with a wide brim and the IGNITE Est. 2010 patch. Real shade for the beach and the boat.",
     "description": "The IGNITE Lifeguard Straw Hat gives you a proper brim of shade. Woven straw with cream trim, a black IGNITE Est. 2010 patch on the front, and a black cord chin strap with a wooden bead, so it stays on when the wind picks up. A cream band and label sit inside.",
@@ -101,8 +111,12 @@
     "title": "IGNITE Flip Flops, Black",
     "category": "Accessories",
     "price": 90,
-    "photo": null,
-    "images": [],
+    "photo": "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Flip_Flop_Pair.jpg",
+    "images": [
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Flip_Flop_Pair.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Flip_Flop_Front.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Flip_Flop_Sole.jpg"
+    ],
     "shortDescription": "Black IGNITE flip flops with a textured footbed and the IGNITE logo on the strap.",
     "description": "The flip flops you slip on after a session. Black, with a textured footbed and a tread pattern on the strap, finished with the IGNITE logo. Keep a pair in your bag for the beach, the pool and the walk back to the car.",
     "details": [
@@ -131,8 +145,19 @@
     "title": "IGNITE Waterproof Phone Case",
     "category": "Accessories",
     "price": 100,
-    "photo": null,
-    "images": [],
+    "photo": "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Waterproof_Pouch_Black_Front.jpg",
+    "images": [
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Waterproof_Pouch_Black_Front.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Waterproof_Pouch_Black_Back.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Waterproof_Pouch_Blue_Back.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Waterproof_Pouch_Blue_Front.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Waterproof_Pouch_Pink_Back.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Waterproof_Pouch_Pink_Front.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Waterproof_Pouch_Teal_Back.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Waterproof_Pouch_Teal_Front.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Waterproof_Pouch_Yellow_Back.jpg",
+      "https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE_Waterproof_Pouch_Yellow_Front.jpg"
+    ],
     "shortDescription": "Keep your phone dry and in use on the water. Watertight seal, lock-tight closure, touch screen friendly, with a removable lanyard.",
     "description": "Your phone is the first thing you want on the water and the last thing you want to lose. The IGNITE waterproof case seals it in with a lock-tight closure, and the clear window lets you use the touch screen, take photos and check the time without taking it out. Wear it round your neck on the removable lanyard, in five colours. Made from recycled materials.",
     "details": [
