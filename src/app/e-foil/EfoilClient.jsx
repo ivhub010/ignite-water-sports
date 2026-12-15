@@ -722,7 +722,7 @@ export function EfoilClient() {
           .sup{
             display: flex !important;
             min-height: 420px !important;
-            background-image: url("/watersports/Efoil1.png") !important;
+            background-image:linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.5)), url("/watersports/Efoil1.png") !important;
             background-position: center;
 
             .e-con-inner{

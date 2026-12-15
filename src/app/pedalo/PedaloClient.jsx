@@ -595,7 +595,7 @@ export function PedaloClient() {
           .sup{
             display: flex !important;
             min-height: 420px !important;
-            background-image: url("/watersports/Pedalo-on-the-palm-jumeirah.jpeg") !important;
+            background-image:linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.5)), url("/watersports/Pedalo-on-the-palm-jumeirah.jpeg") !important;
             background-position: 50% 60%;
             background-size: cover;
 

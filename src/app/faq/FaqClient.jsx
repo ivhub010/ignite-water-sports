@@ -167,7 +167,7 @@ export function FaqClient() {
 
         <style jsx>{`
           .sup-page { --blue:#54c8e8; --orange:#ff9017; background:#fff; color:#202d33; overflow:hidden; }
-          .sup { display:flex!important; min-height:420px!important; background-image:url('/watersports/FAQs.png')!important; background-position:50% -40%; background-size:cover; }
+          .sup { display:flex!important; min-height:420px!important; background-image:linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.5)), url('/watersports/FAQs.png')!important; background-position:50% -40%; background-size:cover; }
           .sup .e-con-inner { align-content:center!important; }
           .sup h1 { font-size:40px; color:#fff; text-align:center; }
           .hero-subtitle { text-align:center; font-size:20px; color:#fff; line-height:1.6; }

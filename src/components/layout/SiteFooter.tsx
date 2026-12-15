@@ -200,13 +200,13 @@ export default function SiteFooter() {
                 <div className="elementor-element elementor-element-3ba17bb elementor-widget elementor-widget-elementskit-stylish-list" data-id="3ba17bb" data-element_type="widget" data-e-type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="elementskit-stylish-list.default">
                   <div className="elementor-widget-container">
                     <div className="ekit-wid-con">		<ul className="ekit-stylish-list list-inline">
-                        <li className="ekit-stylish-list-content-wrapper elementor-repeater-item-9cdd213">
+                        {/* <li className="ekit-stylish-list-content-wrapper elementor-repeater-item-9cdd213">
                           <div className="ekit-stylish-list-content">
                             <div className="ekit-stylish-list-content-text">
                               <span className="ekit-stylish-list-content-title">Privacy Policy</span>
                             </div>
                           </div>
-                        </li>
+                        </li> */}
                       </ul>
                     </div>				</div>
                 </div>

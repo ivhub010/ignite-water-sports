@@ -800,7 +800,7 @@ export function SomabreathClient() {
           .sup{
             display: flex !important;
             min-height: 420px !important;
-            background-image: url("/watersports/SOMA-banner-image-1-scaled.jpeg") !important;
+            background-image:linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.5)), url("/watersports/SOMA-banner-image-1-scaled.jpeg") !important;
             background-position: 50% 60%;
 
             .e-con-inner{

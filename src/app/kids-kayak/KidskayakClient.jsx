@@ -631,7 +631,7 @@ export function KidskayakClient() {
           .sup{
             display: flex !important;
             min-height: 420px !important;
-            background-image: url("/watersports/IWS-New-Website-Banner-1-1.png") !important;
+            background-image:linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.5)), url("/watersports/IWS-New-Website-Banner-1-1.png") !important;
             background-position: center;
 
             .e-con-inner{

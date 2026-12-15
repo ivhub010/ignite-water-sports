@@ -728,7 +728,7 @@ export function SUPyogaClient() {
           .sup{
             display: flex !important;
             min-height: 420px !important;
-            background-image: url("/watersports/SUP-Yoga1.png") !important;
+            background-image:linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.5)), url("/watersports/SUP-Yoga1.png") !important;
             background-position: 30% 60%;
 
             .e-con-inner{

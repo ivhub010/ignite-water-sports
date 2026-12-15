@@ -265,7 +265,7 @@ export default function Home() {
                                     >
                                       <a
                                         className="elementor-button elementor-button-link elementor-size-sm orangebtn"
-                                        href="https://book.ignitewatersports.com"
+                                        href="/book"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                       >
@@ -393,7 +393,7 @@ export default function Home() {
                                     >
                                       <a
                                         className="elementor-button elementor-button-link elementor-size-sm orangebtn"
-                                        href="https://book.ignitewatersports.com"
+                                        href="/book"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                       >
@@ -503,7 +503,7 @@ export default function Home() {
                                     >
                                       <a
                                         className="elementor-button elementor-button-link elementor-size-sm orangebtn"
-                                        href="https://book.ignitewatersports.com"
+                                        href="/book"
                                         target="_blank"
                                         rel="noopener noreferrer"
                                       >

@@ -708,8 +708,8 @@ export function SUPsoundClient() {
           .sup{
             display: flex !important;
             min-height: 420px !important;
-            background-image: url("/watersports/soundheal-scaled.jpeg") !important;
-            background-position: 30% 60%;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.5)), url("https://ignitewatersports.com/wp-content/uploads/2026/12/IGNITE-SUP-Soundhealing-Dubai-scaled.jpg") !important;
+            background-position: 50% 63%;
 
             .e-con-inner{
               align-content: center !important;

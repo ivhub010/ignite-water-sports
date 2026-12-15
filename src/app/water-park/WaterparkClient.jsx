@@ -625,7 +625,7 @@ export function WaterparkClient() {
           .sup{
             display: flex !important;
             min-height: 420px !important;
-            background-image: url("/watersports/water-park.jpg") !important;
+            background-image:linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.5)), url("/watersports/water-park.jpg") !important;
             background-position: center;
 
             .e-con-inner{

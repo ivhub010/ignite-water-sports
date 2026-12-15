@@ -838,7 +838,7 @@ export function KidscampClient() {
           .sup{
             display: flex !important;
             min-height: 420px !important;
-            background-image: url("/watersports/kidscamp1.png") !important;
+            background-image:linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.5)), url("/watersports/kidscamp1.png") !important;
             background-position: 50% -40%;
 
             .e-con-inner{
