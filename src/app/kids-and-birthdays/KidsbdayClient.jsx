@@ -44,7 +44,7 @@ const birthdayPackages = [
   },
   {
     id: 'kiddie-party', title: 'Kiddie party', age: '3 to 5 years',
-    duration: '1.5 hours from the start of activities', photo: 'https://ignitewatersports.com/wp-content/uploads/2024/02/IWS-New-Website-Banner-1.png', color: 'peach',
+    duration: '1.5 hours from the start of activities', photo: 'https://ignitewatersports.com/wp-content/uploads/2026/12/kidsparty.png', color: 'peach',
     description: 'Designed for toddlers, with every activity matched to their age and abilities.',
     features: [
       'Arts and crafts and face painting',
@@ -434,7 +434,7 @@ export function KidsbdayClient() {
         .kids-bday-page *{box-sizing:border-box}
         .kids-bday-container{width:min(1180px,calc(100% - 40px));margin:0 auto}
         .kids-bday-container h1{color:#fff;margin-bottom:10px;}
-        .kids-bday-hero{min-height:420px;display:flex;align-items:center;background:linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.5)), url('https://ignitewatersports.com/wp-content/uploads/2026/12/kidsparty.png') 50% 60%/cover no-repeat}
+        .kids-bday-hero{min-height:420px;display:flex;align-items:center;background:linear-gradient(rgba(0, 0, 0, 0.2),rgba(0, 0, 0, 0.5)), url('/watersports/Kids-Birthday1.png') center/cover no-repeat}
         .kids-bday-hero .kids-bday-container{width:100%}
         .kids-bday-hero h1{max-width:1100px;margin:0 auto;color:#fff;text-align:center;font-size:clamp(30px,4vw,46px);line-height:1.2;font-weight:800}
         .kids-bday-intro{padding:75px 0;background:#1d343d}
