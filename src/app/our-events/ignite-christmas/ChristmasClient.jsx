@@ -172,7 +172,7 @@ export default function ChristmasClient() {
         .total-row { display: flex; justify-content: space-between; align-items: center; padding: 17px; margin-top: 20px; background: #edf0f1; border-radius: 12px; color: #7e8a8f; font-size: 14px; }
         .total-row strong { color: #253238; font-size: 23px; }
         .book-button { display: block; width: 100%; margin-top: 12px; border: 0; border-radius: 11px; background: #ff9017; color: #fff; padding: 17px; font-size: 17px; font-weight: 800; cursor: pointer; }
-        .book-button:hover { background: #ef8008; }
+        .book-button:hover{background:#fff}
         .booking-note { text-align: center; font-size: 12px; color: #8c989c; margin: 12px 0 0; }
         @media (max-width: 780px) { .christmas-grid { grid-template-columns: 1fr; } }
         @media (max-width: 480px) { .christmas-page { padding: 22px 12px 60px; } .christmas-hero { padding: 24px 20px; } .info-panel,.booking-panel { padding: 19px; } .session-option { padding: 12px 9px; gap: 8px; } .session-copy strong { font-size: 13px; } .included { font-size: 11px; } }
