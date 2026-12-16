@@ -7,6 +7,7 @@ import "dirham/css";
 import { DirhamIcon } from "dirham/react";
 
 const CHRISTMAS_URL = "/our-events/ignite-christmas/";
+const NEW_YEAR_URL = "/our-events/new-year-new-you/";
 const MOVEMBER_URL = "/our-events/ignite-movember/";
 const FULL_MOON_URL = "/full-moon-series";
 const CLUB_URL = "/our-events/ignite-water-sports-club";
@@ -21,7 +22,7 @@ const MOVEMBER_REEL_URL =
     "https://www.instagram.com/reel/Df4U_eex1Ou/";
 
 // IGNITE Christmas event poster.
-const NEXT_EVENT_POSTER = "https://ignitewatersports.com/wp-content/uploads/2026/11/AED-99-Christmas-FREE.png";
+const NEXT_EVENT_POSTER = "https://ignitewatersports.com/wp-content/uploads/2026/12/new-year-new-you.jpg";
 
 const upcoming = [
     {
@@ -207,9 +208,9 @@ export default function OurEventsClient() {
                                 </div>
                                 <div className="oe-featured-copy">
                                     <span className="oe-pill">Next event</span>
-                                    <h2>IGNITE Christmas</h2>
+                                    <h2>New Year New You</h2>
                                     <p className="oe-meta">
-                                        <span>▦</span>Saturday 19 December 2026
+                                        <span>▦</span>Saturday 16 January 2027
                                     </p>
                                     <p className="oe-meta">
                                         <span>◷</span>7:00am start
@@ -219,21 +220,16 @@ export default function OurEventsClient() {
                                         Jumeirah
                                     </p>
                                     <p className="oe-meta oe-featured-free">
-                                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                            <rect x="3" y="8" width="18" height="4" rx="1" />
-                                            <path d="M5 12v9h14v-9M12 8v13M12 8H8a3 3 0 1 1 3-3l1 3Zm0 0h4a3 3 0 1 0-3-3l-1 3Z" />
-                                        </svg>
-                                        <strong>Free</strong>
+                                        <DirhamIcon/> 99
                                     </p>
                                     <p className="oe-featured-description">
-                                        Merry Christmas from IGNITE. Mat pilates, SUP sound healing,
-                                        beach yoga, boot camp, ice plunges and a SUP or kayak rental.
+                                        Make your resolutions happen. An IGNITE community session at RIVA.
                                     </p>
                                     <div className="oe-featured-actions">
-                                        <a className="oe-btn oe-btn-orange" href={`${CHRISTMAS_URL}#booking`}>
+                                        <a className="oe-btn oe-btn-orange" href={`${NEW_YEAR_URL}#booking`}>
                                             Book now
                                         </a>
-                                        <a className="oe-btn oe-btn-outline" href={CHRISTMAS_URL}>
+                                        <a className="oe-btn oe-btn-outline" href={NEW_YEAR_URL}>
                                             See details
                                         </a>
                                     </div>

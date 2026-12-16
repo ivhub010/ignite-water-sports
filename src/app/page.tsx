@@ -1452,7 +1452,7 @@ export default function Home() {
           <div className="home-upcoming-grid">
             {[
               // { title: "IGNITE Christmas", tag: "Community", image: "https://ignitewatersports.com/wp-content/uploads/2026/11/AED-99-Christmas-FREE.png", date: "Saturday 19 December 2026, 7:00am start", price: "Free", button: "Book now", href: "/our-events/ignite-christmas/" },
-              { title: "New Year New You", tag: "Community", image: "https://ignitewatersports.com/wp-content/uploads/2026/12/ignite-christmas.jpg", date: "Saturday 16 January 2027, 7:00am start", price: "99", button: "Book now", href: "/our-events/new-year-new-you/" },
+              { title: "New Year New You", tag: "Community", image: "https://ignitewatersports.com/wp-content/uploads/2026/12/new-year-new-you.jpg", date: "Saturday 16 January 2027, 7:00am start", price: "99", button: "Book now", href: "/our-events/new-year-new-you/" },
               { title: "Full moon series", tag: "Wellness", image: "https://ignitewatersports.com/wp-content/uploads/2025/06/Pink-Moonlit-Yoga-13th-Oct-25-grid-post.png", date: "Monthly, date to be confirmed", price: "100", button: "Check dates and book", href: "/full-moon-series" },
             ].map((event) => (
               <article className="home-upcoming-card" key={event.title}>
