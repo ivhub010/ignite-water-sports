@@ -5,9 +5,9 @@ import SiteHeader from '@/components/layout/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter';
 import 'dirham/css';
 import { DirhamIcon } from 'dirham/react';
+import EventBookingPopup from '@/components/booking/EventBookingPopup';
 
 // Replace this with the event-specific booking URL when available.
-const BOOKING_URL = 'https://book.ignitewatersports.com/?type=events';
 const POSTER_URL =
   'https://ignitewatersports.com/wp-content/uploads/2026/12/new-year-new-you.jpg';
 
@@ -44,6 +44,7 @@ export default function NewYearNewYouClient() {
     rental: true,
   });
   const [beachAccess, setBeachAccess] = useState(false);
+  const [activeBooking, setActiveBooking] = useState(null);
 
   const total = BASE_PRICE + (beachAccess ? BEACH_ACCESS_PRICE : 0);
 
@@ -52,16 +53,32 @@ export default function NewYearNewYouClient() {
   }
 
   function handleBooking() {
-    const url = new URL(BOOKING_URL);
-    // Follow the same query-string convention as ChristmasClient.
-    // The booking system must support these parameters to preselect sessions.
-    url.searchParams.set(
-      'sessions',
-      sessions.filter((session) => selected[session.id]).map((session) => session.id).join(',')
-    );
-    url.searchParams.set('beach_access', beachAccess ? '1' : '0');
-    url.searchParams.set('total_aed', String(total));
-    window.location.assign(url.toString());
+    setActiveBooking({
+      eventId: 'new-year-new-you',
+      title: 'New Year New You',
+      date: '2027-01-16',
+      dateLabel: 'Saturday, 16 January 2027',
+      time: '7:00am start',
+      location: 'RIVA Beach Club, Palm Jumeirah',
+      basePrice: 99,
+      bookingFee: 0,
+
+      sessions: sessions.filter(
+        (session) => selected[session.id]
+      ),
+
+      addOns: beachAccess
+        ? [
+            {
+              id: 'riva-beach-access',
+              title: 'Access to RIVA Beach Club',
+              description:
+                'Full day beach access; AED 89 redeemable on F&B included',
+              amount: 99,
+            },
+          ]
+        : [],
+    });
   }
 
   return (
@@ -197,6 +214,12 @@ export default function NewYearNewYouClient() {
       </main>
 
       <SiteFooter />
+
+      <EventBookingPopup
+        open={Boolean(activeBooking)}
+        booking={activeBooking}
+        onClose={() => setActiveBooking(null)}
+      />
 
       <style jsx>{`
         .new-year-page{font-family:"Aaux Pro","Plus Jakarta Sans",sans-serif;color:#253238;background:#fff;padding:36px 20px 80px}

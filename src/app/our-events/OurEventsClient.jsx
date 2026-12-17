@@ -226,7 +226,7 @@ export default function OurEventsClient() {
                                         Make your resolutions happen. An IGNITE community session at RIVA.
                                     </p>
                                     <div className="oe-featured-actions">
-                                        <a className="oe-btn oe-btn-orange" href={`${NEW_YEAR_URL}#booking`}>
+                                        <a className="oe-btn oe-btn-orange" href={`${NEW_YEAR_URL}`}>
                                             Book now
                                         </a>
                                         <a className="oe-btn oe-btn-outline" href={NEW_YEAR_URL}>

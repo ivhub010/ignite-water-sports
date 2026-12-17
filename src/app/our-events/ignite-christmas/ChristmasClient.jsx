@@ -6,7 +6,8 @@ import SiteFooter from '@/components/layout/SiteFooter';
 import 'dirham/css';
 import { DirhamIcon } from 'dirham/react';
 
-const BOOKING_URL = 'https://book.ignitewatersports.com/?type=events';
+import EventBookingPopup from '@/components/booking/EventBookingPopup';
+
 const schedule = [
   { time: '7:00', title: 'Mat pilates', limited: true },
   { time: '7:00', title: 'SUP sound healing', limited: true },
@@ -28,6 +29,9 @@ const morningSessions = ['pilates', 'sound', 'yoga'];
 export default function ChristmasClient() {
   const [selected, setSelected] = useState({ pilates: true, sound: false, yoga: false, ice: true, bootcamp: true, rental: true });
   const [beachAccess, setBeachAccess] = useState(false);
+
+  const [activeBooking, setActiveBooking] = useState(null);
+  
   const total = beachAccess ? 99 : 0;
 
   function toggleSession(id) {
@@ -41,14 +45,38 @@ export default function ChristmasClient() {
 
   function handleBooking() {
     if (!morningSessions.some((id) => selected[id])) {
-      window.alert('Please choose Mat pilates, SUP sound healing or Beach yoga.');
+      window.alert(
+        'Please choose Mat pilates, SUP sound healing or Beach yoga.'
+      );
       return;
     }
-    const url = new URL(BOOKING_URL);
-    url.searchParams.set('sessions', Object.entries(selected).filter(([, active]) => active).map(([id]) => id).join(','));
-    url.searchParams.set('beach_access', beachAccess ? '1' : '0');
-    url.searchParams.set('total_aed', String(total));
-    window.location.assign(url.toString());
+
+    setActiveBooking({
+      eventId: 'ignite-christmas',
+      title: 'IGNITE Christmas',
+      date: '2026-12-19',
+      dateLabel: 'Saturday, 19 December 2026',
+      time: '7:00am start',
+      location: 'RIVA Beach Club, Palm Jumeirah',
+      basePrice: 0,
+      bookingFee: 0,
+
+      sessions: sessions.filter(
+        (session) => selected[session.id]
+      ),
+
+      addOns: beachAccess
+        ? [
+            {
+              id: 'riva-beach-access',
+              title: 'Access to RIVA Beach Club',
+              description:
+                'Full day beach access; AED 89 redeemable on F&B included',
+              amount: 99,
+            },
+          ]
+        : [],
+    });
   }
 
   return (
@@ -124,6 +152,12 @@ export default function ChristmasClient() {
         </div>
       </main>
       <SiteFooter />
+
+      <EventBookingPopup
+        open={Boolean(activeBooking)}
+        booking={activeBooking}
+        onClose={() => setActiveBooking(null)}
+      />
       <style jsx>{`
         .christmas-page { background: #fff; color: #253238; padding: 36px 20px 80px; }
         .christmas-wrap { max-width: 1160px; margin: 0 auto; }
