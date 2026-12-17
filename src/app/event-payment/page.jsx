@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import SiteHeader from '@/components/layout/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter';
+import 'dirham/css';
+import { DirhamIcon } from 'dirham/react';
 
 export const metadata = {
   title: 'Event Payment | IGNITE Water Sports',
@@ -93,7 +95,7 @@ export default async function EventPaymentPage({ searchParams }) {
             <div style={{ background: '#f6f8f9', borderRadius: 13, padding: 20, textAlign: 'left', marginBottom: 24 }}>
               <strong style={{ fontSize: 18, display: 'block', marginBottom: 15 }}>{result.event}</strong>
               {result.orderId && <p style={{ margin: '8px 0', overflowWrap: 'anywhere' }}>Order reference: <strong>{result.orderId}</strong></p>}
-              {typeof result.total === 'number' && <p style={{ margin: '8px 0' }}>{result.status === 'success' ? 'Total paid' : 'Booking total'}: <strong>AED {result.total.toFixed(2)}</strong></p>}
+              {typeof result.total === 'number' && <p style={{ margin: '8px 0' }}>{result.status === 'success' ? 'Total paid' : 'Booking total'}: <strong><DirhamIcon/> {result.total.toFixed(2)}</strong></p>}
             </div>
           )}
           {result.status === 'pending' && ref && (
