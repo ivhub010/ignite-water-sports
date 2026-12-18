@@ -126,7 +126,7 @@ export default function ChristmasClient() {
             </div>
 
             <aside className="booking-panel" id="booking">
-              <div className="booking-heading"><h2>CHOOSE YOUR SESSIONS</h2><span>Choose one of<br />the first three</span></div>
+              <div className="booking-heading"><h2>CHOOSE YOUR SESSIONS</h2><span>Choose one of the first three</span></div>
               <div className="session-list">
                 {sessions.map((session) => (
                   <label className={`session-option ${selected[session.id] ? 'selected' : ''}`} key={session.id}>
@@ -144,7 +144,7 @@ export default function ChristmasClient() {
                 <span className="session-copy"><strong>Access to RIVA Beach Club</strong><small>Full day beach access</small><em>✓ <DirhamIcon size="1em" /> 89 redeemable on F&amp;B included</em></span>
                 <span className="included">+<DirhamIcon size="1em" /> 99</span>
               </label>
-              <div className="total-row"><span>Total</span><strong>{total ? <><DirhamIcon size="1em" /> {total}</> : 'Free'}</strong></div>
+              <div className="total-row"><span>Total</span><strong>{total ? <><DirhamIcon size="0.8em" /> {total}</> : 'Free'}</strong></div>
               <button type="button" className="book-button" onClick={handleBooking}>BOOK NOW</button>
               <p className="booking-note">Confirmation email sent instantly on booking</p>
             </aside>

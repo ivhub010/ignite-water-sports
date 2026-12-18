@@ -151,7 +151,7 @@ export default function NewYearNewYouClient() {
             <aside id="booking" className="booking-panel">
               <div className="booking-heading">
                 <h2>CHOOSE YOUR SESSIONS</h2>
-                <span>Everything<br />included</span>
+                <span>Everything included</span>
               </div>
 
               <div className="session-list">
@@ -198,7 +198,7 @@ export default function NewYearNewYouClient() {
               <div className="total-row">
                 <span>Total</span>
                 <strong aria-live="polite">
-                  <DirhamIcon size="1em" /> {total}
+                  <DirhamIcon size="0.8em" /> {total}
                 </strong>
               </div>
 

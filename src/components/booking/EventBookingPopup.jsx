@@ -24,7 +24,7 @@ export default function EventBookingPopup({ open, ...props }) {
 function Money({ amount }) {
   return (
     <span className="eb-money">
-      <DirhamIcon size="1em" /> {Number(amount).toLocaleString('en-AE', {
+      <DirhamIcon size="0.8em" /> {Number(amount).toLocaleString('en-AE', {
         maximumFractionDigits: 2,
       })}
     </span>
@@ -217,8 +217,7 @@ function BookingDialog({
             <div className="eb-terms">
               <input type="checkbox" id={headingId + '-terms'} name="terms_accepted" value="1" required />
               <div>
-                <label htmlFor={headingId + '-terms'}>I agree to the </label>
-                <a href={safetyRulesUrl} target="_blank" rel="noopener noreferrer">safety rules</a>
+                <label htmlFor={headingId + '-terms'}>I agree to the </label> <a href={safetyRulesUrl} target="_blank" rel="noopener noreferrer">safety rules</a>
                 {' and '}
                 <a href={bookingTermsUrl} target="_blank" rel="noopener noreferrer">booking terms</a>.
               </div>
@@ -405,7 +404,7 @@ function BookingDialog({
         .eb-pay{border:0;background:#ff9017;color:#fff;width:100%;border-radius:12px;padding:16px 12px;min-height:53px;font:inherit;font-weight:800;font-size:18px;cursor:pointer}
         .eb-pay:hover{background:#ed800a}
         .eb-payment-note{color:#aebbc0;text-align:center;font-size:13px;line-height:1.5;margin:15px 0 0}
-        .eb-dialog :global(.eb-money){white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+        .eb-dialog :global(.eb-money){white-space:nowrap;display:inline-flex;align-items:baseline;gap:4px}
         .eb-dialog button:disabled{opacity:.6;cursor:not-allowed}
         .eb-dialog button:focus-visible,.eb-dialog input:focus-visible,.eb-dialog a:focus-visible{outline:2px solid #50c5e5;outline-offset:3px}
         @media(max-width:800px){.eb-grid{grid-template-columns:1fr}.eb-shell{padding:20px}.eb-details,.eb-summary{padding:20px}}

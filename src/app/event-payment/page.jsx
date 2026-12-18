@@ -47,28 +47,28 @@ const content = {
     accent: '#167a45',
     background: '#e6f5ed',
     title: 'Booking confirmed!',
-    message: 'Thank you for booking with IGNITE. We look forward to welcoming you at RIVA Beach Club.',
+    message: 'Thank you for booking with IGNITE.<br/>We look forward to welcoming you at RIVA Beach Club.',
   },
   failed: {
     icon: '!',
     accent: '#bf4139',
     background: '#fff0ed',
     title: 'Payment unsuccessful',
-    message: 'We could not confirm this payment. Please contact our team before trying again if you were charged.',
+    message: 'We could not confirm this payment.<br/>Please contact our team before trying again if you were charged.',
   },
   pending: {
     icon: '…',
     accent: '#ad690d',
     background: '#fff3df',
     title: 'Payment verification pending',
-    message: 'We are unable to confirm the payment yet. Please do not pay again until our team has checked your booking.',
+    message: 'We are unable to confirm the payment yet.<br/>Please do not pay again until our team has checked your booking.',
   },
   unknown: {
     icon: '?',
     accent: '#657177',
     background: '#edf0f1',
     title: 'Booking not found',
-    message: 'We could not find the booking reference. Please contact our team if you have completed a payment.',
+    message: 'We could not find the booking reference.<br/>Please contact our team if you have completed a payment.',
   },
 };
 
@@ -90,12 +90,20 @@ export default async function EventPaymentPage({ searchParams }) {
         <section style={card}>
           <span aria-hidden="true" style={{ display: 'inline-flex', width: 70, height: 70, borderRadius: '50%', alignItems: 'center', justifyContent: 'center', color: view.accent, background: view.background, fontSize: 38, fontWeight: 800 }}>{view.icon}</span>
           <h1 style={{ fontSize: 'clamp(26px, 4vw, 36px)', color: '#223238', margin: '20px 0 10px', lineHeight: 1.15 }}>{view.title}</h1>
-          <p style={{ color: '#68777c', fontSize: 16, lineHeight: 1.65, margin: '0 0 24px' }}>{view.message}</p>
+          <p
+            style={{
+              color: '#68777c',
+              fontSize: 16,
+              lineHeight: 1.65,
+              margin: '0 0 24px',
+            }}
+            dangerouslySetInnerHTML={{ __html: view.message }}
+          />
           {result.event && (
             <div style={{ background: '#f6f8f9', borderRadius: 13, padding: 20, textAlign: 'left', marginBottom: 24 }}>
               <strong style={{ fontSize: 18, display: 'block', marginBottom: 15 }}>{result.event}</strong>
               {result.orderId && <p style={{ margin: '8px 0', overflowWrap: 'anywhere' }}>Order reference: <strong>{result.orderId}</strong></p>}
-              {typeof result.total === 'number' && <p style={{ margin: '8px 0' }}>{result.status === 'success' ? 'Total paid' : 'Booking total'}: <strong><DirhamIcon/> {result.total.toFixed(2)}</strong></p>}
+              {typeof result.total === 'number' && <p style={{ margin: '8px 0' }}>{result.status === 'success' ? 'Total paid' : 'Booking total'}: <strong><DirhamIcon size="0.8em" /> {result.total.toFixed(2)}</strong></p>}
             </div>
           )}
           {result.status === 'pending' && ref && (
