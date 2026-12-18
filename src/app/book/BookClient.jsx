@@ -1,9 +1,11 @@
 "use client";
-import { Fragment, useState, useEffect } from "react";
+import { Fragment, useState, useEffect, useRef } from "react";
 import SiteHeader from "@/components/layout/SiteHeader";
 import SiteFooter from "@/components/layout/SiteFooter";
 import "dirham/css";
 import { DirhamIcon } from "dirham/react";
+
+const PAYMENT_URL = process.env.NEXT_PUBLIC_BOOKING_PAYMENT_URL || 'https://book.ignitewatersports.com/activitybook.php';
 
 function css(str) {
     return Object.fromEntries(
@@ -26,7 +28,7 @@ function moneyText(value) {
     if (typeof value !== "string" || !value.includes("Ð")) return value;
     return value.split("Ð").map((part, i) => (
         <Fragment key={i}>
-            {i > 0 && <DirhamIcon size="1em" />}
+            {i > 0 && <DirhamIcon size="0.8em" />}
             {part}
         </Fragment>
     ));
@@ -754,27 +756,140 @@ export function BookClient() {
     });
     const [agreed, setAgreed] = useState(false);
     const [notice, setNotice] = useState("");
+
+    const [submitting, setSubmitting] = useState(false);
+    const paymentRef = useRef(false);
+
+    useEffect(() => {
+        function resetPayment() {
+            paymentRef.current = false;
+            setSubmitting(false);
+
+            document
+                .getElementById("ignite-payment-post")
+                ?.remove();
+        }
+
+        window.addEventListener("pageshow", resetPayment);
+
+        return () =>
+            window.removeEventListener("pageshow", resetPayment);
+    }, []);
+
     useEffect(() => {
         setBase(dubaiDate());
     }, []);
     function handlePay() {
-        const fields = ["d-name", "d-phone", "d-email"].map((id) =>
-            document.getElementById(id),
+        if (paymentRef.current || !base || payDisabled) return;
+
+        const fields = ["d-name", "d-phone", "d-email"].map(
+            (id) => document.getElementById(id)
         );
+
         for (const field of fields) {
-            if (!field.value.trim() || !field.checkValidity()) {
-                field.reportValidity();
-                field.focus();
+            if (!field || !field.value.trim() || !field.checkValidity()) {
+                field?.reportValidity();
+                field?.focus();
                 return;
             }
         }
+
         if (!agreed) {
-            setNotice("Please accept the safety rules and booking terms.");
+            setNotice(
+                "Please accept the safety rules and booking terms."
+            );
             return;
         }
-        setNotice(
-            "Payment is not connected yet. No booking or payment has been made.",
+
+        const voucher =
+            document.getElementById("d-voucher")?.value.trim() || "";
+
+        if (voucher) {
+            setNotice(
+                "Voucher validation is not available yet. Clear the code to continue."
+            );
+            return;
+        }
+
+        const product = PRODUCTS[state.cat]?.find(
+            (item) => item.id === state.pid && !item.blocked
         );
+
+        if (!product) return;
+
+        const date = new Date(
+            base.getFullYear(),
+            base.getMonth(),
+            base.getDate() + state.day
+        );
+
+        const bookingDate = [
+            date.getFullYear(),
+            String(date.getMonth() + 1).padStart(2, "0"),
+            String(date.getDate()).padStart(2, "0"),
+        ].join("-");
+
+        const variant =
+            product.variants?.[state.variant]?.name || "";
+
+        if (!PAYMENT_URL) {
+            setNotice("Online payment is not connected yet.");
+            return;
+        }
+
+        const payload = {
+            full_name: fields[0].value.trim(),
+            mobile: fields[1].value.trim(),
+            email: fields[2].value.trim(),
+
+            mode: state.mode,
+            category: state.cat,
+            product_id: product.id,
+            quantity: state.qty,
+
+            booking_date: bookingDate,
+            slot: state.slot,
+            variant,
+
+            resident: resOn ? "1" : "0",
+            voucher_code: "",
+            terms_accepted: "1",
+
+            displayed_total: product.price * state.qty,
+        };
+
+        // Submit using a standard HTML form POST
+        const form = document.createElement("form");
+
+        form.id = "ignite-payment-post";
+        form.method = "POST";
+        form.action = PAYMENT_URL;
+        form.hidden = true;
+
+        for (const [key, value] of Object.entries(payload)) {
+            const input = document.createElement("input");
+
+            input.type = "hidden";
+            input.name = key;
+            input.value = String(value);
+
+            form.appendChild(input);
+        }
+
+        paymentRef.current = true;
+        setSubmitting(true);
+
+        document.body.appendChild(form);
+
+        try {
+            form.submit();
+        } catch {
+            form.remove();
+            paymentRef.current = false;
+            setSubmitting(false);
+
+            setNotice("Unable to start payment. Please try again.");
+        }
     }
     if (!base)
         return (
@@ -1831,7 +1946,7 @@ export function BookClient() {
                                             <span
                                                 style={css("font-weight: 600")}
                                             >
-                                                <DirhamIcon size="1em" /> 0
+                                                <DirhamIcon size="0.8em" /> 0
                                             </span>
                                         </div>
                                     </div>
@@ -1857,11 +1972,13 @@ export function BookClient() {
                                     </div>
                                     <button
                                         type="button"
-                                        disabled={payDisabled}
-                                        style={css(payStyle)}
+                                        disabled={payDisabled || submitting}
+                                        style={css(submitting ? PAY_OFF : payStyle)}
                                         onClick={handlePay}
                                     >
-                                        {moneyText(payText)}
+                                        {submitting
+                                            ? "Redirecting to payment..."
+                                            : moneyText(payText)}
                                     </button>
                                     <span
                                         style={css(
