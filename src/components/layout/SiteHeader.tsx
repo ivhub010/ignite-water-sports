@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from 'next/navigation';
-
+import { CART_KEY, CART_EVENT, readCart } from "@/app/shop/cartStorage";
 /**
  * Site header — single source of truth for the top bar, logo and navigation.
  * Edit here and every page updates.
@@ -29,6 +29,38 @@ export default function SiteHeader({ transparent = false }: SiteHeaderProps) {
       current === menu ? null : menu
     );
   };
+
+  const [cartCount, setCartCount] = useState(0);
+
+  useEffect(() => {
+      const updateCart = () => {
+          try {
+              const cart = readCart();
+
+              setCartCount(
+                  cart.reduce((sum, item) => sum + item.quantity, 0)
+              );
+          } catch {
+              setCartCount(0);
+          }
+      };
+
+      const handleStorage = (event) => {
+          if (event.key === CART_KEY || event.key === null) {
+              updateCart();
+          }
+      };
+
+      updateCart();
+
+      window.addEventListener(CART_EVENT, updateCart);
+      window.addEventListener("storage", handleStorage);
+
+      return () => {
+          window.removeEventListener(CART_EVENT, updateCart);
+          window.removeEventListener("storage", handleStorage);
+      };
+  }, []);
 
   const logo = transparent ? '/watersports/ignite-logo-light.png' : '/watersports/ignite-logo.png';
   return (
@@ -204,9 +236,14 @@ export default function SiteHeader({ transparent = false }: SiteHeaderProps) {
                   <div className="ekit-mini-cart">
                     <div className="ekit-dropdown-back ekit-mini-cart-visibility-hover" data-toggle="mini-cart-dropdown">
                       <i aria-hidden="true" className="icon icon-cart11" />                        <span className="ekit-mini-cart-text"> </span>
-                      <div className="ekit-basket-item-count" style={{display: 'inline'}}>
-                        <span className="ekit-cart-items-count count">
-                          <span className="ekit-cart-content-count">0</span><span className="ekit-cart-content-separator"> - </span><span className="woocommerce-Price-amount amount"><bdi><span className="woocommerce-Price-currencySymbol">$</span>0.00</bdi></span>                  </span>
+                      <div className="ekit-basket-item-count" style={{ display: "inline" }}>
+                          <a href="/cart" className="ekit-cart-link" aria-label="Cart">
+                          <span className="ekit-cart-items-count count">
+                              <span className="ekit-cart-content-count">
+                                  {cartCount}
+                              </span>
+                          </span>
+                          </a>
                       </div>
                       <div className="ekit-mini-cart-container">
                         <div className="mini-cart-header">
