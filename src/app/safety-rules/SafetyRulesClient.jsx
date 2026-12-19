@@ -26,7 +26,7 @@ export function SafetyRulesClient() {
             <li>Weather and sea conditions can change or stop a session. Our team makes that call.</li>
             <li>Look after the equipment, and tell staff straight away about any problem or incident.</li>
           </ol>
-          <p>Questions? Ask any member of the team at RIVA Beach Club.</p>
+          <p>Questions? Ask any member of the team at IGNITE Water Sports.</p>
         </article>
         <style jsx>{`
           .policy-page { color: #222e34; background: #fff; }

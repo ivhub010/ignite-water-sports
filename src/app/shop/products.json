@@ -259,7 +259,7 @@
         ]
       }
     ],
-    "comingSoon": false,
+    "comingSoon": true,
     "isNew": false,
     "limitedEdition": false
   },
@@ -292,7 +292,7 @@
         ]
       }
     ],
-    "comingSoon": false,
+    "comingSoon": true,
     "isNew": false,
     "limitedEdition": false
   },
@@ -406,7 +406,7 @@
         ]
       }
     ],
-    "comingSoon": false,
+    "comingSoon": true,
     "isNew": false,
     "limitedEdition": false
   },
@@ -435,7 +435,7 @@
         ]
       }
     ],
-    "comingSoon": false,
+    "comingSoon": true,
     "isNew": false,
     "limitedEdition": false
   },
@@ -486,7 +486,7 @@
     "description": "",
     "details": [],
     "variants": [],
-    "comingSoon": false,
+    "comingSoon": true,
     "isNew": false,
     "limitedEdition": true
   },
@@ -559,7 +559,7 @@
     "description": "",
     "details": [],
     "variants": [],
-    "comingSoon": false
+    "comingSoon": true
   },
   {
     "id": 20,
@@ -573,7 +573,7 @@
     "description": "",
     "details": [],
     "variants": [],
-    "comingSoon": false
+    "comingSoon": true
   },
   {
     "id": 21,
@@ -587,7 +587,7 @@
     "description": "",
     "details": [],
     "variants": [],
-    "comingSoon": false
+    "comingSoon": true
   },
   {
     "id": 22,
@@ -657,7 +657,7 @@
     "description": "",
     "details": [],
     "variants": [],
-    "comingSoon": false
+    "comingSoon": true
   },
   {
     "id": 27,
@@ -675,7 +675,7 @@
       "Pairs with the IGNITE head band"
     ],
     "variants": [],
-    "comingSoon": false,
+    "comingSoon": true,
     "safety": "If you have a medical condition that affects circulation or sensation, check with your doctor before an ice plunge.",
     "note": "AED 50 when added to an ice plunge booking. Session plus toe warmers: AED 130."
   },

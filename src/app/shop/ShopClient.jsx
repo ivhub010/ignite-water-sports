@@ -84,7 +84,7 @@ export function ShopClient() {
                     {product.photo ? (
                       <img src={product.photo} alt={product.title} loading="lazy" />
                     ) : (
-                      <span className="shop-photo-placeholder">Product photo, 3:4</span>
+                      <span className="shop-photo-placeholder"> </span>
                     )}
                     {(product.comingSoon || product.limitedEdition || product.isNew) && <span className={`shop-new-badge ${product.comingSoon ? "soon" : product.limitedEdition ? "limited" : ""}`}>{product.comingSoon ? "Coming soon" : product.limitedEdition ? "Limited edition" : "New"}</span>}
                   </div>
