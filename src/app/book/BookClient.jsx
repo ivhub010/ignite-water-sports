@@ -1973,7 +1973,7 @@ export function BookClient() {
    .ignite-booking .booking-main{padding-bottom:105px!important}
    .ignite-booking .booking-cart-panel{display:none}
    .ignite-booking .booking-cart-panel.booking-cart-open{display:flex!important;position:fixed!important;top:auto!important;left:10px;right:10px;bottom:82px;max-height:calc(100dvh - 110px);z-index:9001;box-shadow:0 8px 40px #0005}
-   .ignite-booking .booking-cart-mobile-bar{position:fixed;bottom:0;left:0;right:0;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:#222e34;color:white;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9002;box-shadow:0 -3px 18px #0002}
+   .ignite-booking .booking-cart-mobile-bar{position:fixed;bottom:0;left:0;right:0;padding:10px 16px max(80px,env(safe-area-inset-bottom));background:#222e34;color:white;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9002;box-shadow:0 -3px 18px #0002}
    .ignite-booking .booking-cart-mobile-bar>div{display:flex;flex-direction:column;gap:2px}
    .ignite-booking .booking-cart-mobile-bar button{width:auto}
    .ignite-booking .booking-cart-close{display:block;background:transparent;color:white;border:0;padding:0;font-size:28px;cursor:pointer}
