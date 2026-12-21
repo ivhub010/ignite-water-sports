@@ -5,7 +5,11 @@ import SiteFooter from "@/components/layout/SiteFooter";
 import "dirham/css";
 import { DirhamIcon } from "dirham/react";
 
-const PAYMENT_URL = process.env.NEXT_PUBLIC_BOOKING_PAYMENT_URL || 'https://book.ignitewatersports.com/activitybook.php';
+// Deploy the cart-aware changes in activitybook.php before using this form.
+const PAYMENT_URL = process.env.NEXT_PUBLIC_BOOKING_PAYMENT_URL || "https://book.ignitewatersports.com/activitybook.php";
+const CART_KEY = "ignite-booking-cart-v1";
+const CART_TTL = 2 * 60 * 60 * 1000;
+const CART_MAX = 30;
 
 function css(str) {
     return Object.fromEntries(
@@ -483,7 +487,7 @@ var PAY_OFF =
     "background: rgba(255,255,255,.12); color: rgba(255,255,255,.6); cursor: not-allowed";
 
 function fmt(n) {
-    return "Ð " + n.toLocaleString("en-US");
+    return "Ð " + n.toLocaleString("en-US", { maximumFractionDigits: 2 });
 }
 function hourLabel(h) {
     var hr = Math.floor(h);
@@ -743,6 +747,54 @@ function getValues(s, setState, base) {
     };
 }
 
+function dateKey(base, day) {
+    const d = new Date(base.getFullYear(), base.getMonth(), base.getDate() + day);
+    return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+function offsetForDate(base, key) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(key || "")) return NaN;
+    const [y,m,d] = key.split("-").map(Number);
+    const n = (Date.UTC(y,m-1,d) - Date.UTC(base.getFullYear(),base.getMonth(),base.getDate())) / 86400000;
+    return dateKey(base,n) === key ? n : NaN;
+}
+function describeItem(item, base) {
+    const categories = item.mode === "classes" ? CLASS_CATS : item.mode === "rentals" ? CATS : [];
+    const p = categories.some(c => c.id === item.category) && PRODUCTS[item.category]?.find(x => x.id === item.product_id);
+    const variant = p?.variants?.find(x => x.name === item.variant);
+    const day = offsetForDate(base, item.booking_date);
+    const date = new Date(base.getFullYear(),base.getMonth(),base.getDate()+day);
+    const unit = variant?.unit || p?.unit;
+    const qty = item.quantity;
+    const valid = !!p && !p.blocked && (p.variants ? !!variant : !item.variant) &&
+        Number.isInteger(qty) && qty >= (p.min || 1) && qty <= (p.min ? 40 : 10) &&
+        Number.isInteger(item.participants) && item.participants >= 1 && item.participants <= 240 &&
+        (!["guests","people","kids","riders"].includes(unit) || item.participants === qty) &&
+        Number.isInteger(day) && day >= 0 && day <= 75 && (!p.days || p.days.includes(date.getDay())) &&
+        (p.hours || HOURS).includes(item.slot) && (day !== 0 || item.slot > dubaiHour()) &&
+        (!item.resident || ["e1","e2","e3"].includes(p.id));
+    return {
+        valid, title: p ? p.name + (variant ? " (" + variant.name + ")" : "") : "Unavailable service",
+        unit: unit || "items", price: p && Number.isInteger(qty) && qty > 0 ? p.price * qty : 0,
+        time: p?.slotLabel || (Number.isFinite(item.slot) ? hourLabel(item.slot) : "Unknown time"),
+        location: "RIVA Beach Club, Palm Jumeirah",
+        date: Number.isFinite(day) ? new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric"}).format(date) : item.booking_date,
+    };
+}
+function loadBookingCart() {
+    const raw = window.localStorage.getItem(CART_KEY);
+    if (!raw) return { items: [], revision: "", expires: 0 };
+    const saved = JSON.parse(raw);
+    if (!saved || !Array.isArray(saved.items) || !Number.isFinite(saved.expires)) throw new Error("Invalid saved booking cart");
+    if (saved.expires <= Date.now()) {
+        window.localStorage.removeItem(CART_KEY);
+        return { items: [], revision: "", expires: 0 };
+    }
+    return { items: saved.items.filter(x => x && typeof x.id === "string").slice(0,CART_MAX), revision: saved.revision || "", expires: saved.expires };
+}
+function newId() {
+    return globalThis.crypto.randomUUID();
+}
+
 export function BookClient() {
     const [base, setBase] = useState(null);
     const [state, setState] = useState({
@@ -756,6 +808,16 @@ export function BookClient() {
     });
     const [agreed, setAgreed] = useState(false);
     const [notice, setNotice] = useState("");
+
+    useEffect(() => {
+        if (!notice) return;
+
+        const timer = setTimeout(() => {
+            setNotice("");
+        }, 3000);
+
+        return () => clearTimeout(timer);
+    }, [notice]);
 
     const [submitting, setSubmitting] = useState(false);
     const paymentRef = useRef(false);
@@ -777,117 +839,181 @@ export function BookClient() {
     }, []);
 
     useEffect(() => {
-        setBase(dubaiDate());
+        const today = dubaiDate();
+        setBase(today);
+        const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+        setState(old => ({...old, month:(tomorrow.getFullYear()-today.getFullYear())*12+tomorrow.getMonth()-today.getMonth()}));
     }, []);
+    const [cart, setCart] = useState({ items: [], revision: "", expires: 0 });
+    const [cartReady, setCartReady] = useState(false);
+    const [editingId, setEditingId] = useState(null);
+    const [participants, setParticipants] = useState("");
+    const [draftNames, setDraftNames] = useState("");
+    const [names, setNames] = useState({});
+    const [mobileOpen, setMobileOpen] = useState(false);
+    const [voucher, setVoucher] = useState("");
+
+    useEffect(() => {
+        try {
+            setCart(loadBookingCart());
+        } catch {
+            setNotice("Unable to restore the saved booking cart. Please check your browser storage.");
+        }
+        setCartReady(true);
+    }, []);
+
+    useEffect(() => {
+        if (!cartReady || !cart.expires) return;
+        const timer = window.setTimeout(() => {
+            setCart({items: [], revision: "", expires: 0});
+            setNames({});
+            setEditingId(null);
+            setDraftNames("");
+            setParticipants("");
+            try { window.localStorage.removeItem(CART_KEY); } catch {}
+            setNotice("Your saved cart expired. Please select your services again.");
+        }, Math.max(0, cart.expires - Date.now()));
+        return () => window.clearTimeout(timer);
+    }, [cartReady, cart.expires]);
+
+    function commitCart(items) {
+        if (items.length > CART_MAX) {
+            setNotice("Please use a maximum of " + CART_MAX + " services per checkout.");
+            return false;
+        }
+        const next = { items, revision: newId(), expires: Date.now() + CART_TTL };
+        try {
+            window.localStorage.setItem(CART_KEY, JSON.stringify(next));
+        } catch {
+            setNotice("Your browser could not save the booking cart. Please enable local storage.");
+            return false;
+        }
+        setCart(next);
+        return true;
+    }
+
+    function clearDraft() {
+        setState(old => ({ ...old, pid: null, slot: null, qty: 1, variant: null, resident: false }));
+        setParticipants("");
+        setDraftNames("");
+        setEditingId(null);
+    }
+
+    function scrollToSelector() {
+        setMobileOpen(false);
+        document.getElementById("booking-service-selector")?.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+
+    function addService() {
+        if (!cartReady || submitting || !base || payDisabled) return;
+        if (cart.expires && cart.expires <= Date.now()) { setNotice("Your saved cart expired. Please add your services again."); return; }
+        const product = PRODUCTS[state.cat]?.find(p => p.id === state.pid && !p.blocked);
+        if (!product) return;
+        const variant = product.variants?.[state.variant];
+        const unit = variant?.unit || product.unit;
+        const perGuest = ["guests","people","kids","riders"].includes(unit);
+        const participantCount = perGuest ? state.qty : Number(participants || state.qty);
+        const item = {
+            id: editingId || newId(),
+            mode: state.mode, category: state.cat, product_id: product.id,
+            quantity: state.qty, participants: participantCount,
+            booking_date: dateKey(base,state.day), slot: state.slot,
+            variant: variant?.name || "", resident: resOn ? 1 : 0
+        };
+        const participantNames = draftNames.split("\n").map(s => s.trim()).filter(Boolean);
+        if (!describeItem(item,dubaiDate()).valid || participantNames.length > participantCount || participantNames.some(n => n.length > 150)) {
+            setNotice("Check the date, time, quantity and participant details before adding this service.");
+            return;
+        }
+        const next = editingId ? cart.items.map(x => x.id === editingId ? item : x) : [...cart.items, item];
+        if (!commitCart(next)) return;
+        setNames(old => ({...old, [item.id]: participantNames}));
+        setNotice(editingId ? "Service updated." : "Service added to your booking cart.");
+        clearDraft();
+    }
+
+    function editService(item) {
+        if (submitting) return;
+        const day = offsetForDate(base,item.booking_date);
+        const product = PRODUCTS[item.category]?.find(p => p.id === item.product_id && !p.blocked);
+        if (!product || !Number.isFinite(day)) {
+            setNotice("This service is no longer available. Please remove it and choose another.");
+            return;
+        }
+        const chosenDay = Math.max(0, Math.min(75, day));
+        const date = new Date(base.getFullYear(),base.getMonth(),base.getDate()+chosenDay);
+        const index = product.variants?.findIndex(v => v.name === item.variant) ?? -1;
+        setState({
+            mode:item.mode, cat:item.category, pid:item.product_id, qty:item.quantity,
+            day: chosenDay, month:(date.getFullYear()-base.getFullYear())*12+date.getMonth()-base.getMonth(),
+            slot: item.slot, variant: index >= 0 ? index : null, resident: !!item.resident
+        });
+        setParticipants(String(item.participants));
+        setDraftNames((names[item.id] || []).join("\n"));
+        setEditingId(item.id);
+        scrollToSelector();
+    }
+
+    function removeService(id) {
+        if (submitting || !commitCart(cart.items.filter(x => x.id !== id))) return;
+        setNames(old => { const copy = {...old}; delete copy[id]; return copy; });
+        if (editingId === id) clearDraft();
+        setNotice("Service removed.");
+    }
+
+    const lines = base ? cart.items.map(item => ({item, ...describeItem(item,base)})) : [];
+    const subtotal = lines.reduce((sum,line) => sum + (Number.isFinite(line.price) ? line.price : 0),0);
+    const invalidItems = lines.some(line => !line.valid);
+    const cartTotal = subtotal;
+
+    function checkoutItems() {
+        return cart.items.map(item => ({...item, participant_names: names[item.id] || []}));
+    }
+
     function handlePay() {
-        if (paymentRef.current || !base || payDisabled) return;
-
-        const fields = ["d-name", "d-phone", "d-email"].map(
-            (id) => document.getElementById(id)
-        );
-
+        if (paymentRef.current || !cartReady || !cart.items.length) return;
+        if (cart.expires <= Date.now()) { setNotice("Your cart has expired."); return; }
+        if (editingId) { setNotice("Save or cancel the service you are editing before paying."); return; }
+        if (cart.items.some(item => !describeItem(item,dubaiDate()).valid)) { setNotice("Please edit or remove expired or unavailable services."); return; }
+        const fields = ["d-name","d-phone","d-email"].map(id => document.getElementById(id));
         for (const field of fields) {
             if (!field || !field.value.trim() || !field.checkValidity()) {
+                setMobileOpen(false);
+                field?.scrollIntoView({block:"center"});
                 field?.reportValidity();
                 field?.focus();
                 return;
             }
         }
-
-        if (!agreed) {
-            setNotice(
-                "Please accept the safety rules and booking terms."
-            );
+        if (!agreed) { setMobileOpen(false); setNotice("Please accept the safety rules and booking terms."); return; }
+        if (voucher.trim() && !/^[A-Za-z0-9][A-Za-z0-9 _.-]{0,99}$/.test(voucher.trim())) {
+            setMobileOpen(false);
+            setNotice("Enter a valid voucher code (up to 100 letters, numbers, spaces, dots, underscores or hyphens).");
+            document.getElementById("d-voucher")?.focus();
             return;
         }
-
-        const voucher =
-            document.getElementById("d-voucher")?.value.trim() || "";
-
-        if (voucher) {
-            setNotice(
-                "Voucher validation is not available yet. Clear the code to continue."
-            );
-            return;
-        }
-
-        const product = PRODUCTS[state.cat]?.find(
-            (item) => item.id === state.pid && !item.blocked
-        );
-
-        if (!product) return;
-
-        const date = new Date(
-            base.getFullYear(),
-            base.getMonth(),
-            base.getDate() + state.day
-        );
-
-        const bookingDate = [
-            date.getFullYear(),
-            String(date.getMonth() + 1).padStart(2, "0"),
-            String(date.getDate()).padStart(2, "0"),
-        ].join("-");
-
-        const variant =
-            product.variants?.[state.variant]?.name || "";
-
-        if (!PAYMENT_URL) {
-            setNotice("Online payment is not connected yet.");
-            return;
-        }
-
+        if (!PAYMENT_URL) { setNotice("Multi-service checkout is not connected yet. Your booking cart is saved."); return; }
         const payload = {
-            full_name: fields[0].value.trim(),
-            mobile: fields[1].value.trim(),
-            email: fields[2].value.trim(),
-
-            mode: state.mode,
-            category: state.cat,
-            product_id: product.id,
-            quantity: state.qty,
-
-            booking_date: bookingDate,
-            slot: state.slot,
-            variant,
-
-            resident: resOn ? "1" : "0",
-            voucher_code: "",
-            terms_accepted: "1",
-
-            displayed_total: product.price * state.qty,
+            full_name:fields[0].value.trim(), mobile:fields[1].value.trim(), email:fields[2].value.trim(),
+            items_json:JSON.stringify(checkoutItems()), cart_revision:cart.revision,
+            voucher_code:voucher.trim(),
+            terms_accepted:"1", displayed_total:cartTotal.toFixed(2)
         };
-
-        // Submit using a standard HTML form POST
         const form = document.createElement("form");
-
         form.id = "ignite-payment-post";
         form.method = "POST";
         form.action = PAYMENT_URL;
         form.hidden = true;
-
-        for (const [key, value] of Object.entries(payload)) {
+        for (const [key,value] of Object.entries(payload)) {
             const input = document.createElement("input");
-
-            input.type = "hidden";
-            input.name = key;
-            input.value = String(value);
-
+            input.type="hidden"; input.name=key; input.value=String(value);
             form.appendChild(input);
         }
-
-        paymentRef.current = true;
-        setSubmitting(true);
-
+        paymentRef.current = true; setSubmitting(true);
         document.body.appendChild(form);
-
-        try {
-            form.submit();
-        } catch {
-            form.remove();
-            paymentRef.current = false;
-            setSubmitting(false);
-
+        try { form.submit(); }
+        catch {
+            form.remove(); paymentRef.current=false; setSubmitting(false);
             setNotice("Unable to start payment. Please try again.");
         }
     }
@@ -973,9 +1099,7 @@ export function BookClient() {
                                     "margin: 0; max-width: 620px; font-size: 16px; color: rgba(255,255,255,.7)",
                                 )}
                             >
-                                Choose your activity, date and time. Pay in one
-                                step and get instant confirmation. No booking
-                                fees.
+                                Choose your services, dates and times. Add them to one booking cart. No booking fees.
                             </p>
                             <div
                                 style={css(
@@ -1042,7 +1166,7 @@ export function BookClient() {
                                     "flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px",
                                 )}
                             >
-                                <div role="tablist" aria-label="Booking type" style={css("display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid #E3E8EB")}>
+                                <div id="booking-service-selector" role="tablist" aria-label="Booking type" style={css("display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-bottom: 1px solid #E3E8EB")}>
                                     {modes.map(m => (
                                         <button key={m.id} type="button" role="tab" aria-selected={m.on} onClick={m.pick}
                                             style={css("padding: 12px 4px; margin-bottom: -1px; background: transparent; border: 0; text-align: left; cursor: pointer; border-bottom: 3px solid " + (m.on ? "#54C8E8" : "transparent"))}>
@@ -1534,7 +1658,72 @@ export function BookClient() {
                                         </Fragment>
                                     ))}
                                 </section>
-                                <section
+                                <section className="booking-add-service">
+                                    <h2>{editingId ? "Edit service" : "Add service to your cart"}</h2>
+                                    <p>{sumProduct} · {sumDate} · {sumTime}</p>
+                                    <p>{moneyText(sumQtyLine)} · <strong>{moneyText(total)}</strong></p>
+                                    {!payDisabled && !["guests","people","kids","riders"].includes((PRODUCTS[state.cat]?.find(p => p.id === state.pid)?.variants?.[state.variant]?.unit || PRODUCTS[state.cat]?.find(p => p.id === state.pid)?.unit)) && (
+                                        <label className="booking-field">Participants
+                                            <input type="number" min="1" max="240" step="1" value={participants} placeholder={String(qty)} onChange={e=>setParticipants(e.target.value)} />
+                                            <small>Enter the number of people taking part if different from equipment quantity.</small>
+                                        </label>
+                                    )}
+                                    <label className="booking-field">Participant names (optional, one per line)
+                                        <textarea rows={2} value={draftNames} onChange={e=>setDraftNames(e.target.value)} placeholder="Participant names" />
+                                    </label>
+                                    {resEligible && (
+                                        <>
+                                            <label
+                                                style={css(
+                                                    "display: flex; align-items: flex-start; gap: 12px; background: #FFFFFF; border-radius: 10px; padding: 14px 16px; cursor: pointer",
+                                                )}
+                                            >
+                                                <input
+                                                    type="checkbox"
+                                                    checked={resident}
+                                                    onChange={toggleRes}
+                                                    style={css(
+                                                        "width: 18px; height: 18px; margin: 2px 0 0; accent-color: #222E34; flex-shrink: 0",
+                                                    )}
+                                                />
+                                                <span
+                                                    style={css(
+                                                        "display: flex; flex-direction: column; gap: 2px",
+                                                    )}
+                                                >
+                                                    <span
+                                                        style={css(
+                                                            "font-size: 14px; font-weight: 600",
+                                                        )}
+                                                    >
+                                                        I'm a UAE resident{" "}
+                                                        <span
+                                                            style={css(
+                                                                "color: #FF9015",
+                                                            )}
+                                                        >
+                                                            +10 min free
+                                                        </span>
+                                                    </span>
+                                                    <span
+                                                        style={css(
+                                                            "font-size: 13px; color: #6B777D",
+                                                        )}
+                                                    >
+                                                        Bring your Emirates ID
+                                                        to check-in. Not valid
+                                                        with other offers.
+                                                    </span>
+                                                </span>
+                                            </label>
+                                        </>
+                                    )}
+                                    {editingId && <button type="button" className="booking-cart-secondary" onClick={clearDraft}>Cancel edit</button>}
+                                    <button type="button" className="booking-cart-primary" disabled={payDisabled || !cartReady || submitting} onClick={addService}>
+                                        {editingId ? "Save service" : "Add to booking cart"}
+                                    </button>
+                                </section>
+                                <section id="booking-checkout-details"
                                     style={css(
                                         "background: #f8f9fa; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px",
                                     )}
@@ -1649,82 +1838,20 @@ export function BookClient() {
                                             >
                                                 Voucher code (optional)
                                             </label>
-                                            <div
-                                                style={css(
-                                                    "display: flex; gap: 8px",
-                                                )}
-                                            >
-                                                <input
-                                                    id="d-voucher"
-                                                    type="text"
-                                                    placeholder="Enter code"
-                                                    style={css(
-                                                        "flex: 1; min-width: 0; height: 48px; border: 1px solid #E3E8EB; border-radius: 10px; padding: 0 14px; font-size: 15px; font-family: inherit; color: #222E34; background: #FFFFFF",
-                                                    )}
-                                                />
-                                                <button
-                                                    type="button"
-                                                    style={css(
-                                                        "height: 48px; padding: 0 18px; border: 0; border-radius: 10px; background: #222E34; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer",
-                                                    )}
-                                                    onClick={() =>
-                                                        setNotice(
-                                                            "Voucher validation is not connected yet.",
-                                                        )
-                                                    }
-                                                >
-                                                    Apply
-                                                </button>
-                                            </div>
+                                            <input
+                                                id="d-voucher"
+                                                type="text"
+                                                value={voucher}
+                                                maxLength={100}
+                                                onChange={e => setVoucher(e.target.value)}
+                                                placeholder="Enter code"
+                                                style={css("width: 100%; height: 48px; border: 1px solid #E3E8EB; border-radius: 10px; padding: 0 14px; font-size: 15px; font-family: inherit; color: #222E34; background: #FFFFFF")}
+                                            />
+                                            <small style={css("font-size: 12px; color: #6B777D")}>
+                                                For reference only. The code does not change your total.
+                                            </small>
                                         </div>
                                     </div>
-                                    {resEligible && (
-                                        <>
-                                            <label
-                                                style={css(
-                                                    "display: flex; align-items: flex-start; gap: 12px; background: #FFFFFF; border-radius: 10px; padding: 14px 16px; cursor: pointer",
-                                                )}
-                                            >
-                                                <input
-                                                    type="checkbox"
-                                                    checked={resident}
-                                                    onChange={toggleRes}
-                                                    style={css(
-                                                        "width: 18px; height: 18px; margin: 2px 0 0; accent-color: #222E34; flex-shrink: 0",
-                                                    )}
-                                                />
-                                                <span
-                                                    style={css(
-                                                        "display: flex; flex-direction: column; gap: 2px",
-                                                    )}
-                                                >
-                                                    <span
-                                                        style={css(
-                                                            "font-size: 14px; font-weight: 600",
-                                                        )}
-                                                    >
-                                                        I'm a UAE resident{" "}
-                                                        <span
-                                                            style={css(
-                                                                "color: #FF9015",
-                                                            )}
-                                                        >
-                                                            +10 min free
-                                                        </span>
-                                                    </span>
-                                                    <span
-                                                        style={css(
-                                                            "font-size: 13px; color: #6B777D",
-                                                        )}
-                                                    >
-                                                        Bring your Emirates ID
-                                                        to check-in. Not valid
-                                                        with other offers.
-                                                    </span>
-                                                </span>
-                                            </label>
-                                        </>
-                                    )}
                                     <label
                                         style={css(
                                             "display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: #6B777D",
@@ -1762,311 +1889,42 @@ export function BookClient() {
                                     </label>
                                 </section>
                             </div>
-                            <aside
-                                style={css(
-                                    "flex: 1 1 320px; min-width: 0; position: sticky; top: 24px; display: flex; flex-direction: column; gap: 20px",
+                            <aside className={"booking-aside booking-cart-panel" + (mobileOpen ? " booking-cart-open" : "")}>
+                                <div className="booking-cart-heading">
+                                    <h2>Your booking cart</h2>
+                                    <button type="button" className="booking-cart-close" onClick={() => setMobileOpen(false)} aria-label="Close cart">×</button>
+                                </div>
+                                {!cartReady ? <p>Loading your cart…</p> : !lines.length ? <p className="booking-cart-empty">Choose an activity, date and time, then add it to your cart.</p> : (
+                                    <div className="booking-cart-lines">
+                                        {lines.map(line => (
+                                            <article key={line.item.id} className="booking-cart-line">
+                                                <div className="booking-cart-row"><strong>{line.title}</strong><strong>{moneyText(fmt(line.price))}</strong></div>
+                                                <p>{line.date} · {line.time}</p>
+                                                <p>{line.item.quantity} {line.unit} · {line.item.participants} participant{line.item.participants !== 1 ? "s" : ""}</p>
+                                                <p>{line.location}</p>
+                                                {!!line.item.resident && <p>UAE resident bonus: +10 min</p>}
+                                                {!!names[line.item.id]?.length && <p>{names[line.item.id].length} participant name(s) added</p>}
+                                                {!line.valid && <p className="booking-cart-invalid">Please edit or remove this service.</p>}
+                                                <div className="booking-cart-actions">
+                                                    <button type="button" disabled={submitting} onClick={() => editService(line.item)}>Edit</button>
+                                                    <button type="button" disabled={submitting} onClick={() => removeService(line.item.id)}>Remove</button>
+                                                </div>
+                                            </article>
+                                        ))}
+                                    </div>
                                 )}
-                                className="booking-aside"
-                            >
-                                <div
-                                    style={css(
-                                        "background: #222E34; color: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px",
-                                    )}
-                                >
-                                    <h2
-                                        style={css(
-                                            "margin: 0; font-size: 22px; font-weight: 700",
-                                        )}
-                                    >
-                                        Your booking
-                                    </h2>
-                                    <div
-                                        style={css(
-                                            "display: flex; flex-direction: column; gap: 2px",
-                                        )}
-                                    >
-                                        <span
-                                            style={css(
-                                                "font-size: 16px; font-weight: 700",
-                                            )}
-                                        >
-                                            {moneyText(sumProduct)}
-                                        </span>
-                                        <span
-                                            style={css(
-                                                "font-size: 13px; color: rgba(255,255,255,.5)",
-                                            )}
-                                        >
-                                            {moneyText(sumDur)}
-                                        </span>
-                                    </div>
-                                    <div
-                                        style={css(
-                                            "display: flex; flex-direction: column; gap: 10px; font-size: 14px; border-top: 1px solid rgba(255,255,255,.12); padding-top: 14px",
-                                        )}
-                                    >
-                                        {hasIncl && (
-                                            <>
-                                                <div
-                                                    style={css(
-                                                        "display: flex; justify-content: space-between; gap: 12px",
-                                                    )}
-                                                >
-                                                    <span
-                                                        style={css(
-                                                            "color: rgba(255,255,255,.6)",
-                                                        )}
-                                                    >
-                                                        Includes
-                                                    </span>
-                                                    <span
-                                                        style={css(
-                                                            "font-weight: 600; text-align: right",
-                                                        )}
-                                                    >
-                                                        {moneyText(sumIncl)}
-                                                    </span>
-                                                </div>
-                                            </>
-                                        )}
-                                        <div
-                                            style={css(
-                                                "display: flex; justify-content: space-between; gap: 12px",
-                                            )}
-                                        >
-                                            <span
-                                                style={css(
-                                                    "color: rgba(255,255,255,.6)",
-                                                )}
-                                            >
-                                                Date
-                                            </span>
-                                            <span
-                                                style={css("font-weight: 600")}
-                                            >
-                                                {moneyText(sumDate)}
-                                            </span>
-                                        </div>
-                                        <div
-                                            style={css(
-                                                "display: flex; justify-content: space-between; gap: 12px",
-                                            )}
-                                        >
-                                            <span
-                                                style={css(
-                                                    "color: rgba(255,255,255,.6)",
-                                                )}
-                                            >
-                                                Time
-                                            </span>
-                                            <span
-                                                style={css("font-weight: 600")}
-                                            >
-                                                {moneyText(sumTime)}
-                                            </span>
-                                        </div>
-                                        <div
-                                            style={css(
-                                                "display: flex; justify-content: space-between; gap: 12px",
-                                            )}
-                                        >
-                                            <span
-                                                style={css(
-                                                    "color: rgba(255,255,255,.6)",
-                                                )}
-                                            >
-                                                {moneyText(sumQtyLabel)}
-                                            </span>
-                                            <span
-                                                style={css("font-weight: 600")}
-                                            >
-                                                {moneyText(sumQtyLine)}
-                                            </span>
-                                        </div>
-                                        {hasSave && (
-                                            <>
-                                                <div
-                                                    style={css(
-                                                        "display: flex; justify-content: space-between; gap: 12px",
-                                                    )}
-                                                >
-                                                    <span
-                                                        style={css(
-                                                            "color: rgba(255,255,255,.6)",
-                                                        )}
-                                                    >
-                                                        Offer saving
-                                                    </span>
-                                                    <span
-                                                        style={css(
-                                                            "font-weight: 600; color: #FF9015",
-                                                        )}
-                                                    >
-                                                        {moneyText(sumSave)}
-                                                    </span>
-                                                </div>
-                                            </>
-                                        )}
-                                        {resOn && (
-                                            <>
-                                                <div
-                                                    style={css(
-                                                        "display: flex; justify-content: space-between; gap: 12px",
-                                                    )}
-                                                >
-                                                    <span
-                                                        style={css(
-                                                            "color: rgba(255,255,255,.6)",
-                                                        )}
-                                                    >
-                                                        Resident bonus
-                                                    </span>
-                                                    <span
-                                                        style={css(
-                                                            "font-weight: 600; color: #FF9015",
-                                                        )}
-                                                    >
-                                                        +10 min
-                                                    </span>
-                                                </div>
-                                            </>
-                                        )}
-                                        <div
-                                            style={css(
-                                                "display: flex; justify-content: space-between; gap: 12px",
-                                            )}
-                                        >
-                                            <span
-                                                style={css(
-                                                    "color: rgba(255,255,255,.6)",
-                                                )}
-                                            >
-                                                Booking fee
-                                            </span>
-                                            <span
-                                                style={css("font-weight: 600")}
-                                            >
-                                                <DirhamIcon size="0.8em" /> 0
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div
-                                        style={css(
-                                            "border-top: 1px solid rgba(255,255,255,.12); padding-top: 14px; display: flex; justify-content: space-between; align-items: baseline",
-                                        )}
-                                    >
-                                        <span
-                                            style={css(
-                                                "font-size: 15px; font-weight: 600",
-                                            )}
-                                        >
-                                            Total
-                                        </span>
-                                        <span
-                                            style={css(
-                                                "font-size: 28px; font-weight: 700",
-                                            )}
-                                        >
-                                            {moneyText(total)}
-                                        </span>
-                                    </div>
-                                    <button
-                                        type="button"
-                                        disabled={payDisabled || submitting}
-                                        style={css(submitting ? PAY_OFF : payStyle)}
-                                        onClick={handlePay}
-                                    >
-                                        {submitting
-                                            ? "Redirecting to payment..."
-                                            : moneyText(payText)}
-                                    </button>
-                                    <span
-                                        style={css(
-                                            "font-size: 12px; color: rgba(255,255,255,.5); text-align: center",
-                                        )}
-                                    >
-                                        Apple Pay, Google Pay, Visa and
-                                        Mastercard accepted
-                                    </span>
-                                </div>
-                                <div
-                                    style={css(
-                                        "background: #f8f9fa; border-radius: 16px; padding: 20px 24px; display: flex; flex-direction: column; font-size: 14px",
-                                    )}
-                                >
-                                    <span
-                                        style={css(
-                                            "display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid #eee",
-                                        )}
-                                    >
-                                        <span
-                                            style={css(
-                                                "color: #54C8E8; font-weight: 700",
-                                            )}
-                                        >
-                                            ✓
-                                        </span>
-                                        Instant confirmation by email and
-                                        WhatsApp
-                                    </span>
-                                    <span
-                                        style={css(
-                                            "display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid #eee",
-                                        )}
-                                    >
-                                        <span
-                                            style={css(
-                                                "color: #54C8E8; font-weight: 700",
-                                            )}
-                                        >
-                                            ✓
-                                        </span>
-                                        Lifeguard and first aid trained team
-                                    </span>
-                                    <span
-                                        style={css(
-                                            "display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid #eee",
-                                        )}
-                                    >
-                                        <span
-                                            style={css(
-                                                "color: #54C8E8; font-weight: 700",
-                                            )}
-                                        >
-                                            ✓
-                                        </span>
-                                        Life vests provided on every rental
-                                    </span>
-                                    <span
-                                        style={css(
-                                            "display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid #eee",
-                                        )}
-                                    >
-                                        <span
-                                            style={css(
-                                                "color: #54C8E8; font-weight: 700",
-                                            )}
-                                        >
-                                            ✓
-                                        </span>
-                                        Dubai Maritime Authority licensed
-                                    </span>
-                                    <span
-                                        style={css(
-                                            "display: flex; align-items: flex-start; gap: 10px; padding: 9px 0 0",
-                                        )}
-                                    >
-                                        <span
-                                            style={css(
-                                                "color: #54C8E8; font-weight: 700",
-                                            )}
-                                        >
-                                            ✓
-                                        </span>
-                                        21,000+ guests welcomed since 2010
-                                    </span>
-                                </div>
+                                <button type="button" className="booking-cart-secondary" onClick={() => { if (!editingId) clearDraft(); scrollToSelector(); }}>+ Add another service</button>
+                                <div className="booking-cart-total"><span>Total</span><strong>{moneyText(fmt(cartTotal))}</strong></div>
+                                {editingId && <p className="booking-cart-invalid">Save or cancel your edit before checkout.</p>}
+                                <button type="button" className="booking-cart-primary" disabled={!cartReady || !lines.length || invalidItems || !!editingId || submitting} onClick={handlePay}>
+                                    {submitting ? "Redirecting to payment..." : <>Pay {moneyText(fmt(cartTotal))}</>}
+                                </button>
+                                <p className="booking-cart-empty">Apple Pay, Google Pay, Visa and Mastercard accepted through CCAvenue.</p>
                             </aside>
+                            <div className="booking-cart-mobile-bar">
+                                <div><strong>{cart.items.length} service{cart.items.length !== 1 ? "s" : ""}</strong><span>{moneyText(fmt(cartTotal))}</span></div>
+                                <button type="button" className="booking-cart-primary" aria-expanded={mobileOpen} onClick={() => setMobileOpen(v=>!v)}>{mobileOpen ? "Close cart" : "Review cart"}</button>
+                            </div>
                         </div>
                     </main>
                 </div>
@@ -2086,6 +1944,42 @@ export function BookClient() {
  .ignite-booking .booking-aside{top:var(--booking-sticky-top,100px)!important}
  .ignite-booking .booking-notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222e34;color:white;padding:16px 24px;border-radius:10px;z-index:9999;max-width:90vw}
  @media(max-width:767px){.ignite-booking .booking-main{padding:30px 15px!important}.ignite-booking .booking-aside{position:static!important;flex-basis:100%!important}.ignite-booking section>div:first-child{flex-wrap:wrap}.ignite-booking section[style*="background: rgb(34"]>div{padding:35px 15px!important}}
+
+ .ignite-booking #booking-service-selector,.ignite-booking #booking-checkout-details{scroll-margin-top:120px}
+ .ignite-booking .booking-add-service{background:#f8f9fa;padding:24px;border-radius:16px;display:flex;flex-direction:column;gap:12px}
+ .ignite-booking .booking-add-service h2{margin:0;font-size:20px}
+ .ignite-booking .booking-add-service p{margin:0;color:#556369}
+ .ignite-booking .booking-field{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+ .ignite-booking .booking-field input,.ignite-booking .booking-field textarea{border:1px solid #e3e8eb;border-radius:10px;padding:12px;background:white;color:#222e34;font:inherit;width:100%}
+ .ignite-booking .booking-field small{font-weight:400;color:#647177}
+ .ignite-booking .booking-cart-panel{flex:1 1 320px;min-width:0;position:sticky;top:var(--booking-sticky-top,100px);background:#222e34;color:white;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:14px;max-height:calc(100dvh - var(--booking-sticky-top,100px) - 20px);overflow:auto}
+ .ignite-booking .booking-cart-heading,.ignite-booking .booking-cart-row,.ignite-booking .booking-cart-total{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+ .ignite-booking .booking-cart-heading h2{font-size:22px;margin:0}
+ .ignite-booking .booking-cart-lines{display:flex;flex-direction:column;gap:12px}
+ .ignite-booking .booking-cart-line{padding:0 0 12px;border-bottom:1px solid #ffffff26}
+ .ignite-booking .booking-cart-line p{margin:4px 0;color:#c3cdd1;font-size:13px;overflow-wrap:anywhere}
+ .ignite-booking .booking-cart-actions{display:flex;gap:10px;margin-top:8px}
+ .ignite-booking .booking-cart-actions button{background:transparent;border:0;color:#54c8e8;padding:5px 0;text-decoration:underline;cursor:pointer;font-size:13px}
+ .ignite-booking .booking-cart-total{border-top:1px solid #ffffff26;padding-top:14px;align-items:center;font-size:16px}
+ .ignite-booking .booking-cart-total strong{font-size:25px}
+ .ignite-booking .booking-cart-primary,.ignite-booking .booking-cart-secondary{border:0;border-radius:10px;padding:14px 16px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px;width:100%}
+ .ignite-booking .booking-cart-primary{background:#ff9015;color:#222e34}
+ .ignite-booking .booking-cart-secondary{background:transparent;border:1px solid currentColor;color:inherit}
+ .ignite-booking .booking-cart-primary:disabled,.ignite-booking .booking-cart-secondary:disabled{opacity:.45;cursor:not-allowed}
+ .ignite-booking .booking-cart-empty{margin:0;color:#b9c5ca;font-size:13px}
+ .ignite-booking .booking-cart-invalid{color:#ffd3a2!important;font-size:13px;margin:0}
+ .ignite-booking .booking-cart-mobile-bar,.ignite-booking .booking-cart-close{display:none}
+ @media(max-width:1000px){
+   .ignite-booking .booking-main{padding-bottom:105px!important}
+   .ignite-booking .booking-cart-panel{display:none}
+   .ignite-booking .booking-cart-panel.booking-cart-open{display:flex!important;position:fixed!important;top:auto!important;left:10px;right:10px;bottom:82px;max-height:calc(100dvh - 110px);z-index:9001;box-shadow:0 8px 40px #0005}
+   .ignite-booking .booking-cart-mobile-bar{position:fixed;bottom:0;left:0;right:0;padding:10px 16px max(10px,env(safe-area-inset-bottom));background:#222e34;color:white;display:flex;align-items:center;justify-content:space-between;gap:12px;z-index:9002;box-shadow:0 -3px 18px #0002}
+   .ignite-booking .booking-cart-mobile-bar>div{display:flex;flex-direction:column;gap:2px}
+   .ignite-booking .booking-cart-mobile-bar button{width:auto}
+   .ignite-booking .booking-cart-close{display:block;background:transparent;color:white;border:0;padding:0;font-size:28px;cursor:pointer}
+   .ignite-booking .booking-notice{bottom:90px!important}
+ }
+
  .booking-control-icon {
   display: inline-flex !important;
   align-items: center;
