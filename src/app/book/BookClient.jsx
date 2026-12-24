@@ -7,6 +7,7 @@ import { DirhamIcon } from "dirham/react";
 
 // Deploy the cart-aware changes in activitybook.php before using this form.
 const PAYMENT_URL = process.env.NEXT_PUBLIC_BOOKING_PAYMENT_URL || "https://book.ignitewatersports.com/activitybook.php";
+const PROMO_URL = "https://book.ignitewatersports.com/checkpromo.php";
 const CART_KEY = "ignite-booking-cart-v1";
 const CART_TTL = 2 * 60 * 60 * 1000;
 const CART_MAX = 30;
@@ -852,6 +853,9 @@ export function BookClient() {
     const [names, setNames] = useState({});
     const [mobileOpen, setMobileOpen] = useState(false);
     const [voucher, setVoucher] = useState("");
+    const [appliedVoucher, setAppliedVoucher] = useState("");
+    const [voucherMessage, setVoucherMessage] = useState("");
+    const [checkingVoucher, setCheckingVoucher] = useState(false);
 
     useEffect(() => {
         try {
@@ -970,6 +974,51 @@ export function BookClient() {
         return cart.items.map(item => ({...item, participant_names: names[item.id] || []}));
     }
 
+    async function handleApplyVoucher() {
+        const code = voucher.trim();
+
+        if (checkingVoucher) return;
+
+        setAppliedVoucher("");
+        setVoucherMessage("");
+
+        if (!code) {
+            setVoucherMessage("Please enter a voucher code.");
+            return;
+        }
+
+        setCheckingVoucher(true);
+
+        try {
+            const formData = new FormData();
+            formData.append("voucher_code", code);
+
+            const response = await fetch(PROMO_URL, {
+            method: "POST",
+            body: formData,
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.valid === true) {
+            setAppliedVoucher(code);
+            setVoucherMessage("Voucher code applied.");
+            } else {
+            setAppliedVoucher("");
+            setVoucherMessage(
+                data.message || "Invalid voucher code."
+            );
+            }
+        } catch (error) {
+            setAppliedVoucher("");
+            setVoucherMessage(
+            "Unable to check voucher code. Please try again."
+            );
+        } finally {
+            setCheckingVoucher(false);
+        }
+        }
+
     function handlePay() {
         if (paymentRef.current || !cartReady || !cart.items.length) return;
         if (cart.expires <= Date.now()) { setNotice("Your cart has expired."); return; }
@@ -986,17 +1035,24 @@ export function BookClient() {
             }
         }
         if (!agreed) { setMobileOpen(false); setNotice("Please accept the safety rules and booking terms."); return; }
-        if (voucher.trim() && !/^[A-Za-z0-9][A-Za-z0-9 _.-]{0,99}$/.test(voucher.trim())) {
-            setMobileOpen(false);
-            setNotice("Enter a valid voucher code (up to 100 letters, numbers, spaces, dots, underscores or hyphens).");
-            document.getElementById("d-voucher")?.focus();
-            return;
+        if (checkingVoucher) {
+        setNotice("Please wait while we check your voucher.");
+        return;
+        }
+
+        if (voucher.trim() && appliedVoucher !== voucher.trim()) {
+        setMobileOpen(false);
+        setNotice("Please apply your voucher code or clear the field.");
+
+        document.getElementById("d-voucher")?.focus();
+
+        return;
         }
         if (!PAYMENT_URL) { setNotice("Multi-service checkout is not connected yet. Your booking cart is saved."); return; }
         const payload = {
             full_name:fields[0].value.trim(), mobile:fields[1].value.trim(), email:fields[2].value.trim(),
             items_json:JSON.stringify(checkoutItems()), cart_revision:cart.revision,
-            voucher_code:voucher.trim(),
+            voucher_code: appliedVoucher,
             terms_accepted:"1", displayed_total:cartTotal.toFixed(2)
         };
         const form = document.createElement("form");
@@ -1826,30 +1882,78 @@ export function BookClient() {
                                             />
                                         </div>
                                         <div
-                                            style={css(
-                                                "display: flex; flex-direction: column; gap: 6px",
-                                            )}
+                                        style={{
+                                            display: "flex",
+                                            flexDirection: "column",
+                                            gap: 6,
+                                        }}
                                         >
-                                            <label
-                                                htmlFor="d-voucher"
-                                                style={css(
-                                                    "font-size: 13px; font-weight: 600",
-                                                )}
-                                            >
-                                                Voucher code (optional)
-                                            </label>
+                                        <label
+                                            htmlFor="d-voucher"
+                                            style={css("font-size: 13px; font-weight: 600")}
+                                        >
+                                            Voucher code
+                                        </label>
+
+                                        <div style={{ display: "flex", gap: 8 }}>
                                             <input
-                                                id="d-voucher"
-                                                type="text"
-                                                value={voucher}
-                                                maxLength={100}
-                                                onChange={e => setVoucher(e.target.value)}
-                                                placeholder="Enter code"
-                                                style={css("width: 100%; height: 48px; border: 1px solid #E3E8EB; border-radius: 10px; padding: 0 14px; font-size: 15px; font-family: inherit; color: #222E34; background: #FFFFFF")}
+                                            id="d-voucher"
+                                            type="text"
+                                            value={voucher}
+                                            maxLength={100}
+                                            disabled={checkingVoucher}
+                                            placeholder="Enter code"
+                                            onChange={(e) => {
+                                                setVoucher(e.target.value);
+                                                setAppliedVoucher("");
+                                                setVoucherMessage("");
+                                            }}
+                                            style={css(
+                                                "width: 100%; min-width: 0; height: 48px; border: 1px solid #E3E8EB; border-radius: 10px; padding: 0 14px; font-size: 15px; font-family: inherit; color: #222E34; background: #FFFFFF"
+                                            )}
                                             />
-                                            <small style={css("font-size: 12px; color: #6B777D")}>
-                                                For reference only. The code does not change your total.
+
+                                            <button
+                                            type="button"
+                                            onClick={handleApplyVoucher}
+                                            disabled={checkingVoucher || !!appliedVoucher}
+                                            style={{
+                                                height: 48,
+                                                padding: "0 18px",
+                                                border: "none",
+                                                borderRadius: 10,
+                                                background: appliedVoucher ? "#238636" : "#222E34",
+                                                color: "#fff",
+                                                fontSize: 14,
+                                                fontWeight: 600,
+                                                flexShrink: 0,
+                                                cursor:
+                                                checkingVoucher || appliedVoucher
+                                                    ? "default"
+                                                    : "pointer",
+                                                opacity: checkingVoucher ? 0.7 : 1,
+                                            }}
+                                            >
+                                            {checkingVoucher
+                                                ? "Checking..."
+                                                : appliedVoucher
+                                                ? "Applied ✓"
+                                                : "Apply"}
+                                            </button>
+                                        </div>
+
+                                        {voucherMessage && (
+                                            <small
+                                            role="status"
+                                            style={{
+                                                fontSize: 12,
+                                                fontWeight: 500,
+                                                color: appliedVoucher ? "#238636" : "#dc2626",
+                                            }}
+                                            >
+                                            {voucherMessage}
                                             </small>
+                                        )}
                                         </div>
                                     </div>
                                     <label
