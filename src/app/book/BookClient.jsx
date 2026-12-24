@@ -856,6 +856,7 @@ export function BookClient() {
     const [appliedVoucher, setAppliedVoucher] = useState("");
     const [voucherMessage, setVoucherMessage] = useState("");
     const [checkingVoucher, setCheckingVoucher] = useState(false);
+    const [discountPercent, setDiscountPercent] = useState(0);
 
     useEffect(() => {
         try {
@@ -968,7 +969,20 @@ export function BookClient() {
     const lines = base ? cart.items.map(item => ({item, ...describeItem(item,base)})) : [];
     const subtotal = lines.reduce((sum,line) => sum + (Number.isFinite(line.price) ? line.price : 0),0);
     const invalidItems = lines.some(line => !line.valid);
-    const cartTotal = subtotal;
+    
+    const subtotalFils = Math.round(subtotal * 100);
+
+    const discountBasisPoints = appliedVoucher
+    ? Math.round(discountPercent * 100)
+    : 0;
+
+    const discountFils = Math.floor(
+    (subtotalFils * discountBasisPoints + 5000) / 10000
+    );
+
+    const discountAmount = discountFils / 100;
+
+    const cartTotal = (subtotalFils - discountFils) / 100;
 
     function checkoutItems() {
         return cart.items.map(item => ({...item, participant_names: names[item.id] || []}));
@@ -981,6 +995,7 @@ export function BookClient() {
 
         setAppliedVoucher("");
         setVoucherMessage("");
+        setDiscountPercent(0);
 
         if (!code) {
             setVoucherMessage("Please enter a voucher code.");
@@ -999,18 +1014,30 @@ export function BookClient() {
             });
 
             const data = await response.json();
+            const percent = data.discount_percent;
 
-            if (response.ok && data.valid === true) {
+            if (
+            response.ok &&
+            data.valid === true &&
+            typeof percent === "number" &&
+            Number.isFinite(percent) &&
+            percent >= 0 &&
+            percent < 100
+            ) {
             setAppliedVoucher(code);
-            setVoucherMessage("Voucher code applied.");
+            setDiscountPercent(percent);
+
+            setVoucherMessage(
+                percent > 0
+                ? `Voucher applied! You get ${percent}% off.`
+                : "Voucher code applied."
+            );
             } else {
-            setAppliedVoucher("");
             setVoucherMessage(
                 data.message || "Invalid voucher code."
             );
             }
         } catch (error) {
-            setAppliedVoucher("");
             setVoucherMessage(
             "Unable to check voucher code. Please try again."
             );
@@ -1907,7 +1934,8 @@ export function BookClient() {
                                                 setVoucher(e.target.value);
                                                 setAppliedVoucher("");
                                                 setVoucherMessage("");
-                                            }}
+                                                setDiscountPercent(0);
+                                                }}
                                             style={css(
                                                 "width: 100%; min-width: 0; height: 48px; border: 1px solid #E3E8EB; border-radius: 10px; padding: 0 14px; font-size: 15px; font-family: inherit; color: #222E34; background: #FFFFFF"
                                             )}
@@ -2018,7 +2046,34 @@ export function BookClient() {
                                     </div>
                                 )}
                                 <button type="button" className="booking-cart-secondary" onClick={() => { if (!editingId) clearDraft(); scrollToSelector(); }}>+ Add another service</button>
-                                <div className="booking-cart-total"><span>Total</span><strong>{moneyText(fmt(cartTotal))}</strong></div>
+                                <div
+                                    className="booking-cart-row"
+                                    style={{ fontSize: 14 }}
+                                    >
+                                    <span>Subtotal</span>
+                                    <strong>{moneyText(fmt(subtotal))}</strong>
+                                    </div>
+
+                                    {appliedVoucher && discountPercent > 0 && (
+                                    <div
+                                        className="booking-cart-row"
+                                        style={{
+                                        color: "#86efac",
+                                        fontSize: 14,
+                                        }}
+                                    >
+                                        <span>Voucher discount ({discountPercent}%)</span>
+
+                                        <strong>
+                                        - {moneyText(fmt(discountAmount))}
+                                        </strong>
+                                    </div>
+                                    )}
+
+                                    <div className="booking-cart-total">
+                                    <span>Total</span>
+                                    <strong>{moneyText(fmt(cartTotal))}</strong>
+                                    </div>
                                 {editingId && <p className="booking-cart-invalid">Save or cancel your edit before checkout.</p>}
                                 <button type="button" className="booking-cart-primary" disabled={!cartReady || !lines.length || invalidItems || !!editingId || submitting} onClick={handlePay}>
                                     {submitting ? "Redirecting to payment..." : <>Pay {moneyText(fmt(cartTotal))}</>}
