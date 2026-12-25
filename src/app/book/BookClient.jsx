@@ -984,6 +984,12 @@ export function BookClient() {
 
     const cartTotal = (subtotalFils - discountFils) / 100;
 
+    const isFreeBooking =
+    !!appliedVoucher &&
+    discountPercent === 100 &&
+    subtotalFils > 0 &&
+    cartTotal === 0;
+
     function checkoutItems() {
         return cart.items.map(item => ({...item, participant_names: names[item.id] || []}));
     }
@@ -1022,7 +1028,7 @@ export function BookClient() {
             typeof percent === "number" &&
             Number.isFinite(percent) &&
             percent >= 0 &&
-            percent < 100
+            percent <= 100
             ) {
             setAppliedVoucher(code);
             setDiscountPercent(percent);
@@ -1064,6 +1070,11 @@ export function BookClient() {
         if (!agreed) { setMobileOpen(false); setNotice("Please accept the safety rules and booking terms."); return; }
         if (checkingVoucher) {
         setNotice("Please wait while we check your voucher.");
+        return;
+        }
+
+        if (cartTotal < 0 || (cartTotal === 0 && !isFreeBooking)) {
+        setNotice("Invalid booking amount.");
         return;
         }
 
@@ -2076,7 +2087,14 @@ export function BookClient() {
                                     </div>
                                 {editingId && <p className="booking-cart-invalid">Save or cancel your edit before checkout.</p>}
                                 <button type="button" className="booking-cart-primary" disabled={!cartReady || !lines.length || invalidItems || !!editingId || submitting} onClick={handlePay}>
-                                    {submitting ? "Redirecting to payment..." : <>Pay {moneyText(fmt(cartTotal))}</>}
+                                    {submitting
+                                    ? isFreeBooking
+                                        ? "Confirming booking..."
+                                        : "Redirecting to payment..."
+                                    : isFreeBooking
+                                        ? "Confirm booking"
+                                        : <>Pay {moneyText(fmt(cartTotal))}</>
+                                    }
                                 </button>
                                 <p className="booking-cart-empty">Apple Pay, Google Pay, Visa and Mastercard accepted through CCAvenue.</p>
                             </aside>
