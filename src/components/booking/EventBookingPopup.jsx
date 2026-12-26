@@ -58,7 +58,7 @@ function BookingDialog({
   const basePriceFils = Math.round(basePrice * 100);
 
   const subtotalFils = Math.round(
-    (basePrice + addOnTotal + bookingFee) * 100
+    (basePrice + addOnTotal) * 100
   );
 
   const subtotal = subtotalFils / 100;
