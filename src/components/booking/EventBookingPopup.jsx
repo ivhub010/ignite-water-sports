@@ -6,7 +6,7 @@ import { DirhamIcon } from 'dirham/react';
 
 // One shared endpoint for all events. A page can override it with paymentUrl.
 const DEFAULT_PAYMENT_URL = process.env.NEXT_PUBLIC_EVENT_PAYMENT_URL || 'https://book.ignitewatersports.com/eventbook.php';
-
+const PROMO_URL = 'https://book.ignitewatersports.com/checkpromo.php';
 /**
  * booking: {
  *   eventId, title, date (YYYY-MM-DD), dateLabel, time, location,
@@ -35,7 +35,6 @@ function BookingDialog({
   booking,
   onClose,
   paymentUrl = DEFAULT_PAYMENT_URL,
-  validateVoucher,
   safetyRulesUrl = '/safety-rules',
   bookingTermsUrl = '/booking-terms',
   paymentMethods = '',
@@ -55,11 +54,34 @@ function BookingDialog({
   const addOns = booking.addOns ?? [];
   const basePrice = booking.basePrice ?? 0;
   const addOnTotal = addOns.reduce((sum, item) => sum + item.amount, 0);
-  const subtotal = Math.round(
-    (basePrice + addOnTotal) * 100
-  ) / 100;
-  const discount = Math.min(subtotal, appliedVoucher?.discount ?? 0);
-  const total = Math.max(0, Math.round((subtotal - discount) * 100) / 100);
+  
+  const basePriceFils = Math.round(basePrice * 100);
+
+  const subtotalFils = Math.round(
+    (basePrice + addOnTotal + bookingFee) * 100
+  );
+
+  const subtotal = subtotalFils / 100;
+
+  const discountPercent =
+    appliedVoucher?.discountPercent ?? 0;
+
+  const discountBasisPoints = Math.round(
+    discountPercent * 100
+  );
+
+  // Apply discount to event base price only
+  const discountFils = Math.floor(
+    (basePriceFils * discountBasisPoints + 5000) / 10000
+  );
+
+  const discount = discountFils / 100;
+
+  const total = (subtotalFils - discountFils) / 100;
+
+  const isFreeBooking =
+    total === 0 &&
+    (subtotalFils === 0 || discountPercent === 100);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -87,34 +109,75 @@ function BookingDialog({
   }, []);
 
   async function applyVoucher() {
+    if (voucherBusy || submittingRef.current) return;
+
     const code = voucher.trim();
+
     setAppliedVoucher(null);
     setVoucherMessage('');
+    setError('');
+
     if (!code) {
       setVoucherMessage('Enter a voucher code first.');
       return;
     }
-    if (!validateVoucher) {
-      setVoucherMessage('Voucher validation is not available yet.');
-      return;
-    }
+
     const request = ++voucherRequest.current;
+
     setVoucherBusy(true);
+
     try {
-      const result = await validateVoucher({ code, booking });
+      const formData = new FormData();
+
+      formData.append('voucher_code', code);
+
+      const response = await fetch(PROMO_URL, {
+        method: 'POST',
+        body: formData,
+      });
+
+      const result = await response.json();
+
       if (request !== voucherRequest.current) return;
-      if (!result?.valid || !Number.isFinite(result.discount) || result.discount < 0) {
-        setVoucherMessage(result?.message || 'This voucher could not be applied.');
+
+      const percent = result.discount_percent;
+
+      if (
+        !response.ok ||
+        result.valid !== true ||
+        typeof percent !== 'number' ||
+        !Number.isFinite(percent) ||
+        percent < 0 ||
+        percent > 100
+      ) {
+        setVoucherMessage(
+          result.message || 'Invalid voucher code.'
+        );
+
         return;
       }
-      setAppliedVoucher({ code, discount: Math.min(subtotal, Math.round(result.discount * 100) / 100) });
-      setVoucherMessage(result.message || 'Voucher applied.');
+
+      setAppliedVoucher({
+        code,
+        discountPercent: percent,
+      });
+
+      setVoucherMessage(
+        percent > 0
+          ? `Voucher applied! You get ${percent}% off the event package.`
+          : 'Voucher code applied.'
+      );
+
     } catch {
       if (request === voucherRequest.current) {
-        setVoucherMessage('Unable to validate the voucher. Please try again.');
+        setVoucherMessage(
+          'Unable to validate the voucher. Please try again.'
+        );
       }
     } finally {
-      if (request === voucherRequest.current) setVoucherBusy(false);
+      if (request === voucherRequest.current) {
+        setVoucherBusy(false);
+      }
     }
   }
 
@@ -137,6 +200,11 @@ function BookingDialog({
     if (voucher.trim() && appliedVoucher?.code !== voucher.trim()) {
       e.preventDefault();
       setError('Apply your voucher code or clear it before continuing.');
+      return;
+    }
+    if (total < 0 || (total === 0 && !isFreeBooking)) {
+      e.preventDefault();
+      setError('Invalid booking amount.');
       return;
     }
     if (!paymentUrl) {
@@ -196,21 +264,63 @@ function BookingDialog({
                 <input name="email" type="email" autoComplete="email" placeholder="you@email.com" required maxLength={254} />
               </label>
               <div className="eb-voucher">
-                <label htmlFor={headingId + '-voucher'}>Voucher code (optional)</label>
+
+                <label htmlFor={headingId + '-voucher'}>
+                  Voucher code
+                </label>
+
                 <div className="eb-voucher-row">
-                  <input id={headingId + '-voucher'} value={voucher} placeholder="Enter code"
-                    maxLength={100} disabled={voucherBusy || submitting}
+
+                  <input
+                    id={headingId + '-voucher'}
+                    value={voucher}
+                    placeholder="Enter code"
+                    maxLength={100}
+                    disabled={voucherBusy || submitting}
                     onChange={(e) => {
                       setVoucher(e.target.value);
                       setAppliedVoucher(null);
                       setVoucherMessage('');
                       setError('');
-                    }} />
-                  <button type="button" onClick={applyVoucher} disabled={voucherBusy || submitting}>
-                    {voucherBusy ? 'Checking…' : 'Apply'}
+                    }}
+                  />
+
+                  <button
+                    type="button"
+                    onClick={applyVoucher}
+                    disabled={
+                      voucherBusy ||
+                      submitting ||
+                      !!appliedVoucher
+                    }
+                    style={{
+                      background: appliedVoucher
+                        ? '#238636'
+                        : '#223238',
+                      opacity: appliedVoucher ? 1 : undefined,
+                      flexShrink: 0,
+                    }}
+                  >
+                    {voucherBusy
+                      ? 'Checking...'
+                      : appliedVoucher
+                      ? 'Applied ✓'
+                      : 'Apply'}
                   </button>
+
                 </div>
-                {voucherMessage && <p role="status" className={appliedVoucher ? 'eb-success' : 'eb-error'}>{voucherMessage}</p>}
+
+                {voucherMessage && (
+                  <p
+                    role="status"
+                    className={
+                      appliedVoucher ? 'eb-success' : 'eb-error'
+                    }
+                  >
+                    {voucherMessage}
+                  </p>
+                )}
+
               </div>
             </div>
 
@@ -259,13 +369,26 @@ function BookingDialog({
 
             {appliedVoucher && (
             <dl className="eb-rows eb-fees">
-              
-                <dl className="eb-rows eb-fees">
-                  <div>
-                    <dt>Voucher discount</dt>
-                    <dd>− <Money amount={discount} /></dd>
-                  </div>
-                </dl>
+
+              <div>
+                <dt>Subtotal</dt>
+                <dd>
+                  <Money amount={subtotal} />
+                </dd>
+              </div>
+
+              {appliedVoucher && discountPercent > 0 && (
+                <div className="eb-discount">
+                  <dt>
+                    Event discount ({discountPercent}%)
+                  </dt>
+
+                  <dd>
+                    − <Money amount={discount} />
+                  </dd>
+                </div>
+              )}
+
             </dl>
             )}
 
@@ -274,9 +397,26 @@ function BookingDialog({
             <input type="hidden" name="event_id" value={booking.eventId} />
             <input type="hidden" name="booking" value={JSON.stringify(bookingPayload)} />
             <input type="hidden" name="voucher_code" value={appliedVoucher?.code ?? ''} />
-            <button type="submit" className="eb-pay" disabled={submitting || voucherBusy}>
-              {submitting ? 'Continuing…' : total === 0 ? 'Confirm booking' : <>Pay <Money amount={total} /></>}
+            <button
+              type="submit"
+              className="eb-pay"
+              disabled={submitting || voucherBusy}
+            >
+              {submitting
+                ? isFreeBooking
+                  ? 'Confirming booking...'
+                  : 'Redirecting to payment...'
+                : isFreeBooking
+                  ? 'Confirm booking'
+                  : <>Pay <Money amount={total} /></>
+              }
             </button>
+
+            {isFreeBooking && (
+              <p className="eb-payment-note" style={{ color: '#86efac' }}>
+                No payment required
+              </p>
+            )}
             {error && <p className="eb-error eb-submit-error" role="alert">{error}</p>}
             {paymentMethods && <p className="eb-payment-note">{paymentMethods}</p>}
           </aside>
@@ -377,6 +517,10 @@ function BookingDialog({
           cursor: pointer;
           flex-shrink: 0;
           box-sizing: border-box;
+        }
+        .eb-discount dt,
+        .eb-discount dd {
+          color: #86efac;
         }
         .eb-terms{display:flex;align-items:flex-start;gap:10px;margin-top:24px;color:#58666c;font-size:14px;line-height:1.65}
         .eb-terms input{appearance:auto;accent-color:#ff9017;flex-shrink:0;width:18px;height:18px;margin:3px 0 0;cursor:pointer}
