@@ -656,7 +656,7 @@ function getValues(s, setState, base) {
     }));
     var products = prods.map(p => {
         var on = p.id === prod.id;
-        return { ...p, price: fmt(p.price), was: p.was ? fmt(p.was) : '', on,
+        return {...p, price: (p.from ? "From " : "") + fmt(p.price), was: p.was ? fmt(p.was) : '', on,
             hasTag: !!p.tag, pressed: on, style: p.blocked ? P_OFF + '; opacity: .82; cursor: not-allowed' : on ? P_ON : P_OFF,
             pick: () => {
                 if (p.blocked) return;
@@ -720,13 +720,16 @@ function getValues(s, setState, base) {
             ? Math.min(s.variant, prod.variants.length - 1)
             : -1;
     var vSel = vIdx >= 0 ? prod.variants[vIdx] : null;
+    var unitPrice = vSel?.price ?? prod.price;
     var needVar = !!prod.variants && !vSel;
     var saveUnit = vSel ? vSel.save : prod.save || 0;
     var variants = prod.variants
         ? prod.variants.map(function (v, i) {
               var on = i === vIdx;
               return {
-                  name: v.name,
+                  name: v.price !== undefined
+                    ? v.name + " " + fmt(v.price)
+                    : v.name,
                   pressed: on ? "true" : "false",
                   style:
                       "height: 44px; padding: 0 16px; border-radius: 10px; border: 0; font-size: 14px; font-weight: 600; cursor: pointer; " +
@@ -772,7 +775,7 @@ function getValues(s, setState, base) {
         base.getMonth(),
         base.getDate() + s.day,
     );
-    var total = prod.price * s.qty;
+    var total = unitPrice * s.qty;
 
     return {
         modes, mode, catNote: mode === "classes" ? CLASS_INFO[s.cat] : "",
@@ -810,11 +813,11 @@ function getValues(s, setState, base) {
             return g.slots.length > 0;
         }),
         sumProduct: vSel ? prod.name + " (" + vSel.name + ")" : prod.name,
-        sumDur: prod.dur + ", " + fmt(prod.price) + " each",
+        sumDur: prod.dur + ", " + fmt(unitPrice) + " each",
         sumDate: noProd ? "Choose a class" : DN[dt.getDay()] + " " + dt.getDate() + " " + MN[dt.getMonth()],
         sumTime: !noProd && slotOk ? prod.slotLabel || hourLabel(s.slot) : "Choose a time",
         sumQtyLabel: prod.unit.charAt(0).toUpperCase() + prod.unit.slice(1),
-        sumQtyLine: s.qty + " x " + fmt(prod.price),
+        sumQtyLine: s.qty + " x " + fmt(unitPrice),
         total: fmt(total),
         resEligible: ["e1", "e2", "e3"].indexOf(prod.id) >= 0,
         resident: !!s.resident,
@@ -869,7 +872,9 @@ function describeItem(item, base) {
         (!item.resident || ["e1","e2","e3"].includes(p.id));
     return {
         valid, title: p ? p.name + (variant ? " (" + variant.name + ")" : "") : "Unavailable service",
-        unit: unit || "items", price: p && Number.isInteger(qty) && qty > 0 ? p.price * qty : 0,
+        unit: unit || "items", price: p && Number.isInteger(qty) && qty > 0
+        ? (variant?.price ?? p.price) * qty
+        : 0,
         time: p?.slotLabel || (Number.isFinite(item.slot) ? hourLabel(item.slot) : "Unknown time"),
         location: "RIVA Beach Club, Palm Jumeirah",
         date: Number.isFinite(day) ? new Intl.DateTimeFormat("en-GB",{day:"numeric",month:"short",year:"numeric"}).format(date) : item.booking_date,
