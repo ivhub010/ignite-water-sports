@@ -465,7 +465,7 @@ var CLASS_CATS = [
 ];
 var CLASS_INFO = {
   yoga: 'Saturdays at 6:30 am. Seasonal schedule.',
-  sound: 'Saturdays at 6:30 am. Next dates to be confirmed.',
+  sound: 'Saturdays at 6:30 am.',
   moon: 'Once a month, on the full moon. Next date to be confirmed.',
   supyoga: 'Private SUP yoga for groups. Pick your date and time.',
   soma: 'Saturdays at 8:00 am.',
@@ -481,8 +481,33 @@ PRODUCTS.yoga = sched([
   { id: 'by5', name: '4 Pack Yoga and Coffee', price: 250, unit: 'packs', note: 'Four yoga classes with coffee', tag: 'Save Ð 90', save: 90 }
 ], { dur: 'Sat 6:30 am', unit: 'guests', days: [6], hours: [6.5], slotLabel: '6:30 am' });
 PRODUCTS.sound = sched([
-  { id: 'ss1', name: 'SUP Sound Healing', price: 100, was: 200, note: 'Sound healing on a SUP board', tag: 'Save Ð 100', save: 100 }
-], { dur: 'Sat 6:30 am', unit: 'guests', days: [6], hours: [6.5], slotLabel: '6:30 am', blocked: 'Next dates to be confirmed' });
+    {
+        id: 'ss1',
+        name: 'SUP Sound Healing',
+        price: 100,
+        was: 200,
+        note: 'Sound healing on a SUP board',
+        tag: 'Save Ð 100',
+        save: 100
+    }
+], {
+    dur: 'Sat 6:30 am',
+    unit: 'guests',
+    days: [6],
+    hours: [6.5],
+    slotLabel: '6:30 am',
+
+    allowedDates: [
+        '2027-01-23',
+        '2027-02-13',
+        '2027-02-20',
+        '2027-02-27',
+        '2027-03-06',
+        '2027-03-13',
+        '2027-03-20',
+        '2027-03-27'
+    ]
+});
 PRODUCTS.moon = sched([
   { id: 'fm1', name: 'Yoga only', price: 100, dur: 'Starts 7 pm', note: 'Full Moon Yoga' },
   { id: 'fm2', name: 'Sound healing only', price: 200, dur: 'Starts 9 pm', note: 'SUP Sound Healing' },
@@ -589,6 +614,20 @@ function hourLabel(h) {
     var hh = hr > 12 ? hr - 12 : hr;
     return hh + ":" + (h % 1 ? "30" : "00") + " " + (hr >= 12 ? "pm" : "am");
 }
+
+function bookingMaxDays(product, base) {
+    if (!Array.isArray(product?.allowedDates)) {
+        return 75;
+    }
+
+    return Math.max(
+        0,
+        ...product.allowedDates
+            .map(date => offsetForDate(base, date))
+            .filter(Number.isFinite)
+    );
+}
+
 function getValues(s, setState, base) {
     function isPast(day, h) {
         return day === 0 && h <= dubaiHour();
@@ -597,16 +636,32 @@ function getValues(s, setState, base) {
         return h !== null && h !== undefined && !isPast(day, h);
     }
     function allowed(p, d) {
-        return (
-            !p.days ||
-            p.days.indexOf(
-                new Date(
-                    base.getFullYear(),
-                    base.getMonth(),
-                    base.getDate() + d,
-                ).getDay(),
-            ) >= 0
+        if (
+            !Number.isInteger(d) ||
+            d < 0 ||
+            d > bookingMaxDays(p, base)
+        ) {
+            return false;
+        }
+
+        const selectedDate = new Date(
+            base.getFullYear(),
+            base.getMonth(),
+            base.getDate() + d
         );
+
+        if (p.days && !p.days.includes(selectedDate.getDay())) {
+            return false;
+        }
+
+        if (
+            Array.isArray(p.allowedDates) &&
+            !p.allowedDates.includes(dateKey(base, d))
+        ) {
+            return false;
+        }
+
+        return true;
     }
     function hourOk(p, h) {
         return !p.hours || p.hours.indexOf(h) >= 0;
@@ -624,9 +679,17 @@ function getValues(s, setState, base) {
         );
     }
     function firstAllowed(p) {
-        for (var d = 0; d < 76; d++) {
-            if (allowed(p, d)) return d;
+        const maxDays = bookingMaxDays(p, base);
+
+        for (let d = 0; d <= maxDays; d++) {
+            if (
+                allowed(p, d) &&
+                (!p.hours || p.hours.some(h => isOpen(d, h)))
+            ) {
+                return d;
+            }
         }
+
         return 0;
     }
 
@@ -642,7 +705,7 @@ function getValues(s, setState, base) {
         var p = PRODUCTS[cat].find(p => !p.blocked);
         var day = p ? firstAllowed(p) : 0;
         if (p && p.hours && day === 0 && !isOpen(day, p.hours[0])) {
-            for (var d = 1; d <= 75; d++) if (allowed(p, d)) { day = d; break; }
+            for (var d = 1; d <= bookingMaxDays(p, base); d++) if (allowed(p, d)) { day = d; break; }
         }
         self.setState({ mode: nextMode, cat, pid: p?.id || null,
             qty: p?.min || 1, variant: null, resident: false, day,
@@ -668,7 +731,7 @@ function getValues(s, setState, base) {
         };
     });
 
-    var MAXD = 75;
+    var MAXD = bookingMaxDays(prod, base);
     var mo = s.month || 0;
     var first = new Date(base.getFullYear(), base.getMonth() + mo, 1);
     var lead = (first.getDay() + 6) % 7;
@@ -867,7 +930,11 @@ function describeItem(item, base) {
         Number.isInteger(qty) && qty >= (p.min || 1) && qty <= (p.min ? 40 : 10) &&
         Number.isInteger(item.participants) && item.participants >= 1 && item.participants <= 240 &&
         (!["guests","people","kids","riders"].includes(unit) || item.participants === qty) &&
-        Number.isInteger(day) && day >= 0 && day <= 75 && (!p.days || p.days.includes(date.getDay())) &&
+        Number.isInteger(day) &&
+        day >= 0 &&
+        day <= bookingMaxDays(p, base) &&
+        (!p.days || p.days.includes(date.getDay())) &&
+        (!p.allowedDates || p.allowedDates.includes(item.booking_date)) &&
         (p.hours || HOURS).includes(item.slot) && (day !== 0 || item.slot > dubaiHour()) &&
         (!item.resident || ["e1","e2","e3"].includes(p.id));
     return {
@@ -1044,7 +1111,10 @@ export function BookClient() {
             setNotice("This service is no longer available. Please remove it and choose another.");
             return;
         }
-        const chosenDay = Math.max(0, Math.min(75, day));
+        const chosenDay = Math.max(
+            0,
+            Math.min(bookingMaxDays(product, base), day)
+        );
         const date = new Date(base.getFullYear(),base.getMonth(),base.getDate()+chosenDay);
         const index = product.variants?.findIndex(v => v.name === item.variant) ?? -1;
         setState({
