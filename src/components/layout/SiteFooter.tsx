@@ -9,12 +9,14 @@ export default function SiteFooter() {
     <div className="ekit-template-content-markup ekit-template-content-footer ekit-template-content-theme-support">
       <div data-elementor-type="wp-post" data-elementor-id={423} className="elementor elementor-423">
         <div className="elementor-element elementor-element-cb73740 e-con-full e-flex e-con e-parent" data-id="cb73740" data-element_type="container" data-e-type="container" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-          <div className="elementor-element elementor-element-62b268b elementor-fixed elementor-widget elementor-widget-elementskit-back-to-top" data-id="62b268b" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_position&quot;:&quot;fixed&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="elementskit-back-to-top.default">
+          {/* <div className="elementor-element elementor-element-62b268b elementor-fixed elementor-widget elementor-widget-elementskit-back-to-top" data-id="62b268b" data-element_type="widget" data-e-type="widget" data-settings="{&quot;_position&quot;:&quot;fixed&quot;,&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="elementskit-back-to-top.default">
             <div className="ekit-wid-con">			<div className="ekit-back-to-top-container ekit-btt icon_only" data-settings="{&quot;offset_top&quot;:0,&quot;show_after&quot;:null,&quot;show_scroll&quot;:&quot;&quot;,&quot;style&quot;:&quot;icon_only&quot;,&quot;foreground&quot;:null,&quot;background&quot;:null}"> 
                 <span className="ekit-btt__button ">
                   <svg aria-hidden="true" className="e-font-icon-svg e-fas-arrow-up" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M34.9 289.5l-22.2-22.2c-9.4-9.4-9.4-24.6 0-33.9L207 39c9.4-9.4 24.6-9.4 33.9 0l194.3 194.3c9.4 9.4 9.4 24.6 0 33.9L413 289.4c-9.5 9.5-25 9.3-34.3-.4L264 168.6V456c0 13.3-10.7 24-24 24h-32c-13.3 0-24-10.7-24-24V168.6L69.2 289.1c-9.3 9.8-24.8 10-34.3.4z" /></svg>				</span>
               </div>
-            </div>				</div>
+            </div>
+          </div> */}
+          
           {/* <div className="elementor-element elementor-element-23ab401 e-con-full e-flex e-con e-child" data-id="23ab401" data-element_type="container" data-e-type="container">
             <div className="elementor-element elementor-element-64f52b8 gallery-spacing-custom elementor-widget elementor-widget-image-gallery" data-id="64f52b8" data-element_type="widget" data-e-type="widget" data-settings="{&quot;ekit_we_effect_on&quot;:&quot;none&quot;}" data-widget_type="image-gallery.default">
               <div className="elementor-image-gallery">
