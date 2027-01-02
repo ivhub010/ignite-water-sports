@@ -17,11 +17,11 @@ export const metadata: Metadata = {
 
   icons: {
     icon: {
-      url: '/favicon.png?v=2',
+      url: '/ignite-favicon.png?v=2',
       type: 'image/png',
     },
-    shortcut: '/favicon.png?v=2',
-    apple: '/favicon.png?v=2',
+    shortcut: '/ignite-favicon.png?v=2',
+    apple: '/ignite-favicon.png?v=2',
   },
 };
 

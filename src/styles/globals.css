@@ -1121,3 +1121,44 @@ strong[class$="-price"]{
   align-items: center;
   justify-content: center;
 }
+
+/* IGNITE Water Sports, mobile homepage fixes. Mobile only, desktop unchanged. */
+@media (max-width:767px){
+  .hero-trust-points span:nth-child(2),
+  .hero-trust-points span:nth-child(4){display:none}
+}
+
+@media (max-width:767px){
+  .elementor-element-c6baef1{right:0 !important}
+  .elementor-element-db3a536{left:0 !important}
+}
+
+@media (max-width:767px){
+  .ignite-stat-item h3{height:24px;line-height:24px;margin:0 0 8px}
+  .ignite-stat-item h3 span{line-height:inherit;font-size:inherit}
+  .ignite-stat-item p{min-height:36px}
+}
+
+@media (max-width:767px){
+  .ignite-weekly-card{height:auto;min-height:0}
+  .ignite-weekly-grid .ignite-weekly-card:last-child{grid-column:1 / -1}
+}
+
+@media (max-width:767px){
+  .home-upcoming-outline{display:none}
+}
+
+@media (max-width:767px){
+  .elementor-element-6e1e317{margin-top:16px}
+  #msgSubmit{display:block;width:100%;height:48px}
+}
+
+@media (max-width:767px){
+  .elementor-element-a636a94{display:none !important}
+}
+
+@media (max-width:767px){
+  .floating-whatsapp{width:48px;height:48px;right:16px;bottom:16px}
+  .floating-whatsapp svg,.floating-whatsapp img,.floating-whatsapp i{width:26px;height:26px;font-size:26px}
+  .ekit-template-content-footer{padding-bottom:72px}
+}
