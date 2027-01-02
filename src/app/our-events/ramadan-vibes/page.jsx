@@ -5,14 +5,14 @@ export const metadata = {
   description:
     'Start 2027 with IGNITE at RIVA Beach Club, Palm Jumeirah, on Saturday, 16 January. Enjoy beach yoga, ice plunges, boot camp and SUP or kayak rental for AED 99.',
   alternates: {
-    canonical: 'https://ignitewatersports.com/our-events/new-year-new-you/',
+    canonical: 'https://ignitewatersports.com/our-events/ramadan-vibes/',
   },
   openGraph: {
     title: 'Ramadan Vibes | IGNITE Dubai',
     description:
       'Make your resolutions happen. Join our IGNITE community session at RIVA Beach Club on 16 January 2027.',
     images: [
-      'https://ignitewatersports.com/wp-content/uploads/2026/12/AED-99-New-Year-New-You.jpg',
+      'https://ignitewatersports.com/wp-content/uploads/2027/01/ramadan-vibes.png',
     ],
   },
 };

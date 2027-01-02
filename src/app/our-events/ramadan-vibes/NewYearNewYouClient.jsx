@@ -54,7 +54,7 @@ export default function NewYearNewYouClient() {
 
   function handleBooking() {
     setActiveBooking({
-      eventId: 'new-year-new-you',
+      eventId: 'ramadan-vibes',
       title: 'Ramadan Vibes',
       date: '2027-01-30',
       dateLabel: 'Saturday, 30 January 2027',

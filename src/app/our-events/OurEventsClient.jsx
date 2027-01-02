@@ -7,7 +7,7 @@ import "dirham/css";
 import { DirhamIcon } from "dirham/react";
 
 const CHRISTMAS_URL = "/our-events/ignite-christmas/";
-const NEW_YEAR_URL = "/our-events/new-year-new-you/";
+const NEW_YEAR_URL = "/our-events/ramadan-vibes/";
 const MOVEMBER_URL = "/our-events/ignite-movember/";
 const FULL_MOON_URL = "/full-moon-series";
 const CLUB_URL = "/our-events/ignite-water-sports-club";
