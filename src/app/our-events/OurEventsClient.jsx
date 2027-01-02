@@ -22,7 +22,7 @@ const MOVEMBER_REEL_URL =
     "https://www.instagram.com/reel/Df4U_eex1Ou/";
 
 // IGNITE Christmas event poster.
-const NEXT_EVENT_POSTER = "https://ignitewatersports.com/wp-content/uploads/2026/12/new-year-new-you.jpg";
+const NEXT_EVENT_POSTER = "https://ignitewatersports.com/wp-content/uploads/2027/01/ramadan-vibes.png";
 
 const upcoming = [
     {
@@ -208,9 +208,9 @@ export default function OurEventsClient() {
                                 </div>
                                 <div className="oe-featured-copy">
                                     <span className="oe-pill">Next event</span>
-                                    <h2>New Year New You</h2>
+                                    <h2>Ramadan Vibes</h2>
                                     <p className="oe-meta">
-                                        <span>▦</span>Saturday 16 January 2027
+                                        <span>▦</span>Saturday 30 January 2027
                                     </p>
                                     <p className="oe-meta">
                                         <span>◷</span>7:00am start

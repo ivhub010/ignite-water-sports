@@ -55,9 +55,9 @@ export default function NewYearNewYouClient() {
   function handleBooking() {
     setActiveBooking({
       eventId: 'new-year-new-you',
-      title: 'New Year New You',
-      date: '2027-01-16',
-      dateLabel: 'Saturday, 16 January 2027',
+      title: 'Ramadan Vibes',
+      date: '2027-01-30',
+      dateLabel: 'Saturday, 30 January 2027',
       time: '7:00am start',
       location: 'RIVA Beach Club, Palm Jumeirah',
       basePrice: 99,
@@ -89,7 +89,7 @@ export default function NewYearNewYouClient() {
         <div className="new-year-wrap">
           <header className="new-year-hero">
             <p className="eyebrow">COMMUNITY EVENTS</p>
-            <h1>New Year New You</h1>
+            <h1>Ramadan Vibes</h1>
             <p className="subtitle">
               Make your resolutions happen. An IGNITE community session at RIVA.
             </p>
@@ -107,12 +107,12 @@ export default function NewYearNewYouClient() {
             <div className="new-year-left">
               <section
                 className="poster-shell"
-                aria-label="IGNITE New Year New You event poster"
+                aria-label="IGNITE Ramadan Vibes event poster"
               >
                 <img
                   className="event-poster"
                   src={POSTER_URL}
-                  alt="IGNITE New Year New You community session poster"
+                  alt="IGNITE Ramadan Vibes community session poster"
                   width={1080}
                   height={1080}
                 />
