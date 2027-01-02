@@ -83,24 +83,43 @@ export default function ContactUsPage() {
       (function () {
         function init() {
           var form = document.getElementById('ignite-contact-form');
+
           if (!form || form.dataset.bound) return;
+
           form.dataset.bound = '1';
+
           form.addEventListener('submit', function (event) {
-            if (!form.reportValidity()) return;
             event.preventDefault();
+
+            if (!form.reportValidity()) return;
+
             var data = new FormData(form);
+
+            var name = String(data.get('name') || '').trim();
+            var phone = String(data.get('phone') || '').trim();
+            var email = String(data.get('email') || '').trim();
+            var message = String(data.get('message') || '').trim();
             var activity = String(data.get('activity') || 'General enquiry');
+
             var subject = 'IGNITE enquiry: ' + activity;
+
             var body = [
               'Name: ' + name,
               'Phone: ' + phone,
               'Email: ' + email,
               'Activity: ' + activity,
+              '',
               'Message: ' + message
             ].join('\\n');
-            window.location.href = 'mailto:info@ignitewatersports.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+
+            window.location.href =
+              'mailto:info@ignitewatersports.com?subject=' +
+              encodeURIComponent(subject) +
+              '&body=' +
+              encodeURIComponent(body);
           });
         }
+
         init();
       })();
     `}</Script>
