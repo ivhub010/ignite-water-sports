@@ -14,10 +14,14 @@ export const metadata: Metadata = {
   title: 'IGNITE Water Sports Dubai | eFoil, SUP, Kayak on the Palm',
   description:
     "Dubai's #1 water sports experience on Palm Jumeirah. eFoil, kayak, SUP, kids parties, classes and more at RIVA Beach Club.",
+
   icons: {
-    icon: "/favicon.png",
-    shortcut: "/favicon.png",
-    apple: "/favicon.png",
+    icon: {
+      url: '/favicon.png?v=2',
+      type: 'image/png',
+    },
+    shortcut: '/favicon.png?v=2',
+    apple: '/favicon.png?v=2',
   },
 };
 
