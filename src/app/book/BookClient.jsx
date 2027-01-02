@@ -74,6 +74,23 @@ var CATS = [
     { id: "pedalo", name: "Pedalo" },
     { id: "park", name: "Water Park" },
 ];
+
+const BOOKING_SECTION_MAP = {
+    rentals: {
+        "1": "sup",
+        "2": "kayak",
+        "3": "efoil",
+        "4": "pedalo",
+        "5": "park",
+    },
+    classes: {
+        "1": "yoga",
+        "2": "sound",
+        "4": "soma",
+        "6": "reset",
+    },
+};
+
 var PRODUCTS = {
     sup: [
         {
@@ -841,6 +858,7 @@ function getValues(s, setState, base) {
     var total = unitPrice * s.qty;
 
     return {
+        selectCategory,
         modes, mode, catNote: mode === "classes" ? CLASS_INFO[s.cat] : "",
         cats: cats,
         products: products,
@@ -1008,9 +1026,42 @@ export function BookClient() {
     useEffect(() => {
         const today = dubaiDate();
         setBase(today);
-        const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
-        setState(old => ({...old, month:(tomorrow.getFullYear()-today.getFullYear())*12+tomorrow.getMonth()-today.getMonth()}));
+
+        const tomorrow = new Date(
+            today.getFullYear(),
+            today.getMonth(),
+            today.getDate() + 1
+        );
+
+        setState(old => ({
+            ...old,
+            month: (tomorrow.getFullYear() - today.getFullYear()) * 12
+                + tomorrow.getMonth() - today.getMonth()
+        }));
+
+        const params = new URLSearchParams(window.location.search);
+
+        const type = params.get("type");
+        const section = params.get("section");
+
+        if (type !== "rentals" && type !== "classes") return;
+
+        const sections = BOOKING_SECTION_MAP[type];
+
+        // Default category when section is not provided
+        const category = !section
+            ? sections["1"]
+            : Object.hasOwn(sections, section)
+                ? sections[section]
+                : null;
+
+        if (category) {
+            const booking = getValues(state, setState, today);
+
+            booking.selectCategory(category, type);
+        }
     }, []);
+    
     const [cart, setCart] = useState({ items: [], revision: "", expires: 0 });
     const [cartReady, setCartReady] = useState(false);
     const [editingId, setEditingId] = useState(null);
