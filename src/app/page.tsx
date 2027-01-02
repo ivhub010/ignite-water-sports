@@ -97,7 +97,7 @@ const howitworks = [
     number: "1",
     icon: <CompassIcon />,
     title: "Choose your adventure",
-    text: "eFoil, SUP, kayak, kids parties, classes, and more, pick what excites you.",
+    text: "eFoil, SUP, kayak, kids' parties, classes and more, pick what excites you.",
   },
   {
     number: "2",
@@ -612,8 +612,7 @@ export default function Home() {
                             eFoil and rentals{" "}
                           </h3>
                           <p>
-                            Experience the future of water sports with electric
-                            electric eFoils, paddleboards, and kayaks.
+                            Experience the future of water sports with eFoils, paddleboards and kayaks.
                           </p>
                           <span className="learn-more-btn">
                             Learn more
@@ -676,8 +675,7 @@ export default function Home() {
                             Kids and birthdays{" "}
                           </h3>
                           <p>
-                            Unforgettable inflatable water park fun, seasonal
-                            camps, and birthday celebrations.
+                            Adventure days for kids, including seasonal camps and birthday celebrations.
                           </p>
                           <span className="learn-more-btn">
                             Learn more
@@ -699,7 +697,7 @@ export default function Home() {
                   <div className="ekit-wid-con">
                     {" "}
                     {/* link opening */}
-                    <a href="/our-events" className="ekit_global_links">
+                    <a href="/book" className="ekit_global_links">
                       {/* end link opening */}
                       <div className="elementskit-infobox text-center text- icon-top-align elementor-animation-   ">
                         <div className="elementskit-box-header elementor-animation-">
@@ -941,7 +939,7 @@ export default function Home() {
                 <h2 className="elementor-heading-title elementor-size-default">
                   Choose your adventure
                 </h2>
-                <p style={{textAlign:"center"}}>Rentals, classes, kids parties and more, right on the palm.</p>
+                <p style={{textAlign:"center"}}>Rentals, classes, kids' parties and more, right on the Palm.</p>
               </div>
             </div>
 
@@ -1261,7 +1259,7 @@ export default function Home() {
                   <h3 style={{ fontSize: "22px", fontWeight: "700", marginBottom: "6px", color: "#111827" }}>
                     Daily offers
                   </h3>
-                  <p>today's best deals</p>
+                  <p>Today's best deals</p>
                   <p style={{ fontSize: "16px", color: "#4b5563", fontWeight: "600", marginBottom: "16px" }}>
                     From{" "}
                     <span style={{ color: "#ff7700", fontWeight: "800" }}>
@@ -1725,7 +1723,7 @@ export default function Home() {
                         </div>
                         <div className="form-group col-md-12">
                           <select className="wpcf7-form-control wpcf7-select form-control">
-                            <option value="">-Select Service-</option>
+                            <option value="">Select Service</option>
                             <option value="SUP rental">SUP rental</option>
                             <option value="Kayak rental">Kayak rental</option>
                             <option value="eFoil">eFoil</option>
