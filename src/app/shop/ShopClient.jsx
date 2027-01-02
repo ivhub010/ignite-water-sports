@@ -142,9 +142,9 @@ export function ShopClient() {
           .shop-new-badge { position: absolute; left: 13px; top: 13px; padding: 5px 15px; border-radius: 20px; background: #213139; color: #fff; font-size: 12px; font-weight: 700; }
           .shop-product-info { padding: 19px 20px 20px; flex: 1; display: flex; flex-direction: column; align-items: flex-start; }
           .shop-product-info h2 { font-size: 18px; line-height: 1.35; font-weight: 700; margin: 0 0 6px; color: #222; letter-spacing: 0; }
-          .shop-product-price { color: #f39836; font-size: 18px; font-weight: 700; margin: 0 0 15px; display: flex; align-items: center; gap: 4px; }
+          .shop-product-price { color: #f39836; font-size: 18px; font-weight: 700; margin: auto 0 15px; display: flex; align-items: center; gap: 4px; }
           .shop-option-select { width: 100%; min-height: 42px; border: 1px solid #52616a; border-radius: 9px; background: #fff; color: #344047; padding: 8px; margin: auto 0 10px; font-size: 14px; }
-          .shop-add-btn { min-height: 46px; width: 100%; margin-top: auto; padding: 10px 12px; border: 0; border-radius: 10px; background: #f39836; color: white; font-size: 16px; font-weight: 700; cursor: pointer; transition: background .2s; }
+          .shop-add-btn { min-height: 46px; width: 100%; margin-top: 0; padding: 10px 12px; border: 0; border-radius: 10px; background: #f39836; color: white; font-size: 16px; font-weight: 700; cursor: pointer; transition: background .2s; }
           .shop-add-btn:hover { background: #e78318; }
           .shop-product-count { margin: 34px 0 0; color: #92999d; text-align: center; font-size: 14px; }
           /* Wholesale and custom orders */
