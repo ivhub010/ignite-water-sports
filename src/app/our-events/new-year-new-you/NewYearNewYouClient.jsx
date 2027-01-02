@@ -9,7 +9,7 @@ import EventBookingPopup from '@/components/booking/EventBookingPopup';
 
 // Replace this with the event-specific booking URL when available.
 const POSTER_URL =
-  'https://ignitewatersports.com/wp-content/uploads/2026/12/new-year-new-you.jpg';
+  'https://ignitewatersports.com/wp-content/uploads/2027/01/ramadan-vibes.png';
 
 const BASE_PRICE = 99;
 const BEACH_ACCESS_PRICE = 99;
@@ -95,7 +95,7 @@ export default function NewYearNewYouClient() {
             </p>
 
             <div className="hero-badges">
-              <span>▦ &nbsp; Saturday, 16 January 2027</span>
+              <span>▦ &nbsp; Saturday, 30 January 2027</span>
               <span>◷ &nbsp; 7:00am start</span>
               <span className="price-badge">
                 <DirhamIcon size="1em" /> 99

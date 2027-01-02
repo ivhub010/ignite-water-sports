@@ -1317,40 +1317,50 @@ export default function Home() {
                 {
                   day: "Mon",
                   title: "Monday paddle hour",
-                  description: "SUP or kayak, 1 hour, AED 60",
+                  description: (
+                    <>SUP or kayak, 1 hour, <DirhamIcon size="1em" /> 60</>
+                  ),
                 },
                 {
                   day: "Tue",
                   title: "Mermen day",
-                  description: "SUP AED 50, eFoil AED 350",
+                  description: (
+                    <>SUP <DirhamIcon size="1em" /> 50, eFoil <DirhamIcon size="1em" /> 350</>
+                  ),
                 },
                 {
                   day: "Wed",
                   title: "Mermaid day",
-                  description: "SUP AED 50, eFoil AED 350",
+                  description: (
+                    <>SUP <DirhamIcon size="1em" /> 50, eFoil <DirhamIcon size="1em" /> 350</>
+                  ),
                 },
                 {
                   day: "Thu",
                   title: "eFoil day",
-                  description: "30 minutes, AED 300",
+                  description: (
+                    <>30 minutes, <DirhamIcon size="1em" /> 300</>
+                  ),
                 },
                 {
                   day: "Fri",
                   title: "eFoil duo",
-                  description: "Two riders, AED 700",
+                  description: (
+                    <>Two riders, <DirhamIcon size="1em" /> 700</>
+                  ),
                 },
                 {
                   day: "Sat",
                   title: "Classes",
-                  description:
-                    "Yoga, sound healing, SOMA Breath and ice plunge",
+                  description: "Yoga, sound healing, SOMA Breath and ice plunge",
                   featured: true,
                 },
                 {
                   day: "Sun",
                   title: "Family fun time",
-                  description:
-                    "Water park for ages 3 to 5 with a parent, AED 100",
+                  description: (
+                    <>Water park for ages 3 to 5 with a parent, <DirhamIcon size="1em" /> 100</>
+                  ),
                 },
               ].map((offer) => (
                 <div
