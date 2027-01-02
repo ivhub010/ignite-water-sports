@@ -613,7 +613,7 @@ export default function Home() {
                           </h3>
                           <p>
                             Experience the future of water sports with electric
-                            hydrofoils, paddleboards, and kayaks.
+                            electric eFoils, paddleboards, and kayaks.
                           </p>
                           <span className="learn-more-btn">
                             Learn more

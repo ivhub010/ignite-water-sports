@@ -1061,7 +1061,7 @@ export function BookClient() {
             booking.selectCategory(category, type);
         }
     }, []);
-    
+
     const [cart, setCart] = useState({ items: [], revision: "", expires: 0 });
     const [cartReady, setCartReady] = useState(false);
     const [editingId, setEditingId] = useState(null);
@@ -1259,11 +1259,13 @@ export function BookClient() {
                 : "Voucher code applied."
             );
             } else {
+            setVoucher("");
             setVoucherMessage(
                 data.message || "Invalid voucher code."
             );
             }
         } catch (error) {
+            setVoucher("");
             setVoucherMessage(
             "Unable to check voucher code. Please try again."
             );
